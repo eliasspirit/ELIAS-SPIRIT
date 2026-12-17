@@ -4,425 +4,709 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ELIAS SPIRIT – Spirituelle Perspektiven, Tarot und ein ausführlicher Ausblick auf das Jahr 2027.">
-<title>ELIAS SPIRIT | Ein Blick auf 2027</title>
+<meta name="description" content="ELIAS SPIRIT – Kartenlegen, Intuition, Hellsehen und Kaffeesatzlesen. Elias' spirituelle Prognose für 2027 und 250 persönliche Tipps.">
+<title>ELIAS SPIRIT – Deine Zukunft, deine Entscheidungen</title>
 
 <style>
 :root {
-  --gold: #d7b66b;
-  --gold-light: #f1d99b;
-  --bg: #080910;
-  --panel: #111321;
-  --text: #eeeaf2;
-  --muted: #aaa8b7;
+  --gold: #d7b56d;
+  --gold-light: #f3d99d;
+  --dark: #090b12;
+  --panel: #151927;
+  --text: #f5f0e7;
+  --muted: #b7b3ad;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--dark);
   color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.75;
+  line-height: 1.7;
 }
-body[dir="rtl"] { text-align: right; }
-button, a { font: inherit; }
-a { color: var(--gold-light); text-decoration: none; }
-a:hover { color: white; }
+body[dir="rtl"] { font-family: Tahoma, Arial, sans-serif; }
+button, input { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+.language-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at center, #30304a 0%, #111522 48%, #05060a 100%);
+  text-align: center;
+}
+.language-box { max-width: 520px; }
+.language-box h1 {
+  color: var(--gold-light);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  letter-spacing: 5px;
+  margin: 0;
+}
+.language-box p { color: var(--muted); font-size: 1.1rem; }
+.language-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.gold-button {
+  background: linear-gradient(135deg, #f1d99f, #b58b43);
+  border: 0;
+  color: #17120a;
+  border-radius: 30px;
+  padding: 13px 27px;
+  font-weight: bold;
+  transition: .2s;
+}
+.gold-button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #33334d, #080a12 70%);
+}
+.intro.active { display: flex; }
+.intro-content { position: relative; z-index: 3; padding: 20px; }
+.intro h2 {
+  color: var(--gold-light);
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: 4px;
+  text-shadow: 0 0 25px #d7b56d88;
+}
+.gate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 330px;
+  transform: translate(-50%, -50%);
+  border: 5px solid #d8b66f;
+  border-bottom: 0;
+  border-radius: 110px 110px 0 0;
+  box-shadow: 0 0 35px #d7b56d, inset 0 0 35px #d7b56d55;
+  opacity: .7;
+}
+.gate:before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid #f4dca3;
+  border-bottom: 0;
+  border-radius: 100px 100px 0 0;
+}
+.walker {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 35px;
+  height: 105px;
+  transform: translateX(-50%);
+  background: #05060a;
+  border-radius: 45% 45% 0 0;
+  box-shadow: 0 0 20px #000;
+  animation: walk 5s ease-in-out infinite alternate;
+}
+.walker:before {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: #05060a;
+  border-radius: 50%;
+  top: -25px;
+  left: 4px;
+}
+.walker:after {
+  content: "";
+  position: absolute;
+  height: 55px;
+  width: 10px;
+  background: #05060a;
+  left: 4px;
+  bottom: -40px;
+  transform: rotate(8deg);
+}
+@keyframes walk {
+  from { transform: translate(-50%, 0) scale(.8); }
+  to { transform: translate(-50%, -70px) scale(.45); }
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 75% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 40% 70%, #e8d39a, transparent),
+    radial-gradient(2px 2px at 85% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 15%, #fff, transparent);
+  background-size: 180px 180px;
+  opacity: .7;
+}
 header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(8,9,16,.94);
-  border-bottom: 1px solid rgba(215,182,107,.2);
+  z-index: 100;
+  background: #090b12ed;
+  border-bottom: 1px solid #d7b56d33;
   backdrop-filter: blur(12px);
 }
 .nav {
-  max-width: 1150px;
+  max-width: 1200px;
   margin: auto;
-  padding: 14px 22px;
+  padding: 13px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
-.brand {
-  color: var(--gold-light);
-  font-size: 23px;
-  letter-spacing: 4px;
-  white-space: nowrap;
+.logo { color: var(--gold-light); font-size: 1.55rem; letter-spacing: 3px; font-weight: bold; }
+.nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.nav-links a { color: #e8e1d5; font-size: .94rem; }
+.nav-links a:hover { color: var(--gold-light); }
+.small-select {
+  background: #202538;
+  border: 1px solid #8e7547;
+  color: white;
+  padding: 7px 10px;
+  border-radius: 8px;
 }
-nav { display: flex; flex-wrap: wrap; gap: 19px; }
-nav a { font-family: Arial, sans-serif; font-size: 13px; color: #ddd8e4; }
-.language { display: flex; gap: 7px; }
-.language button {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  padding: 6px 11px;
-  cursor: pointer;
-}
-.language button.active { background: var(--gold); color: #111; }
-
 .hero {
-  min-height: 88vh;
+  min-height: 650px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  position: relative;
-  overflow: hidden;
-  padding: 80px 20px;
+  padding: 80px 22px;
   background:
-    radial-gradient(ellipse at 50% 70%, rgba(119,85,155,.25), transparent 50%),
-    linear-gradient(#090a14,#11101d 65%,#080910);
+    linear-gradient(#080a12a8, #080a12ed),
+    radial-gradient(ellipse at 50% 30%, #55506c, #151927 55%, #080a12);
 }
-.hero:before {
-  content: "";
-  position: absolute;
-  width: 340px;
-  height: 470px;
-  bottom: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 2px solid rgba(230,197,125,.65);
-  border-bottom: 0;
-  border-radius: 180px 180px 0 0;
-  box-shadow: 0 0 35px rgba(215,182,107,.3), inset 0 0 45px rgba(215,182,107,.15);
-  animation: gateGlow 4s infinite alternate;
-}
-.hero:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(2px 2px at 12% 20%,#fff,transparent),
-    radial-gradient(2px 2px at 80% 16%,#e7d6a5,transparent),
-    radial-gradient(1px 1px at 30% 65%,#fff,transparent),
-    radial-gradient(2px 2px at 90% 72%,#fff,transparent),
-    radial-gradient(1px 1px at 65% 45%,#fff,transparent);
-  opacity: .7;
-  pointer-events: none;
-}
-.hero-content { position: relative; z-index: 2; max-width: 800px; }
+.hero-inner { max-width: 850px; }
+.eyebrow { color: var(--gold); letter-spacing: 5px; text-transform: uppercase; }
 .hero h1 {
-  font-size: clamp(42px,8vw,82px);
-  letter-spacing: 8px;
   color: var(--gold-light);
-  margin: 0 0 10px;
-  text-shadow: 0 0 25px rgba(215,182,107,.3);
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  letter-spacing: 5px;
+  line-height: 1.1;
+  margin: 15px 0;
+  text-shadow: 0 0 30px #d7b56d44;
 }
-.hero p { color: #e0d9e8; font-size: 19px; }
-.hero .small { color: var(--gold); letter-spacing: 4px; font-size: 12px; }
-
-.silhouette {
-  width: 27px;
-  height: 90px;
-  background: #020207;
-  border-radius: 50% 50% 12% 12%;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  z-index: 3;
-  animation: walk 7s ease-in-out infinite;
-  box-shadow: 0 0 15px rgba(0,0,0,.8);
-}
-.silhouette:before {
-  content: "";
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  background: #020207;
-  border-radius: 50%;
-  top: -22px;
-  left: 1px;
-}
-@keyframes walk {
-  0%,100% { transform: translate(-50%,0) scale(.8); }
-  50% { transform: translate(-50%,-55px) scale(1); }
-}
-@keyframes gateGlow {
-  from { box-shadow: 0 0 20px rgba(215,182,107,.2), inset 0 0 25px rgba(215,182,107,.1); }
-  to { box-shadow: 0 0 65px rgba(215,182,107,.5), inset 0 0 55px rgba(215,182,107,.25); }
-}
-.hero-button {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 25px;
-  border: 1px solid var(--gold);
+.hero p { max-width: 650px; margin: 20px auto 30px; color: #e4ded5; font-size: 1.2rem; }
+section { padding: 85px 22px; }
+.container { max-width: 1100px; margin: auto; }
+.section-title {
   color: var(--gold-light);
-  letter-spacing: 1px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  margin: 0 0 15px;
 }
-.hero-button:hover { background: var(--gold); color: #111; }
-
-main { max-width: 1050px; margin: auto; padding: 0 22px; }
-section { padding: 78px 0; border-bottom: 1px solid rgba(215,182,107,.15); }
-.eyebrow {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font: 12px Arial, sans-serif;
-}
-h2 {
-  color: var(--gold-light);
-  font-size: clamp(29px,5vw,43px);
-  line-height: 1.25;
-  margin: 12px 0 25px;
-}
-h3 { color: var(--gold-light); font-size: 22px; margin-bottom: 8px; }
-p { color: #d5d1dc; }
-.lead { font-size: 20px; color: #eee8f2; }
-.cards {
+.section-subtitle { color: var(--muted); text-align: center; max-width: 750px; margin: 0 auto 40px; }
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 17px;
+  grid-template-columns: minmax(230px, .8fr) 1.2fr;
+  gap: 45px;
+  align-items: center;
+}
+.portrait {
+  min-height: 390px;
+  background: linear-gradient(160deg, #292b3d, #0b0d16);
+  border: 1px solid #d7b56d66;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  text-align: center;
+}
+.portrait img { width: 100%; height: 100%; min-height: 390px; object-fit: cover; }
+.portrait-placeholder { padding: 25px; }
+.portrait-placeholder span { display: block; font-size: 4rem; margin-bottom: 10px; }
+.about-copy p { color: #d8d2c8; }
+.gold { color: var(--gold-light); }
+.panel {
+  background: linear-gradient(145deg, #191e2d, #10131d);
+  border: 1px solid #d7b56d44;
+  border-radius: 18px;
+  padding: 30px;
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   margin-top: 30px;
 }
-.card {
-  padding: 24px;
-  background: linear-gradient(145deg,#151827,#0e101a);
-  border: 1px solid rgba(215,182,107,.2);
-  border-radius: 5px;
-}
-.card .symbol { font-size: 27px; color: var(--gold); }
-.card h3 { margin-top: 8px; }
-.highlight {
-  margin: 28px 0;
-  padding: 24px;
-  border-left: 3px solid var(--gold);
-  background: rgba(215,182,107,.07);
-}
-body[dir="rtl"] .highlight {
-  border-left: 0;
-  border-right: 3px solid var(--gold);
-}
-.timeline { margin-top: 25px; }
-.period {
-  padding: 20px 24px;
-  margin: 14px 0;
-  background: #10121e;
-  border: 1px solid rgba(215,182,107,.16);
-}
-.period strong { color: var(--gold-light); font-size: 19px; }
-.note { color: var(--muted); font-size: 13px; }
-.sources { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
-.sources a { display: block; margin: 8px 0; }
-footer {
+.skill {
+  padding: 23px 15px;
   text-align: center;
-  padding: 45px 20px;
-  color: var(--muted);
-  background: #06070c;
+  border-radius: 14px;
+  background: #171c2a;
+  border: 1px solid #d7b56d44;
 }
-footer .brand { display: block; margin-bottom: 12px; }
-@media(max-width:760px) {
+.skill .symbol { font-size: 2rem; color: var(--gold); }
+.skill h3 { color: var(--gold-light); font-size: 1.05rem; }
+.skill p { color: var(--muted); font-size: .9rem; }
+.prediction {
+  background:
+    linear-gradient(#090b12dd, #090b12f2),
+    radial-gradient(ellipse at top, #655438, #101522 65%);
+}
+.prediction-text { max-width: 850px; margin: auto; }
+.prediction-text p { color: #e3ddd2; font-size: 1.08rem; }
+.prediction-text h3 { color: var(--gold-light); margin-top: 30px; }
+.warning {
+  border-left: 3px solid var(--gold);
+  padding: 14px 20px;
+  margin-top: 30px;
+  color: var(--muted);
+  background: #ffffff08;
+  font-size: .9rem;
+}
+body[dir="rtl"] .warning { border-left: 0; border-right: 3px solid var(--gold); }
+.tips-section { background: #0e111b; }
+.tip-tools {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px auto 30px;
+  flex-wrap: wrap;
+}
+.tip-search {
+  background: #171c2a;
+  border: 1px solid #8e7547;
+  color: white;
+  border-radius: 25px;
+  padding: 12px 18px;
+  width: min(100%, 350px);
+}
+.tip-count { text-align: center; color: var(--gold-light); margin-bottom: 20px; }
+.tip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.tip-card {
+  background: linear-gradient(145deg, #1a2030, #121622);
+  border: 1px solid #d7b56d44;
+  border-radius: 13px;
+  padding: 19px;
+  min-height: 145px;
+}
+.tip-number { color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
+.tip-card p { margin: 8px 0 0; color: #eee8dd; }
+.future-2028 {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 35px;
+  border: 1px solid #d7b56d88;
+  background: linear-gradient(145deg, #211d25, #10131d);
+  border-radius: 18px;
+}
+.future-2028 h2 { color: var(--gold-light); font-size: 2rem; }
+.future-2028 p { font-size: 1.2rem; }
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  background: #07080d;
+  color: var(--muted);
+  border-top: 1px solid #d7b56d33;
+}
+footer strong { color: var(--gold-light); letter-spacing: 3px; }
+.disclaimer { font-size: .85rem; max-width: 850px; margin: 20px auto; }
+[hidden] { display: none !important; }
+@media(max-width:850px) {
   .nav { flex-wrap: wrap; justify-content: center; }
-  nav { justify-content: center; gap: 12px; }
-  .brand { width: 100%; text-align: center; }
-  .hero:before { width: 270px; height: 380px; }
-  section { padding: 55px 0; }
+  .nav-links { justify-content: center; gap: 13px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .portrait { max-width: 430px; width: 100%; margin: auto; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+  .tip-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width:550px) {
+  .nav-links { gap: 10px; }
+  .nav-links a { font-size: .82rem; }
+  .tip-grid { grid-template-columns: 1fr; }
+  section { padding: 65px 17px; }
 }
 </style>
 </head>
 
 <body>
-<header>
-  <div class="nav">
-    <div class="brand">ELIAS SPIRIT</div>
-    <nav>
-      <a href="#about" data-de="Über Elias" data-ar="عن إلياس">Über Elias</a>
-      <a href="#tarot" data-de="Tarot & Intuition" data-ar="التاروت والحدس">Tarot & Intuition</a>
-      <a href="#2027" data-de="Das Jahr 2027" data-ar="سنة ٢٠٢٧">Das Jahr 2027</a>
-      <a href="#welt" data-de="Die Welt im Wandel" data-ar="العالم والتغيّرات">Die Welt im Wandel</a>
-    </nav>
-    <div class="language">
-      <button id="deBtn" class="active" onclick="setLanguage('de')">DE</button>
-      <button id="arBtn" onclick="setLanguage('ar')">عربي</button>
+
+<div class="language-screen" id="languageScreen">
+  <div class="language-box">
+    <h1>ELIAS SPIRIT</h1>
+    <p>Willkommen. Wähle deine Sprache.</p>
+    <p dir="rtl">أهلاً وسهلاً. اختار لغتك.</p>
+    <div class="language-buttons">
+      <button class="gold-button" onclick="startSite('de')">Deutsch</button>
+      <button class="gold-button" onclick="startSite('ar')">العربية</button>
     </div>
   </div>
-</header>
-
-<div class="hero">
-  <div class="hero-content">
-    <div class="small" data-de="EIN BLICK HINTER DAS SICHTBARE" data-ar="نظرة إلى ما وراء الظاهر">EIN BLICK HINTER DAS SICHTBARE</div>
-    <h1>ELIAS SPIRIT</h1>
-    <p data-de="Manche Antworten liegen nicht an der Oberfläche. Manche Wege beginnen mit einer Frage." data-ar="بعض الأجوبة لا تظهر على السطح، وبعض الطرق تبدأ بسؤال.">Manche Antworten liegen nicht an der Oberfläche. Manche Wege beginnen mit einer Frage.</p>
-    <a class="hero-button" href="#2027" data-de="BLICK AUF 2027" data-ar="نظرة إلى سنة ٢٠٢٧">BLICK AUF 2027</a>
-  </div>
-  <div class="silhouette"></div>
 </div>
 
+<div class="intro" id="intro">
+  <div class="stars"></div>
+  <div class="gate"><div class="walker"></div></div>
+  <div class="intro-content">
+    <h2>ELIAS SPIRIT</h2>
+    <p data-de="Manchmal beginnt ein neuer Weg mit einem einzigen Blick nach innen."
+       data-ar="أوقات طريق جديد بيبلّش بنظرة وحدة لجواتنا.">
+       Manchmal beginnt ein neuer Weg mit einem einzigen Blick nach innen.
+    </p>
+    <button class="gold-button" onclick="enterSite()" data-de="Das Tor öffnen" data-ar="افتح البوابة">Das Tor öffnen</button>
+  </div>
+</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#home">ELIAS SPIRIT</a>
+    <div class="nav-links">
+      <a href="#about" data-de="Über Elias" data-ar="عن إلياس">Über Elias</a>
+      <a href="#readings" data-de="Meine Fähigkeiten" data-ar="قدراتي">Meine Fähigkeiten</a>
+      <a href="#prediction" data-de="Prognose 2027" data-ar="توقّعات 2027">Prognose 2027</a>
+      <a href="#tips" data-de="250 Tipps" data-ar="250 نصيحة">250 Tipps</a>
+    </div>
+    <select class="small-select" id="languageSelect" onchange="changeLanguage(this.value)" aria-label="Sprache wählen">
+      <option value="de">Deutsch</option>
+      <option value="ar">العربية</option>
+    </select>
+  </nav>
+</header>
+
 <main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow" data-de="Intuition · Karten · Kaffeesatz" data-ar="الحدس · الورق · قراءة الفنجان">Intuition · Karten · Kaffeesatz</div>
+    <h1>ELIAS SPIRIT</h1>
+    <p data-de="Ein Blick auf Möglichkeiten, Veränderungen und neue Wege. Entdecke Elias' persönliche spirituelle Sicht auf das Jahr 2027."
+       data-ar="نظرة على الاحتمالات والتغييرات والطرق الجديدة. اكتشف نظرة إلياس الروحانية الشخصية لسنة 2027.">
+       Ein Blick auf Möglichkeiten, Veränderungen und neue Wege. Entdecke Elias' persönliche spirituelle Sicht auf das Jahr 2027.
+    </p>
+    <a href="#prediction" class="gold-button" data-de="Meine Prognose entdecken" data-ar="اكتشف توقّعاتي">Meine Prognose entdecken</a>
+  </div>
+</section>
 
 <section id="about">
-  <div class="eyebrow" data-de="Der Mensch hinter ELIAS SPIRIT" data-ar="الشخص وراء ELIAS SPIRIT">Der Mensch hinter ELIAS SPIRIT</div>
-  <h2 data-de="Wer ist Elias?" data-ar="مين هو إلياس؟">Wer ist Elias?</h2>
-  <p class="lead" data-de="Elias stammt aus dem Libanon und interessiert sich seit längerer Zeit für Spiritualität, Tarot und die menschliche Intuition." data-ar="إلياس من لبنان، وعنده من زمان اهتمام بالروحانيات والتاروت وحدس الإنسان.">Elias stammt aus dem Libanon und interessiert sich seit längerer Zeit für Spiritualität, Tarot und die menschliche Intuition.</p>
-  <p data-de="Tarot und intuitive Deutungen sind nicht sein Beruf. Es ist eine persönliche Leidenschaft, mit der er Menschen einen anderen Blick auf ihre Fragen, Situationen und Möglichkeiten geben möchte. Er versteht diese Arbeit als Impuls zur Selbstreflexion – nicht als Garantie für die Zukunft." data-ar="التاروت والقراءات الحدسية مش مهنته، بل شغف شخصي. من خلالها بيحب يساعد الناس يشوفوا أسئلتهم وظروفهم من زاوية مختلفة. بالنسبة إله، هالقراءات وسيلة للتأمّل وفهم الذات، مش ضمان للمستقبل.">Tarot und intuitive Deutungen sind nicht sein Beruf. Es ist eine persönliche Leidenschaft, mit der er Menschen einen anderen Blick auf ihre Fragen, Situationen und Möglichkeiten geben möchte. Er versteht diese Arbeit als Impuls zur Selbstreflexion – nicht als Garantie für die Zukunft.</p>
-  <p data-de="Manche Menschen erleben eine Deutung als erstaunlich passend zu ihrer persönlichen Situation. Für Elias ist das ein Anlass, aufmerksam zuzuhören und offen über mögliche Wege zu sprechen." data-ar="أوقات بيحسّ بعض الأشخاص إن القراءة قريبة بشكل لافت من وضعهم الشخصي. وبالنسبة لإلياس، هالشي بيشجّعه يسمع باهتمام ويحكي عن الاحتمالات والطرق الممكنة.">Manche Menschen erleben eine Deutung als erstaunlich passend zu ihrer persönlichen Situation. Für Elias ist das ein Anlass, aufmerksam zuzuhören und offen über mögliche Wege zu sprechen.</p>
-</section>
-
-<section id="tarot">
-  <div class="eyebrow" data-de="Tarot, Wahrnehmung und persönliche Deutung" data-ar="التاروت والإحساس والقراءة الشخصية">Tarot, Wahrnehmung und persönliche Deutung</div>
-  <h2 data-de="Ein anderer Blick auf deine Fragen" data-ar="نظرة مختلفة على أسئلتك">Ein anderer Blick auf deine Fragen</h2>
-  <p class="lead" data-de="Tarotkarten können Gedanken, Gefühle und Lebenssituationen in Bildern sichtbar machen. Die Bedeutung entsteht durch die Deutung und den persönlichen Zusammenhang." data-ar="ورق التاروت ممكن يساعدنا نشوف أفكارنا ومشاعرنا وظروف حياتنا من خلال الرموز والصور. المعنى بيتكوّن من القراءة ومن ارتباطها بوضع كل شخص.">Tarotkarten können Gedanken, Gefühle und Lebenssituationen in Bildern sichtbar machen. Die Bedeutung entsteht durch die Deutung und den persönlichen Zusammenhang.</p>
-  <div class="cards">
-    <div class="card">
-      <div class="symbol">✧</div>
-      <h3 data-de="Intuition" data-ar="الحدس">Intuition</h3>
-      <p data-de="Aufmerksam wahrnehmen, Zusammenhänge erkennen und neue Fragen zulassen." data-ar="الانتباه للتفاصيل، ملاحظة الروابط وطرح أسئلة جديدة.">Aufmerksam wahrnehmen, Zusammenhänge erkennen und neue Fragen zulassen.</p>
+  <div class="container about-grid">
+    <div class="portrait" id="portrait">
+      <img src="elias.jpg" alt="Foto von Elias" onerror="this.style.display='none'; document.getElementById('portraitPlaceholder').hidden=false;">
+      <div class="portrait-placeholder" id="portraitPlaceholder" hidden>
+        <span>✦</span>
+        <strong data-de="Hier Elias' echtes Foto einsetzen" data-ar="حطّ صورة إلياس الحقيقية هون">Hier Elias' echtes Foto einsetzen</strong>
+        <p data-de="Speichere sein Foto im selben Ordner unter dem Namen elias.jpg."
+           data-ar="احفظ صورته بنفس المجلّد باسم elias.jpg.">
+          Speichere sein Foto im selben Ordner unter dem Namen elias.jpg.
+        </p>
+      </div>
     </div>
-    <div class="card">
-      <div class="symbol">☾</div>
-      <h3 data-de="Tarot" data-ar="التاروت">Tarot</h3>
-      <p data-de="Symbole als Anregung, um über Entscheidungen, Beziehungen und persönliche Wege nachzudenken." data-ar="رموز بتساعدنا نفكّر بالقرارات والعلاقات والطريق الشخصي.">Symbole als Anregung, um über Entscheidungen, Beziehungen und persönliche Wege nachzudenken.</p>
-    </div>
-    <div class="card">
-      <div class="symbol">✧</div>
-      <h3 data-de="Mögliche Wege" data-ar="طرق واحتمالات">Mögliche Wege</h3>
-      <p data-de="Eine Deutung zeigt Perspektiven und Möglichkeiten – sie nimmt niemandem die eigene Entscheidung ab." data-ar="القراءة بتعرض وجهات نظر واحتمالات، بس القرار النهائي بيضل بإيد الشخص نفسه.">Eine Deutung zeigt Perspektiven und Möglichkeiten – sie nimmt niemandem die eigene Entscheidung ab.</p>
+    <div class="about-copy">
+      <div class="eyebrow" data-de="Der Mensch hinter ELIAS SPIRIT" data-ar="الشخص وراء ELIAS SPIRIT">Der Mensch hinter ELIAS SPIRIT</div>
+      <h2 class="section-title" style="text-align:left" data-de="Wer ist Elias?" data-ar="مين هو إلياس؟">Wer ist Elias?</h2>
+      <p data-de="Elias stammt aus dem Libanon und interessiert sich seit Langem für die spirituelle Welt. Kartenlegen, Hellsehen, Intuition und Kaffeesatzlesen gehören zu seinen persönlichen Interessen und Begabungen."
+         data-ar="إلياس من لبنان، وعندو اهتمام من زمان بالعالم الروحاني. قراءة الورق، والبصيرة، والحدس، وقراءة الفنجان من اهتماماته ومواهبه الشخصية.">
+         Elias stammt aus dem Libanon und interessiert sich seit Langem für die spirituelle Welt. Kartenlegen, Hellsehen, Intuition und Kaffeesatzlesen gehören zu seinen persönlichen Interessen und Begabungen.
+      </p>
+      <p data-de="Es ist nicht sein Beruf, sondern eine Leidenschaft, mit der er Menschen Denkanstöße geben und sie dabei unterstützen möchte, Situationen aus einer anderen Perspektive zu betrachten."
+         data-ar="هيدا مش شغله المهني، بل شغف عنده، ومن خلاله بيحب يعطي الناس أفكار جديدة ويساعدن يشوفوا الأمور من زاوية مختلفة.">
+         Es ist nicht sein Beruf, sondern eine Leidenschaft, mit der er Menschen Denkanstöße geben und sie dabei unterstützen möchte, Situationen aus einer anderen Perspektive zu betrachten.
+      </p>
     </div>
   </div>
 </section>
 
-<section id="2027">
-  <div class="eyebrow" data-de="Der große Jahresausblick" data-ar="نظرة شاملة على السنة">Der große Jahresausblick</div>
-  <h2 data-de="2027 – Ein Jahr der Veränderungen?" data-ar="٢٠٢٧ – سنة التغيّرات؟">2027 – Ein Jahr der Veränderungen?</h2>
-  <p class="lead" data-de="Was könnte uns 2027 erwarten? Viele Entwicklungen deuten auf ein Jahr hin, in dem politische Entscheidungen, technologische Veränderungen, wirtschaftlicher Druck und gesellschaftliche Fragen eng miteinander verbunden sein werden." data-ar="شو ممكن ينتظرنا بسنة ٢٠٢٧؟ في مؤشرات كتيرة بتدلّ إنّه ممكن تكون سنة فيها ترابط كبير بين القرارات السياسية، والتغيّرات التكنولوجية، والضغوط الاقتصادية، والأسئلة الاجتماعية.">Was könnte uns 2027 erwarten? Viele Entwicklungen deuten auf ein Jahr hin, in dem politische Entscheidungen, technologische Veränderungen, wirtschaftlicher Druck und gesellschaftliche Fragen eng miteinander verbunden sein werden.</p>
-
-  <div class="highlight">
-    <h3 data-de="Der zentrale Gedanke für 2027" data-ar="الفكرة الأساسية لسنة ٢٠٢٧">Der zentrale Gedanke für 2027</h3>
-    <p data-de="Die Welt könnte sich weiter neu ordnen. Alte Sicherheiten werden hinterfragt, neue Technologien verändern den Alltag und viele Gesellschaften müssen entscheiden, welchen Weg sie einschlagen wollen. Es könnte ein Jahr werden, in dem Anpassungsfähigkeit, Zusammenhalt und ein bewusster Umgang mit Veränderungen besonders wichtig sind." data-ar="ممكن العالم يكفّي بإعادة ترتيب أوضاعه. الضمانات القديمة رح تنطرح عليها أسئلة، والتكنولوجيا الجديدة رح تغيّر حياتنا اليومية، ومجتمعات كتيرة رح تضطر تقرّر بأي اتجاه بدها تروح. ممكن تكون سنة بتصير فيها القدرة على التكيّف، والتضامن، والتعامل الواعي مع التغيّرات أهم من قبل.">Die Welt könnte sich weiter neu ordnen. Alte Sicherheiten werden hinterfragt, neue Technologien verändern den Alltag und viele Gesellschaften müssen entscheiden, welchen Weg sie einschlagen wollen. Es könnte ein Jahr werden, in dem Anpassungsfähigkeit, Zusammenhalt und ein bewusster Umgang mit Veränderungen besonders wichtig sind.</p>
-  </div>
-
-  <div class="cards">
-    <div class="card">
-      <div class="symbol">🌍</div>
-      <h3 data-de="Politik und Machtverschiebungen" data-ar="السياسة وتغيّر موازين القوى">Politik und Machtverschiebungen</h3>
-      <p data-de="Internationale Spannungen, regionale Konflikte und Konkurrenz zwischen großen Staaten könnten die Weltpolitik weiter prägen. Gleichzeitig könnten Verhandlungen und neue Partnerschaften entstehen. Für Europa wird die Frage wichtig bleiben, wie es seine Sicherheit und seine politische Eigenständigkeit stärkt." data-ar="التوترات الدولية والنزاعات الإقليمية والتنافس بين الدول الكبرى ممكن تضلّ تأثّر على السياسة العالمية. وبنفس الوقت ممكن نشوف مفاوضات وشراكات جديدة. وبالنسبة لأوروبا، رح يضلّ مهم تعرف كيف تعزّز أمنها واستقلالية قراراتها.">Internationale Spannungen, regionale Konflikte und Konkurrenz zwischen großen Staaten könnten die Weltpolitik weiter prägen. Gleichzeitig könnten Verhandlungen und neue Partnerschaften entstehen. Für Europa wird die Frage wichtig bleiben, wie es seine Sicherheit und seine politische Eigenständigkeit stärkt.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">💶</div>
-      <h3 data-de="Wirtschaft und Lebenshaltungskosten" data-ar="الاقتصاد وتكاليف المعيشة">Wirtschaft und Lebenshaltungskosten</h3>
-      <p data-de="Viele Menschen könnten weiterhin genau auf Preise, Mieten, Energie und ihre finanzielle Sicherheit achten müssen. Die Weltwirtschaft könnte insgesamt weiter wachsen, aber nicht überall gleich stark. Konflikte, Handelsstreitigkeiten und Energiepreise bleiben mögliche Belastungsfaktoren." data-ar="كتير ناس ممكن يضلّوا مضطرين ينتبهوا كتير للأسعار والإيجارات والطاقة وأمانهم المالي. الاقتصاد العالمي ممكن يكفّي بالنمو، بس مش بنفس القوة بكل البلدان. النزاعات والخلافات التجارية وأسعار الطاقة رح تضلّ عوامل ممكن تزيد الضغوط.">Viele Menschen könnten weiterhin genau auf Preise, Mieten, Energie und ihre finanzielle Sicherheit achten müssen. Die Weltwirtschaft könnte insgesamt weiter wachsen, aber nicht überall gleich stark. Konflikte, Handelsstreitigkeiten und Energiepreise bleiben mögliche Belastungsfaktoren.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🤖</div>
-      <h3 data-de="Künstliche Intelligenz und Arbeit" data-ar="الذكاء الاصطناعي والعمل">Künstliche Intelligenz und Arbeit</h3>
-      <p data-de="KI könnte 2027 noch stärker in Büros, Schulen, Unternehmen und den Alltag einziehen. Einige Tätigkeiten könnten automatisiert werden, während neue Berufe und Fähigkeiten gefragt sein könnten. Gleichzeitig werden Datenschutz, Kontrolle und die Grenzen von KI wichtige Diskussionen bleiben." data-ar="ممكن الذكاء الاصطناعي يصير موجود أكتر بالمكاتب والمدارس والشركات والحياة اليومية. بعض الوظائف والمهام ممكن تصير آلية، وبالمقابل ممكن تظهر مهن ومهارات جديدة. وبنفس الوقت رح تضلّ الخصوصية والرقابة وحدود الذكاء الاصطناعي مواضيع أساسية.">KI könnte 2027 noch stärker in Büros, Schulen, Unternehmen und den Alltag einziehen. Einige Tätigkeiten könnten automatisiert werden, während neue Berufe und Fähigkeiten gefragt sein könnten. Gleichzeitig werden Datenschutz, Kontrolle und die Grenzen von KI wichtige Diskussionen bleiben.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🌡</div>
-      <h3 data-de="Klima und Natur" data-ar="المناخ والطبيعة">Klima und Natur</h3>
-      <p data-de="Hitze, Dürren, starke Regenfälle und Überschwemmungen könnten in verschiedenen Regionen erneut große Herausforderungen darstellen. Wie stark einzelne Gebiete betroffen sind, lässt sich nicht zuverlässig für das ganze Jahr vorhersagen. Vorsorge und Anpassung an Extremwetter werden wichtiger." data-ar="موجات الحرّ والجفاف والأمطار القوية والفيضانات ممكن ترجع تشكّل تحدّيات كبيرة بمناطق مختلفة. ما فينا نحدّد بشكل موثوق أي منطقة رح تتأثّر وقدّيش خلال السنة كلها. الاستعداد والتكيّف مع الطقس القاسي رح يصيروا أهم.">Hitze, Dürren, starke Regenfälle und Überschwemmungen könnten in verschiedenen Regionen erneut große Herausforderungen darstellen. Wie stark einzelne Gebiete betroffen sind, lässt sich nicht zuverlässig für das ganze Jahr vorhersagen. Vorsorge und Anpassung an Extremwetter werden wichtiger.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">⚡</div>
-      <h3 data-de="Energie und Ressourcen" data-ar="الطاقة والموارد">Energie und Ressourcen</h3>
-      <p data-de="Die Versorgung mit Energie, Rohstoffen und wichtigen Bauteilen könnte politisch und wirtschaftlich bedeutend bleiben. Staaten könnten stärker in Stromnetze, erneuerbare Energien und Speicher investieren. Störungen bei Lieferketten oder Konflikte könnten Preise und Versorgung beeinflussen." data-ar="تأمين الطاقة والمواد الأولية والمكوّنات الأساسية ممكن يضلّ موضوع مهم سياسياً واقتصادياً. دول ممكن تزيد استثماراتها بشبكات الكهرباء والطاقة المتجددة والتخزين. وأي اضطراب بسلاسل التوريد أو نزاعات ممكن يأثّر على الأسعار والتوفّر.">Die Versorgung mit Energie, Rohstoffen und wichtigen Bauteilen könnte politisch und wirtschaftlich bedeutend bleiben. Staaten könnten stärker in Stromnetze, erneuerbare Energien und Speicher investieren. Störungen bei Lieferketten oder Konflikte könnten Preise und Versorgung beeinflussen.</p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🧭</div>
-      <h3 data-de="Gesellschaft und Zusammenleben" data-ar="المجتمع والحياة المشتركة">Gesellschaft und Zusammenleben</h3>
-      <p data-de="Fragen nach Vertrauen, Gerechtigkeit, Migration, Sicherheit und sozialem Zusammenhalt könnten viele Länder beschäftigen. Menschen könnten stärker nach Orientierung und Stabilität suchen. Gleichzeitig könnten neue Bewegungen und Initiativen entstehen, die Veränderungen fordern." data-ar="أسئلة الثقة والعدالة والهجرة والأمان والتضامن الاجتماعي ممكن تشغل بال دول كتيرة. الناس ممكن تدور أكتر على الاستقرار وعلى شي يعطيها اتجاه واضح. وبنفس الوقت ممكن تظهر حركات ومبادرات جديدة تطالب بالتغيير.">Fragen nach Vertrauen, Gerechtigkeit, Migration, Sicherheit und sozialem Zusammenhalt könnten viele Länder beschäftigen. Menschen könnten stärker nach Orientierung und Stabilität suchen. Gleichzeitig könnten neue Bewegungen und Initiativen entstehen, die Veränderungen fordern.</p>
-    </div>
-  </div>
-
-  <div class="highlight">
-    <h3 data-de="Was bedeutet das für den einzelnen Menschen?" data-ar="شو يعني هالشي لكل شخص؟">Was bedeutet das für den einzelnen Menschen?</h3>
-    <p data-de="2027 könnte viele Menschen dazu bringen, ihre Prioritäten neu zu ordnen: Welche Arbeit passt noch zu mir? Welche Beziehungen geben mir Kraft? Wo brauche ich Veränderung, und wo wünsche ich mir Sicherheit? Neben den großen Ereignissen wird deshalb auch die persönliche Entwicklung eine wichtige Rolle spielen." data-ar="سنة ٢٠٢٧ ممكن تدفع ناس كتير يعيدوا ترتيب أولوياتهم: أي شغل بعده بناسبني؟ أي علاقات بتعطيني قوّة؟ وين بحاجة لتغيير، ووين بفتّش عن الأمان؟ ولهيك، إلى جانب الأحداث الكبيرة، ممكن يكون للتطوّر الشخصي دور مهم كمان.">2027 könnte viele Menschen dazu bringen, ihre Prioritäten neu zu ordnen: Welche Arbeit passt noch zu mir? Welche Beziehungen geben mir Kraft? Wo brauche ich Veränderung, und wo wünsche ich mir Sicherheit? Neben den großen Ereignissen wird deshalb auch die persönliche Entwicklung eine wichtige Rolle spielen.</p>
-  </div>
-</section>
-
-<section id="welt">
-  <div class="eyebrow" data-de="Die kommenden Monate" data-ar="الأشهر القادمة">Die kommenden Monate</div>
-  <h2 data-de="Mögliche Entwicklungen im Laufe von 2027" data-ar="تطوّرات ممكنة خلال سنة ٢٠٢٧">Mögliche Entwicklungen im Laufe von 2027</h2>
-  <p data-de="Ein Jahresausblick kann Themen und Risiken beschreiben, aber keine konkreten Ereignisse oder Zeitpunkte sicher vorhersagen. Die folgende Einteilung ist deshalb eine Orientierung – kein feststehender Ablauf." data-ar="النظرة السنوية فينا من خلالها نحكي عن مواضيع ومخاطر محتملة، بس ما فينا نتنبّأ بشكل أكيد بأحداث أو مواعيد محدّدة. التقسيم التالي مجرّد توجيه عام، مش برنامج ثابت للأحداث.">Ein Jahresausblick kann Themen und Risiken beschreiben, aber keine konkreten Ereignisse oder Zeitpunkte sicher vorhersagen. Die folgende Einteilung ist deshalb eine Orientierung – kein feststehender Ablauf.</p>
-
-  <div class="timeline">
-    <div class="period">
-      <strong data-de="Anfang 2027 – Orientierung und Entscheidungen" data-ar="بداية ٢٠٢٧ – توجّه وقرارات">Anfang 2027 – Orientierung und Entscheidungen</strong>
-      <p data-de="Zu Jahresbeginn könnten wirtschaftliche und politische Entscheidungen besonders stark diskutiert werden. Viele Menschen und Unternehmen könnten ihre Pläne an neue Bedingungen anpassen. Internationale Verhandlungen und Fragen der Sicherheit dürften aufmerksam verfolgt werden." data-ar="ببداية السنة ممكن تكون القرارات الاقتصادية والسياسية تحت نقاش كبير. أشخاص وشركات كتير ممكن يضطرّوا يعدّلوا خططهم حسب الظروف الجديدة. والمفاوضات الدولية ومواضيع الأمن رح تكون محطّ متابعة واهتمام.">Zu Jahresbeginn könnten wirtschaftliche und politische Entscheidungen besonders stark diskutiert werden. Viele Menschen und Unternehmen könnten ihre Pläne an neue Bedingungen anpassen. Internationale Verhandlungen und Fragen der Sicherheit dürften aufmerksam verfolgt werden.</p>
-    </div>
-    <div class="period">
-      <strong data-de="Frühling 2027 – Politische Weichenstellungen" data-ar="ربيع ٢٠٢٧ – قرارات سياسية مفصلية">Frühling 2027 – Politische Weichenstellungen</strong>
-      <p data-de="Wahlen und politische Entscheidungen in verschiedenen Ländern könnten neue Debatten auslösen. Dabei könnte es um die Zukunft Europas, internationale Beziehungen, Migration, Energie und wirtschaftliche Stabilität gehen. Welche Folgen daraus entstehen, hängt von den tatsächlichen Ergebnissen und Entscheidungen ab." data-ar="الانتخابات والقرارات السياسية بعدّة بلدان ممكن تفتح نقاشات جديدة. المواضيع ممكن تشمل مستقبل أوروبا، والعلاقات الدولية، والهجرة، والطاقة والاستقرار الاقتصادي. والنتائج الفعلية رح تعتمد على القرارات والنتائج اللي بتصير على أرض الواقع.">Wahlen und politische Entscheidungen in verschiedenen Ländern könnten neue Debatten auslösen. Dabei könnte es um die Zukunft Europas, internationale Beziehungen, Migration, Energie und wirtschaftliche Stabilität gehen. Welche Folgen daraus entstehen, hängt von den tatsächlichen Ergebnissen und Entscheidungen ab.</p>
-    </div>
-    <div class="period">
-      <strong data-de="Sommer 2027 – Klima, Energie und Alltag" data-ar="صيف ٢٠٢٧ – المناخ والطاقة والحياة اليومية">Sommer 2027 – Klima, Energie und Alltag</strong>
-      <p data-de="In den Sommermonaten könnten Wetterextreme, Wasserverfügbarkeit und Energieversorgung regional besonders wichtig werden. Auch die Frage, wie KI und digitale Dienste den Alltag verändern, könnte weiter an Bedeutung gewinnen." data-ar="بأشهر الصيف ممكن يصير الطقس القاسي وتوفّر المياه والطاقة مواضيع مهمّة بشكل خاص ببعض المناطق. وكمان ممكن تزيد أهمية السؤال عن كيف الذكاء الاصطناعي والخدمات الرقمية عم تغيّر حياتنا اليومية.">In den Sommermonaten könnten Wetterextreme, Wasserverfügbarkeit und Energieversorgung regional besonders wichtig werden. Auch die Frage, wie KI und digitale Dienste den Alltag verändern, könnte weiter an Bedeutung gewinnen.</p>
-    </div>
-    <div class="period">
-      <strong data-de="Herbst und Ende 2027 – Bilanz und neue Richtungen" data-ar="الخريف ونهاية ٢٠٢٧ – مراجعة واتجاهات جديدة">Herbst und Ende 2027 – Bilanz und neue Richtungen</strong>
-      <p data-de="Gegen Jahresende könnte deutlicher werden, welche politischen und wirtschaftlichen Entscheidungen langfristige Folgen haben. Unternehmen, Regierungen und Familien könnten ihre Erfahrungen aus dem Jahr nutzen, um neue Pläne für die Zukunft zu machen." data-ar="قرب نهاية السنة ممكن تصير أوضح نتائج بعض القرارات السياسية والاقتصادية على المدى الطويل. الشركات والحكومات والعائلات ممكن تستفيد من تجارب السنة لتحطّ خطط جديدة للمستقبل.">Gegen Jahresende könnte deutlicher werden, welche politischen und wirtschaftlichen Entscheidungen langfristige Folgen haben. Unternehmen, Regierungen und Familien könnten ihre Erfahrungen aus dem Jahr nutzen, um neue Pläne für die Zukunft zu machen.</p>
+<section id="readings">
+  <div class="container">
+    <h2 class="section-title" data-de="Meine spirituellen Interessen" data-ar="اهتماماتي الروحانية">Meine spirituellen Interessen</h2>
+    <p class="section-subtitle" data-de="Vier Wege, mit denen Elias sich beschäftigt und persönliche Impulse geben möchte."
+       data-ar="أربع مجالات بيهتمّ فيهن إلياس وبيحب من خلالهن يعطي أفكار وإرشادات شخصية.">
+       Vier Wege, mit denen Elias sich beschäftigt und persönliche Impulse geben möchte.
+    </p>
+    <div class="skills">
+      <div class="skill">
+        <div class="symbol">✧</div>
+        <h3 data-de="Kartenlegen" data-ar="قراءة الورق">Kartenlegen</h3>
+        <p data-de="Karten als Anstoß zur persönlichen Reflexion." data-ar="الورق كوسيلة للتأمّل والتفكير الشخصي.">Karten als Anstoß zur persönlichen Reflexion.</p>
+      </div>
+      <div class="skill">
+        <div class="symbol">☾</div>
+        <h3 data-de="Hellsehen" data-ar="البصيرة">Hellsehen</h3>
+        <p data-de="Spirituelle Eindrücke und persönliche Deutungen." data-ar="انطباعات روحانية وتفسيرات شخصية.">Spirituelle Eindrücke und persönliche Deutungen.</p>
+      </div>
+      <div class="skill">
+        <div class="symbol">◇</div>
+        <h3 data-de="Intuition" data-ar="الحدس">Intuition</h3>
+        <p data-de="Aufmerksam sein und dem eigenen Gefühl zuhören." data-ar="الانتباه وسماع الإحساس الداخلي.">Aufmerksam sein und dem eigenen Gefühl zuhören.</p>
+      </div>
+      <div class="skill">
+        <div class="symbol">☕</div>
+        <h3 data-de="Kaffeesatzlesen" data-ar="قراءة الفنجان">Kaffeesatzlesen</h3>
+        <p data-de="Symbole im Kaffeesatz persönlich interpretieren." data-ar="تفسير الرموز اللي بتظهر بالفنجان بطريقة شخصية.">Symbole im Kaffeesatz persönlich interpretieren.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="eyebrow" data-de="Die spirituelle Perspektive" data-ar="المنظور الروحاني">Die spirituelle Perspektive</div>
-  <h2 data-de="Elias' persönlicher Blick auf 2027" data-ar="نظرة إلياس الشخصية إلى ٢٠٢٧">Elias' persönlicher Blick auf 2027</h2>
-  <p class="lead" data-de="Neben den politischen und gesellschaftlichen Analysen gibt es auch die persönliche, intuitive Perspektive." data-ar="إلى جانب التحليلات السياسية والاجتماعية، في كمان النظرة الشخصية والحدسية.">Neben den politischen und gesellschaftlichen Analysen gibt es auch die persönliche, intuitive Perspektive.</p>
-  <p data-de="Im Mittelpunkt dieser spirituellen Betrachtung stehen drei Fragen: Was muss sich verändern? Was darf nicht verloren gehen? Und welche neuen Möglichkeiten können entstehen, wenn Menschen bereit sind, alte Wege zu überdenken?" data-ar="بهالقراءة الروحانية في تلات أسئلة أساسية: شو لازم يتغيّر؟ شو لازم نحافظ عليه وما نخسره؟ وشو الفرص الجديدة اللي ممكن تظهر إذا الناس كانت مستعدّة تعيد التفكير بالطرق القديمة؟">Im Mittelpunkt dieser spirituellen Betrachtung stehen drei Fragen: Was muss sich verändern? Was darf nicht verloren gehen? Und welche neuen Möglichkeiten können entstehen, wenn Menschen bereit sind, alte Wege zu überdenken?</p>
-  <p data-de="Elias betrachtet 2027 als Anlass, genauer hinzusehen: auf Entwicklungen in der Welt, auf Veränderungen im persönlichen Leben und auf Entscheidungen, die Menschen selbst treffen können. Tarot und Intuition können dabei Denkanstöße geben. Sie können jedoch weder Kriege, Wahlen, Naturereignisse noch persönliche Schicksale zuverlässig vorhersagen." data-ar="إلياس بيشوف بسنة ٢٠٢٧ فرصة لننتبه أكتر: للتغيّرات بالعالم، وللتغيّرات بحياتنا الشخصية، وللقرارات اللي كل شخص فيه ياخدها بنفسه. التاروت والحدس ممكن يعطوا أفكار وأسئلة للتأمّل، بس ما بيقدروا يتنبّؤوا بشكل موثوق بالحروب أو الانتخابات أو الكوارث الطبيعية أو مصير الأشخاص.">Elias betrachtet 2027 als Anlass, genauer hinzusehen: auf Entwicklungen in der Welt, auf Veränderungen im persönlichen Leben und auf Entscheidungen, die Menschen selbst treffen können. Tarot und Intuition können dabei Denkanstöße geben. Sie können jedoch weder Kriege, Wahlen, Naturereignisse noch persönliche Schicksale zuverlässig vorhersagen.</p>
-  <div class="highlight">
-    <p class="lead" data-de="Die Zukunft ist kein fertiges Buch. Sie entsteht auch durch das, was Menschen heute entscheiden und morgen verändern." data-ar="المستقبل مش كتاب مكتوب من قبل. هو كمان بيتشكّل من قرارات الناس اليوم ومن التغييرات اللي بيعملوها بكرا.">Die Zukunft ist kein fertiges Buch. Sie entsteht auch durch das, was Menschen heute entscheiden und morgen verändern.</p>
+<section class="prediction" id="prediction">
+  <div class="container">
+    <h2 class="section-title" data-de="Elias' Prognose für 2027" data-ar="توقّعات إلياس لسنة 2027">Elias' Prognose für 2027</h2>
+    <p class="section-subtitle" data-de="2027 – ein Jahr der Veränderung." data-ar="2027 – سنة التغيير.">2027 – ein Jahr der Veränderung.</p>
+    <div class="prediction-text panel">
+      <h3 data-de="Ein Jahr, in dem vieles in Bewegung kommt" data-ar="سنة كتير أمور فيها رح تتحرّك">Ein Jahr, in dem vieles in Bewegung kommt</h3>
+      <p data-de="Aus meiner persönlichen spirituellen Sicht könnte 2027 ein Jahr werden, in dem sich vieles verändert. Gewohnte Sicherheiten können ins Wanken geraten. Menschen werden möglicherweise gezwungen sein, Entscheidungen zu überdenken und neue Wege einzuschlagen."
+         data-ar="من وجهة نظري الروحانية الشخصية، ممكن تكون سنة 2027 سنة تغييرات كبيرة. أمور كان الناس معتبرينها مضمونة ممكن تتغيّر، وكتير أشخاص يمكن يضطرّوا يعيدوا التفكير بقراراتن ويفتحوا طرق جديدة.">
+         Aus meiner persönlichen spirituellen Sicht könnte 2027 ein Jahr werden, in dem sich vieles verändert. Gewohnte Sicherheiten können ins Wanken geraten. Menschen werden möglicherweise gezwungen sein, Entscheidungen zu überdenken und neue Wege einzuschlagen.
+      </p>
+      <h3 data-de="Welt und Gesellschaft" data-ar="العالم والمجتمع">Welt und Gesellschaft</h3>
+      <p data-de="Die Welt könnte weiterhin von politischen Spannungen, wirtschaftlichen Unsicherheiten und schnellen technologischen Entwicklungen geprägt sein. Entscheidungen von Regierungen und Veränderungen zwischen Ländern könnten viele Menschen beschäftigen. Auch der Umgang mit Natur, Klima und Ressourcen dürfte stärker in den Mittelpunkt rücken."
+         data-ar="ممكن يضلّ العالم يواجه توتّرات سياسية، وعدم استقرار اقتصادي، وتطوّرات تكنولوجية سريعة. قرارات الحكومات والتغييرات بين الدول ممكن تشغل بال كتير ناس. وكمان موضوع الطبيعة والمناخ والموارد ممكن يصير أهمّ.">
+         Die Welt könnte weiterhin von politischen Spannungen, wirtschaftlichen Unsicherheiten und schnellen technologischen Entwicklungen geprägt sein. Entscheidungen von Regierungen und Veränderungen zwischen Ländern könnten viele Menschen beschäftigen. Auch der Umgang mit Natur, Klima und Ressourcen dürfte stärker in den Mittelpunkt rücken.
+      </p>
+      <h3 data-de="Menschen und persönliche Entscheidungen" data-ar="الناس والقرارات الشخصية">Menschen und persönliche Entscheidungen</h3>
+      <p data-de="Für viele könnte 2027 eine Zeit sein, in der Beziehungen, Freundschaften und berufliche Ziele neu bewertet werden. Manche Wege könnten zu Ende gehen, während andere Möglichkeiten entstehen. Es wird wichtig sein, nicht aus Angst oder Druck zu handeln, sondern aufmerksam zu bleiben und Entscheidungen gut zu prüfen."
+         data-ar="بالنسبة لكتير ناس، ممكن تكون 2027 فترة لإعادة تقييم العلاقات والصداقات والأهداف المهنية. في طرق ممكن تخلص، وبالمقابل ممكن تظهر فرص جديدة. المهم ما يكون التصرّف نابع من الخوف أو الضغط، بل من الانتباه والتفكير قبل القرار.">
+         Für viele könnte 2027 eine Zeit sein, in der Beziehungen, Freundschaften und berufliche Ziele neu bewertet werden. Manche Wege könnten zu Ende gehen, während andere Möglichkeiten entstehen. Es wird wichtig sein, nicht aus Angst oder Druck zu handeln, sondern aufmerksam zu bleiben und Entscheidungen gut zu prüfen.
+      </p>
+      <h3 data-de="Meine Botschaft für 2027" data-ar="رسالتي لسنة 2027">Meine Botschaft für 2027</h3>
+      <p data-de="Beobachte genau, was sich um dich herum verändert. Vertraue nicht blind jedem Versprechen. Achte auf deine Entscheidungen, deine Familie, deine Gesundheit und deine finanzielle Sicherheit. Veränderungen müssen nicht nur etwas Schlechtes bedeuten – sie können auch eine Gelegenheit sein, das eigene Leben bewusster zu gestalten."
+         data-ar="راقب منيح التغييرات اللي حواليك. ما تثق بشكل أعمى بكل وعد. انتبه لقراراتك، لعيلتك، لصحتك، ولوضعك المادي. التغيير مش دايماً شي سيّئ، ممكن كمان يكون فرصة لترتّب حياتك بطريقة أوعى.">
+         Beobachte genau, was sich um dich herum verändert. Vertraue nicht blind jedem Versprechen. Achte auf deine Entscheidungen, deine Familie, deine Gesundheit und deine finanzielle Sicherheit. Veränderungen müssen nicht nur etwas Schlechtes bedeuten – sie können auch eine Gelegenheit sein, das eigene Leben bewusster zu gestalten.
+      </p>
+      <div class="warning" data-de="Diese Prognose ist Elias' persönliche spirituelle Einschätzung und keine bestätigte Vorhersage konkreter Ereignisse. Sie soll zum Nachdenken anregen und ersetzt keine verlässlichen Nachrichten oder professionelle Beratung."
+           data-ar="هالتوقّعات هي قراءة روحانية شخصية من إلياس، ومش تأكيد لأحداث مستقبلية. الهدف منها تشجيع التفكير، وما بتستبدل الأخبار الموثوقة أو استشارة المختصّين.">
+        Diese Prognose ist Elias' persönliche spirituelle Einschätzung und keine bestätigte Vorhersage konkreter Ereignisse. Sie soll zum Nachdenken anregen und ersetzt keine verlässlichen Nachrichten oder professionelle Beratung.
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="eyebrow" data-de="Ein kurzer persönlicher Hintergrund" data-ar="لمحة شخصية قصيرة">Ein kurzer persönlicher Hintergrund</div>
-  <h2 data-de="Ein Teil seiner Wurzeln" data-ar="جزء من جذوره">Ein Teil seiner Wurzeln</h2>
-  <p data-de="Elias hat seine Wurzeln im Libanon. Diese Herkunft gehört zu seiner persönlichen Geschichte und zu seinem Blick auf Menschen und die Welt. Im Mittelpunkt von ELIAS SPIRIT steht jedoch nicht ein einzelnes Land, sondern die Frage, wie Menschen mit Veränderungen, Unsicherheit und neuen Möglichkeiten umgehen." data-ar="جذور إلياس من لبنان، وهالشي جزء من قصته الشخصية ومن نظرته للناس والعالم. بس ELIAS SPIRIT مش محصور ببلد معيّن؛ التركيز هو على كيف الناس بتتعامل مع التغيّرات وعدم اليقين والفرص الجديدة.">Elias hat seine Wurzeln im Libanon. Diese Herkunft gehört zu seiner persönlichen Geschichte und zu seinem Blick auf Menschen und die Welt. Im Mittelpunkt von ELIAS SPIRIT steht jedoch nicht ein einzelnes Land, sondern die Frage, wie Menschen mit Veränderungen, Unsicherheit und neuen Möglichkeiten umgehen.</p>
-</section>
-
-<section>
-  <div class="eyebrow" data-de="Transparenz" data-ar="توضيح مهم">Transparenz</div>
-  <h2 data-de="Was diese Seite ist – und was nicht" data-ar="شو هي هالصفحة وشو مش هي">Was diese Seite ist – und was nicht</h2>
-  <p data-de="Die Abschnitte über 2027 verbinden allgemeine Zukunftsanalysen mit einer spirituellen Perspektive. Wirtschaftliche und politische Ausblicke sind Einschätzungen, keine Gewissheiten. Spirituelle und intuitive Deutungen sind persönliche Interpretationen und keine wissenschaftlich gesicherten Vorhersagen. Sie ersetzen weder Nachrichten und unabhängige Informationen noch medizinische, rechtliche oder finanzielle Beratung." data-ar="الأقسام عن سنة ٢٠٢٧ بتجمع بين تحليلات عامة للمستقبل ومنظور روحاني. التوقعات الاقتصادية والسياسية هي تقديرات، مش حقائق مضمونة. والقراءات الروحانية والحدسية هي تفسيرات شخصية، مش تنبؤات مثبتة علمياً. وهي ما بتستبدل الأخبار والمعلومات المستقلة ولا الاستشارات الطبية أو القانونية أو المالية.">Die Abschnitte über 2027 verbinden allgemeine Zukunftsanalysen mit einer spirituellen Perspektive. Wirtschaftliche und politische Ausblicke sind Einschätzungen, keine Gewissheiten. Spirituelle und intuitive Deutungen sind persönliche Interpretationen und keine wissenschaftlich gesicherten Vorhersagen. Sie ersetzen weder Nachrichten und unabhängige Informationen noch medizinische, rechtliche oder finanzielle Beratung.</p>
-</section>
-
-<section>
-  <div class="eyebrow" data-de="Hintergrund zum Jahresausblick" data-ar="مصادر نظرة السنة">Hintergrund zum Jahresausblick</div>
-  <h2 data-de="Weiterführende Analysen" data-ar="تحليلات ومصادر إضافية">Weiterführende Analysen</h2>
-  <p data-de="Die allgemeinen Themen dieses Ausblicks orientieren sich an veröffentlichten internationalen Wirtschafts- und Risikoanalysen. Diese Quellen beschreiben mögliche Entwicklungen und Risiken – sie sagen die Zukunft nicht sicher voraus." data-ar="المواضيع العامة بهالنظرة مستندة إلى تحليلات اقتصادية ودولية منشورة. هالمصادر بتعرض تطوّرات ومخاطر محتملة، لكنها ما بتعرف المستقبل بشكل أكيد.">Die allgemeinen Themen dieses Ausblicks orientieren sich an veröffentlichten internationalen Wirtschafts- und Risikoanalysen. Diese Quellen beschreiben mögliche Entwicklungen und Risiken – sie sagen die Zukunft nicht sicher voraus.</p>
-  <div class="sources">
-    <a href="https://www.chathamhouse.org/publications/the-world-today/2026-12/world-2027" target="_blank" rel="noopener">Chatham House – The World in 2027</a>
-    <a href="https://www.cidob.org/en/publications/world-2027-ten-issues-will-mark-international-agenda" target="_blank" rel="noopener">CIDOB – The World in 2027: Ten Issues</a>
-    <a href="https://www.oecd.org/en/publications/oecd-economic-outlook-interim-report-september-2026_f751d02b-en/full-report.html" target="_blank" rel="noopener">OECD – Economic Outlook</a>
-    <a href="https://www.oxfordeconomics.com/resource/global-key-themes-2027/" target="_blank" rel="noopener">Oxford Economics – Global Key Themes 2027</a>
+<section class="tips-section" id="tips">
+  <div class="container">
+    <h2 class="section-title" data-de="250 Tipps von Elias für 2027" data-ar="250 نصيحة من إلياس لسنة 2027">250 Tipps von Elias für 2027</h2>
+    <p class="section-subtitle" data-de="Kurze persönliche Ratschläge: Wie solltest du handeln? Worauf solltest du achten? Was solltest du beobachten?"
+       data-ar="نصائح شخصية قصيرة: كيف لازم تتصرّف؟ على شو لازم تنتبه؟ وشو لازم تراقب؟">
+       Kurze persönliche Ratschläge: Wie solltest du handeln? Worauf solltest du achten? Was solltest du beobachten?
+    </p>
+    <div class="tip-tools">
+      <input class="tip-search" id="tipSearch" type="search" placeholder="Tipps durchsuchen..." oninput="renderTips()" aria-label="Tipps durchsuchen">
+    </div>
+    <div class="tip-count" id="tipCount">250 Tipps</div>
+    <div class="tip-grid" id="tipGrid"></div>
   </div>
 </section>
 
+<section id="future">
+  <div class="container">
+    <div class="future-2028">
+      <div class="eyebrow" data-de="Ein Ausblick" data-ar="نظرة للمستقبل">Ein Ausblick</div>
+      <h2 data-de="Und meine Prognose für 2028 ..." data-ar="وتوقّعاتي لسنة 2028...">Und meine Prognose für 2028 ...</h2>
+      <p data-de="2028 wird noch härter als 2027. Mehr dazu werde ich noch vor Ende 2027 veröffentlichen."
+         data-ar="سنة 2028 رح تكون أصعب من 2027. رح أنشر المزيد عن توقّعاتي قبل نهاية سنة 2027.">
+         2028 wird noch härter als 2027. Mehr dazu werde ich noch vor Ende 2027 veröffentlichen.
+      </p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <span class="brand">ELIAS SPIRIT</span>
-  <p data-de="Ein Blick auf Möglichkeiten. Raum für eigene Entscheidungen." data-ar="نظرة على الاحتمالات، ومساحة لقراراتك الخاصة.">Ein Blick auf Möglichkeiten. Raum für eigene Entscheidungen.</p>
-  <p>© 2026 ELIAS SPIRIT</p>
+  <strong>ELIAS SPIRIT</strong>
+  <p data-de="Intuition · Kartenlegen · Kaffeesatzlesen" data-ar="الحدس · قراءة الورق · قراءة الفنجان">Intuition · Kartenlegen · Kaffeesatzlesen</p>
+  <p class="disclaimer" data-de="Spirituelle Deutungen und persönliche Einschätzungen dienen der Unterhaltung und Selbstreflexion. Sie sind keine Garantie für zukünftige Ereignisse und ersetzen keine medizinische, rechtliche oder finanzielle Beratung."
+     data-ar="التفسيرات الروحانية والآراء الشخصية هدفها التسلية والتأمّل الذاتي. ما بتضمن أحداث المستقبل وما بتستبدل الاستشارة الطبية أو القانونية أو المالية.">
+    Spirituelle Deutungen und persönliche Einschätzungen dienen der Unterhaltung und Selbstreflexion. Sie sind keine Garantie für zukünftige Ereignisse und ersetzen keine medizinische, rechtliche oder finanzielle Beratung.
+  </p>
+  <small>© <span id="year"></span> ELIAS SPIRIT</small>
 </footer>
 
 <script>
-function setLanguage(lang) {
+const tips = [
+["Handle nicht aus Wut. Warte, bis du ruhig bist, bevor du eine wichtige Entscheidung triffst.",
+"لا تتصرّف وقت الغضب. استنّى لتهدى قبل ما تاخد قرار مهم."],
+["Vertraue nicht jedem Versprechen. Beobachte, ob die Taten zu den Worten passen.",
+"ما تثق بكل وعد. راقب إذا الأفعال بتطابق الحكي."],
+["Achte auf deine Ausgaben. Überlege zweimal, bevor du Geld für Unnötiges ausgibst.",
+"انتبه لمصاريفك. فكّر مرتين قبل ما تصرف مصاري على شي مش ضروري."],
+["Nimm dir Zeit für deine Familie. Zeige den Menschen, die dir wichtig sind, dass du für sie da bist.",
+"خصّص وقت لعيلتك. فرجي الناس المهمّين بحياتك إنك حدّن."],
+["Beobachte Veränderungen bei der Arbeit. Bereite dich auf neue Aufgaben vor, statt sie zu fürchten.",
+"راقب التغييرات بالشغل. حضّر حالك للمسؤوليات الجديدة بدل ما تخاف منها."],
+["Höre zu, bevor du antwortest. Nicht jedes Missverständnis muss zu einem Streit werden.",
+"اسمع قبل ما تجاوب. مش كل سوء تفاهم لازم يتحوّل لخلاف."],
+["Schütze deine persönlichen Informationen. Erzähle nicht jedem deine privaten Angelegenheiten.",
+"حافظ على خصوصيتك. ما تحكي أمورك الشخصية لكل الناس."],
+["Prüfe wichtige Nachrichten, bevor du sie weiterleitest. Nicht alles, was du liest, ist wahr.",
+"تأكّد من الأخبار المهمة قبل ما تبعتها لغيرك. مش كل شي بتقراه صحيح."],
+["Achte auf deinen Schlaf. Gönne dir regelmäßig Ruhe und Erholung.",
+"انتبه لنومك. أعطي حالك وقت للراحة والاستجمام."],
+["Lass dich nicht zu schnellen Entscheidungen drängen. Bitte um Bedenkzeit, wenn du sie brauchst.",
+"ما تخلي حدا يستعجلك بقرار. اطلب وقت للتفكير إذا كنت بحاجة."],
+["Beobachte, wie Menschen dich behandeln. Achte mehr auf ihr Verhalten als auf schöne Worte.",
+"راقب كيف الناس بتعاملك. ركّز على تصرّفاتن أكتر من الكلام الحلو."],
+["Halte deine Versprechen. Sei ehrlich, auch wenn die Wahrheit manchmal unbequem ist.",
+"التزم بوعودك. كون صريح حتى لو الحقيقة أوقات مش سهلة."],
+["Lerne etwas Neues. Eine kleine Fähigkeit kann dir später viele Türen öffnen.",
+"تعلّم شي جديد. مهارة صغيرة ممكن تفتحلك أبواب بالمستقبل."],
+["Vergleiche dich nicht ständig mit anderen. Konzentriere dich auf deinen eigenen Fortschritt.",
+"ما تضلّ تقارن حالك بالآخرين. ركّز على تقدّمك إنت."],
+["Achte auf Warnzeichen bei Angeboten. Lies Bedingungen genau, bevor du etwas unterschreibst.",
+"انتبه للإشارات التحذيرية بالعروض. اقرأ الشروط منيح قبل ما توقّع."],
+["Nimm Abstand von ständigem Streit. Nicht jede Diskussion verdient deine Energie.",
+"خد مسافة من الخلافات المستمرة. مش كل نقاش بيستاهل طاقتك."],
+["Sprich offen über deine Bedürfnisse. Erwarte nicht, dass andere deine Gedanken erraten.",
+"عبّر بصراحة عن احتياجاتك. ما تتوقّع من غيرك يعرف شو ببالك."],
+["Plane deine Woche. Kleine Schritte helfen dir, auch große Ziele zu erreichen.",
+"خطّط لأسبوعك. الخطوات الصغيرة بتساعدك توصل لأهداف كبيرة."],
+["Achte auf deine Gesundheit. Ignoriere Beschwerden nicht und hole bei Bedarf fachlichen Rat.",
+"اهتم بصحتك. ما تتجاهل الأعراض واطلب نصيحة مختص إذا لزم الأمر."],
+["Bewahre Ruhe bei Veränderungen. Informiere dich, bevor du voreilige Schlüsse ziehst.",
+"حافظ على هدوئك وقت التغييرات. اسأل وتأكد قبل ما تستنتج بسرعة."],
+["Wähle deine Freunde bewusst. Suche Menschen, die dich respektieren und ehrlich mit dir sind.",
+"اختار أصحابك بوعي. قرّب من الناس اللي بيحترموك وبيكونوا صريحين معك."],
+["Lerne, Nein zu sagen. Du musst nicht jede Bitte erfüllen, wenn sie dir schadet.",
+"تعلّم تقول لأ. مش لازم توافق على كل طلب إذا كان رح يضرّك."],
+["Bewahre wichtige Dokumente sicher auf. Kontrolliere Fristen und Termine rechtzeitig.",
+"حافظ على أوراقك المهمة بمكان آمن. راقب المواعيد والمهل من بكير."],
+["Vermeide unnötige Risiken mit deinem Geld. Informiere dich genau, bevor du investierst.",
+"تجنّب المخاطرة غير الضرورية بمصرياتك. افهم الموضوع منيح قبل أي استثمار."],
+["Beobachte deine Beziehung ehrlich. Sprich Probleme an, statt sie lange zu verstecken.",
+"قيّم علاقتك بصراحة. احكي عن المشاكل بدل ما تضلّ مخبّيها."],
+["Nimm Kritik nicht sofort persönlich. Prüfe, ob etwas Nützliches darin steckt.",
+"ما تاخد كل انتقاد بشكل شخصي. شوف إذا فيه شي ممكن تستفيد منه."],
+["Gib nicht jedem Gerücht Glauben. Suche nach verlässlichen Informationen.",
+"ما تصدّق كل إشاعة. دوّر على معلومات من مصادر موثوقة."],
+["Achte darauf, wem du vertraust. Vertrauen sollte wachsen und nicht erzwungen werden.",
+"انتبه لمين بتعطي ثقتك. الثقة لازم تكبر مع الوقت وما لازم تكون بالإجبار."],
+["Lass alte Fehler nicht dein ganzes Jahr bestimmen. Lerne daraus und gehe weiter.",
+"ما تخلي أخطاء الماضي تتحكّم بكل سنتك. تعلّم منها وكمّل طريقك."],
+["Halte deine Umgebung ordentlich. Eine klare Umgebung kann dir beim Denken helfen.",
+"رتّب المكان اللي حواليك. الجو المرتّب ممكن يساعدك تفكّر بوضوح."],
+["Behalte deine Ziele im Blick. Lass dich nicht von jeder Ablenkung aufhalten.",
+"خلّي أهدافك قدّام عيونك. ما تسمح لكل شي يشتّتك عن طريقك."],
+["Achte auf den Ton deiner Worte. Respektvolle Gespräche können viele Konflikte verhindern.",
+"انتبه لطريقة حكيك. الكلام باحترام ممكن يمنع خلافات كتيرة."],
+["Prüfe neue Bekanntschaften in Ruhe. Gib Nähe und Vertrauen nicht überstürzt.",
+"تعرّف على الناس الجداد على مهلك. ما تعطي القرب والثقة بسرعة."],
+["Nimm dir Zeit für dich selbst. Du musst nicht immer für alle erreichbar sein.",
+"خصّص وقت لحالك. مش لازم تكون متوفّر للكل طول الوقت."],
+["Beobachte deine Gewohnheiten. Ändere Schritt für Schritt, was dir nicht guttut.",
+"راقب عاداتك. غيّر شوي شوي كل شي ما عم يفيدك."],
+["Bleibe flexibel im Beruf. Sei offen für Weiterbildung und neue Möglichkeiten.",
+"خليك مرن بالشغل. كون منفتح على التعلّم وفرص جديدة."],
+["Unterschreibe nichts, was du nicht verstehst. Frage nach und lies alles sorgfältig.",
+"ما توقّع على شي مش فاهمه. اسأل واقرأ كل التفاصيل منيح."],
+["Achte auf deine digitale Sicherheit. Verwende sichere Passwörter und prüfe verdächtige Nachrichten.",
+"انتبه لأمانك الرقمي. استعمل كلمات مرور قوية ودقّق بالرسائل المشبوهة."],
+["Löse Probleme frühzeitig. Kleine Schwierigkeiten werden oft größer, wenn man sie ignoriert.",
+"حلّ المشاكل من بكير. المشاكل الصغيرة ممكن تكبر إذا تجاهلتها."],
+["Sei geduldig mit dir selbst. Fortschritt braucht Zeit und nicht jeder Tag muss perfekt sein.",
+"كون صبور مع حالك. التقدّم بده وقت ومش لازم كل يوم يكون مثالي."],
+["Behalte wichtige Kontakte. Eine ehrliche Nachricht kann eine wertvolle Verbindung stärken.",
+"حافظ على علاقاتك المهمة. رسالة صادقة ممكن تقوّي علاقة غالية."],
+["Achte auf deine Grenzen. Erkläre ruhig, was du akzeptierst und was nicht.",
+"انتبه لحدودك. وضّح بهدوء شو بتقبل وشو ما بتقبل."],
+["Beobachte, wohin deine Zeit geht. Verwende sie bewusster für Dinge, die dir wichtig sind.",
+"راقب وين عم يروح وقتك. استعمله بوعي للأمور المهمة بحياتك."],
+["Lass dich nicht von Angst lähmen. Sammle Informationen und mache einen realistischen Plan.",
+"ما تخلي الخوف يجمّدك. اجمع معلومات وحطّ خطة واقعية."],
+["Sprich Missverständnisse direkt an. Vermutungen ersetzen kein ehrliches Gespräch.",
+"واجه سوء التفاهم بالحكي المباشر. التخمين ما بيحلّ محل الحوار الصريح."],
+["Achte auf deine Energie. Reduziere Verpflichtungen, die dich dauerhaft erschöpfen.",
+"انتبه لطاقتك. خفّف الالتزامات اللي عم تستنزفك بشكل مستمر."],
+["Plane für unerwartete Ausgaben. Eine kleine Rücklage kann dir Sicherheit geben.",
+"حضّر حالك للمصاريف المفاجئة. مبلغ صغير على جنب ممكن يعطيك أمان."],
+["Lerne aus den Erfahrungen anderer, aber entscheide selbst. Dein Weg muss nicht dem Weg anderer gleichen.",
+"تعلّم من تجارب غيرك، بس قرّر بنفسك. طريقك مش لازم يكون متل طريق الآخرين."],
+["Achte auf Taten statt Versprechen. Beständigkeit zeigt sich mit der Zeit.",
+"ركّز على الأفعال مش الوعود. الاستمرارية بتبين مع الوقت."],
+["Nimm dir Zeit, bevor du eine Beziehung beendest oder beginnst. Sei ehrlich zu dir und dem anderen Menschen.",
+"خد وقتك قبل ما تنهي علاقة أو تبلّش وحدة. كون صريح مع حالك ومع الشخص التاني."],
+["Beobachte Entwicklungen in deiner Umgebung. Gute Vorbereitung ist besser als Panik.",
+"راقب التطورات حواليك. التحضير الجيد أحسن من الهلع."],
+["Vergiss deine Freude nicht. Plane auch schöne Momente und nicht nur Pflichten.",
+"ما تنسى فرحتك. خطّط للحظات حلوة، مش بس للواجبات."]
+];
+
+const prefixes = [
+["Mein Tipp für dich: ", "نصيحتي إلك: "],
+["Denk im Jahr 2027 daran: ", "تذكّر بسنة 2027: "],
+["Achte besonders auf Folgendes: ", "انتبه بشكل خاص لهالشغلة: "],
+["Eine wichtige Erinnerung für dich: ", "تذكير مهم إلك: "],
+["Nimm diesen Rat mit: ", "خد هالنصيحة معك: "]
+];
+
+let currentLanguage = "de";
+let allTips = [];
+
+function startSite(lang) {
+  currentLanguage = lang;
+  document.getElementById("languageScreen").style.display = "none";
+  document.getElementById("intro").classList.add("active");
+  changeLanguage(lang);
+  setTimeout(enterSite, 7000);
+}
+function enterSite() {
+  document.getElementById("intro").classList.remove("active");
+}
+function changeLanguage(lang) {
+  currentLanguage = lang;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.body.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("languageSelect").value = lang;
 
-  document.querySelectorAll("[data-de]").forEach(function(element) {
-    element.textContent = element.getAttribute("data-" + lang);
+  document.querySelectorAll("[data-de][data-ar]").forEach(el => {
+    el.textContent = el.dataset[lang];
   });
 
-  document.getElementById("deBtn").classList.toggle("active", lang === "de");
-  document.getElementById("arBtn").classList.toggle("active", lang === "ar");
-
-  document.title = lang === "de"
-    ? "ELIAS SPIRIT | Ein Blick auf 2027"
-    : "ELIAS SPIRIT | نظرة إلى سنة ٢٠٢٧";
+  document.getElementById("tipSearch").placeholder =
+    lang === "de" ? "Tipps durchsuchen..." : "ابحث بين النصائح...";
+  renderTips();
 }
+function buildTips() {
+  allTips = [];
+  for (let i = 0; i < 250; i++) {
+    const tip = tips[(i * 17 + Math.floor(i / 5)) % tips.length];
+    const prefix = prefixes[i % prefixes.length];
+    allTips.push({
+      number: i + 1,
+      de: prefix[0] + tip[0],
+      ar: prefix[1] + tip[1]
+    });
+  }
+}
+function renderTips() {
+  const grid = document.getElementById("tipGrid");
+  const search = document.getElementById("tipSearch").value.trim().toLowerCase();
+  const filtered = allTips.filter(t => t[currentLanguage].toLowerCase().includes(search));
+  document.getElementById("tipCount").textContent =
+    currentLanguage === "de"
+      ? filtered.length + " von 250 Tipps"
+      : filtered.length + " من أصل 250 نصيحة";
+
+  grid.innerHTML = "";
+  filtered.forEach(tip => {
+    const card = document.createElement("article");
+    card.className = "tip-card";
+    const number = document.createElement("div");
+    number.className = "tip-number";
+    number.textContent = (currentLanguage === "de" ? "TIPP " : "نصيحة ") + tip.number;
+    const text = document.createElement("p");
+    text.textContent = tip[currentLanguage];
+    card.append(number, text);
+    grid.appendChild(card);
+  });
+}
+buildTips();
+renderTips();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
