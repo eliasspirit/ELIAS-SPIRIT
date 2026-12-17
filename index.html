@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b19">
+<title>ELIAS SPIRIT – Die Welt hinter dem Sichtbaren</title>
+
+<style>
+:root {
+    --gold: #e8c987;
+    --gold-light: #fff0c8;
+    --night: #080b19;
+    --purple: #211b39;
+    --text: #f5eee2;
+    --muted: #c9c0d0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--night);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.85;
+    overflow-x: hidden;
+}
+
+button, a {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HINTERGRUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 50% 0%, #41305c 0%, transparent 48%),
+        radial-gradient(ellipse at 10% 70%, #171a39 0%, transparent 50%),
+        linear-gradient(180deg, #101126, #080b19 75%);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 70% 40%, #f6d99c 50%, transparent 100%),
+        radial-gradient(2px 2px at 45% 80%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 90% 15%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 30% 55%, #f6d99c 50%, transparent 100%);
+    background-size: 350px 350px;
+    animation: stars 30s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-350px); }
+}
+
+/* ERÖFFNUNG */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background:
+        radial-gradient(ellipse at 50% 65%, #32284b, #090b19 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-scene {
+    position: relative;
+    width: min(440px, 90vw);
+    height: 390px;
+    overflow: hidden;
+}
+
+.mist {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 85%, rgba(196,174,225,.23), transparent 60%);
+    animation: mistMove 6s ease-in-out infinite alternate;
+}
+
+@keyframes mistMove {
+    from { transform: translateX(-20px) scale(1); }
+    to { transform: translateX(20px) scale(1.15); }
+}
+
+.man-shadow {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 270px;
+    animation: approach 7s ease-in-out forwards;
+}
+
+.man-shadow .head {
+    width: 46px;
+    height: 54px;
+    background: #02030a;
+    border-radius: 50%;
+    margin: auto;
+    box-shadow: 0 0 25px rgba(0,0,0,.8);
+}
+
+.man-shadow .body {
+    width: 88px;
+    height: 160px;
+    margin: -2px auto 0;
+    background: linear-gradient(90deg, #02030a, #11101c, #02030a);
+    clip-path: polygon(28% 0,72% 0,100% 100%,0 100%);
+}
+
+@keyframes approach {
+    0% { transform: translate(-50%, 100px) scale(.65); opacity: .3; }
+    60% { transform: translate(-50%, 15px) scale(.9); opacity: 1; }
+    100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+
+.gate {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 275px;
+    border: 5px solid #d5b36c;
+    border-bottom: none;
+    border-radius: 100px 100px 0 0;
+    box-shadow: 0 0 20px #d5b36c, inset 0 0 35px rgba(232,201,135,.4);
+    opacity: .75;
+    animation: gateGlow 3s ease-in-out infinite alternate;
+}
+
+.gate::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255,235,180,.7);
+    border-radius: 100px 100px 0 0;
+}
+
+.gate-light {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 125px;
+    height: 235px;
+    transform: translateX(-50%);
+    border-radius: 100px 100px 0 0;
+    background: linear-gradient(0deg, #fff1bd, #d9b66d 50%, transparent);
+    opacity: .35;
+    filter: blur(18px);
+    animation: gateGlow 2s infinite alternate;
+}
+
+@keyframes gateGlow {
+    from { opacity: .4; filter: brightness(.8); }
+    to { opacity: 1; filter: brightness(1.5); }
+}
+
+.intro-title {
+    color: var(--gold);
+    letter-spacing: 6px;
+    font-size: clamp(30px, 7vw, 55px);
+    margin-top: 15px;
+    text-shadow: 0 0 25px rgba(232,201,135,.6);
+}
+
+.intro-subtitle {
+    color: #e9dfd0;
+    font-style: italic;
+    margin: 10px 0 25px;
+}
+
+.enter-button {
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    background: rgba(232,201,135,.1);
+    padding: 13px 30px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.enter-button:hover {
+    background: var(--gold);
+    color: #15101f;
+    box-shadow: 0 0 25px rgba(232,201,135,.5);
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(8,11,25,.91);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(232,201,135,.25);
+}
+
+.nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 23px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #e4d8c6;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+/* ALLGEMEINES LAYOUT */
+
+.container {
+    max-width: 1000px;
+    padding: 0 22px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 20px;
+    position: relative;
+}
+
+.hero::before {
+    content: "✧";
+    position: absolute;
+    font-size: 280px;
+    color: rgba(232,201,135,.035);
+}
+
+.hero-content {
+    position: relative;
+}
+
+.hero-symbol {
+    font-size: 65px;
+    color: var(--gold);
+    text-shadow: 0 0 35px #d9b66d;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 76px);
+    letter-spacing: 7px;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(232,201,135,.3);
+    margin: 10px 0;
+}
+
+.hero p {
+    color: #ded4c6;
+    font-size: 19px;
+    font-style: italic;
+    max-width: 650px;
+    margin: 10px auto;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    color: var(--gold-light);
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+section.content-section {
+    padding: 65px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--gold);
+    font-size: clamp(27px, 5vw, 39px);
+    margin-bottom: 15px;
+}
+
+.section-intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 720px;
+    margin: 0 auto 35px;
+    font-style: italic;
+}
+
+.card {
+    padding: 30px;
+    border: 1px solid rgba(232,201,135,.23);
+    background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.02));
+    border-radius: 20px;
+    margin: 24px 0;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+.card h3 {
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    margin: 12px 0;
+}
+
+.quote {
+    text-align: center;
+    color: var(--gold-light);
+    font-size: 22px;
+    font-style: italic;
+    padding: 25px 10px;
+}
+
+.divider {
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto;
+    box-shadow: 0 0 12px var(--gold);
+}
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 17px;
+}
+
+.topic {
+    padding: 22px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(232,201,135,.2);
+    border-radius: 15px;
+}
+
+.topic h3 {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+.topic p {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+footer {
+    padding: 50px 20px;
+    border-top: 1px solid rgba(232,201,135,.2);
+    text-align: center;
+    color: var(--muted);
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.small-note {
+    font-size: 13px;
+    color: #aaa1b1;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 0;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 7px;
+        border-bottom: 1px solid rgba(232,201,135,.12);
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- GEHEIMNISVOLLE ERÖFFNUNG -->
+
+<div class="intro-screen" id="intro">
+    <div class="intro-scene">
+        <div class="mist"></div>
+        <div class="gate"></div>
+        <div class="gate-light"></div>
+        <div class="man-shadow">
+            <div class="head"></div>
+            <div class="body"></div>
+        </div>
+    </div>
+
+    <div class="intro-title">ELIAS SPIRIT</div>
+
+    <p class="intro-subtitle">
+        Nicht alles, was uns bewegt, ist mit den Augen sichtbar.
+    </p>
+
+    <button class="enter-button" onclick="enterWorld()">
+        Das Tor öffnen ✨
+    </button>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <nav class="nav">
+        <a href="#start" class="logo">ELIAS SPIRIT</a>
+
+        <button class="menu-toggle" onclick="toggleMenu()">
+            ☰ Menü
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#start">Startseite</a>
+            <a href="#elias">Wer ist Elias?</a>
+            <a href="#talent">Sein Talent</a>
+            <a href="#deutungen">Deutungen</a>
+            <a href="#2027">Das Jahr 2027</a>
+            <a href="#libanon">Libanon</a>
+            <a href="#welt">Die Welt</a>
+            <a href="#botschaft">Botschaft</a>
+        </div>
+    </nav>
+</header>
+
+<!-- STARTSEITE -->
+
+<main>
+
+<section class="hero" id="start">
+    <div class="hero-content">
+        <div class="hero-symbol">✧ 🪽 ✧</div>
+
+        <h1>ELIAS SPIRIT</h1>
+
+        <p>
+            Eine Reise zwischen Intuition, Tarot, geheimnisvollen
+            Eindrücken und den Fragen nach der Zukunft.
+        </p>
+
+        <p>
+            Willkommen an einem Ort, an dem das Unbekannte
+            zum Nachdenken einlädt.
+        </p>
+
+        <a class="hero-button" href="#elias">
+            Die Geschichte von Elias entdecken
+        </a>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WER IST ELIAS -->
+
+<section class="content-section" id="elias">
+<div class="container">
+
+    <h2 class="section-title">Wer ist Elias?</h2>
+
+    <p class="section-intro">
+        Ein Mensch aus dem Libanon. Ein Interesse an den Geheimnissen
+        des Lebens. Und eine besondere Leidenschaft für Spiritualität.
+    </p>
+
+    <div class="card">
+        <h3>Die Geschichte hinter ELIAS SPIRIT</h3>
+
+        <p>
+            Elias stammt aus dem Libanon, einem Land, das durch seine
+            besondere Geschichte, seine kulturelle Vielfalt und seine
+            bewegte Gegenwart geprägt ist. Der Libanon ist ein Ort,
+            an dem unterschiedliche Lebensgeschichten, Traditionen
+            und Weltanschauungen aufeinandertreffen.
+        </p>
+
+        <p>
+            Diese Umgebung und seine persönlichen Erfahrungen haben
+            sein Interesse an den großen Fragen des Lebens geprägt.
+            Was steckt hinter bestimmten Begegnungen? Warum erleben
+            Menschen Veränderungen? Welche Wege öffnen sich nach
+            schwierigen Zeiten? Und was können wir aus unseren
+            Erfahrungen für die Zukunft lernen?
+        </p>
+
+        <p>
+            Elias beschäftigt sich gerne mit solchen Fragen. Ihn
+            faszinieren die menschliche Intuition, die Symbolik von
+            Tarotkarten, spirituelle Gedanken und die unterschiedlichen
+            Möglichkeiten, das Leben zu betrachten.
+        </p>
+
+        <p>
+            ELIAS SPIRIT ist aus dieser Leidenschaft entstanden.
+            Es ist eine persönliche Plattform, auf der Elias seine
+            Interessen, seine Gedanken und seine spirituellen
+            Interpretationen mit anderen Menschen teilen möchte.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Ein Mensch hinter einer geheimnisvollen Welt</h3>
+
+        <p>
+            Hinter dem Namen ELIAS SPIRIT steht kein übernatürliches
+            Wesen und keine unfehlbare Autorität. Es steht ein Mensch,
+            der sich für die verborgenen Seiten des Lebens interessiert
+            und gerne über Dinge nachdenkt, die nicht immer eine
+            einfache Antwort haben.
+        </p>
+
+        <p>
+            Die geheimnisvolle Gestaltung dieser Website ist Ausdruck
+            dieser Faszination. Nebel, Schatten, Licht und Symbole
+            stehen für das Unbekannte, für Fragen und für die vielen
+            Möglichkeiten, die vor einem Menschen liegen können.
+        </p>
+
+        <p>
+            Elias möchte seine Besucher nicht erschrecken oder ihnen
+            Angst vor der Zukunft machen. Er möchte Neugier wecken,
+            zum Nachdenken einladen und neue Perspektiven eröffnen.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- TAROT UND TALENT -->
+
+<section class="content-section" id="talent">
+<div class="container">
+
+    <h2 class="section-title">Tarot, Hellsehen und Intuition</h2>
+
+    <p class="section-intro">
+        Eine Leidenschaft, die Elias auf seine ganz eigene Weise begleitet.
+    </p>
+
+    <div class="card">
+        <h3>Warum Elias Tarotkarten legt</h3>
+
+        <p>
+            Tarot ist für Elias eine faszinierende Welt aus Bildern,
+            Symbolen und unterschiedlichen Deutungsmöglichkeiten.
+            Jede Karte kann eine Geschichte erzählen und verschiedene
+            Gedanken über das Leben, die Gefühle und die Entscheidungen
+            eines Menschen auslösen.
+        </p>
+
+        <p>
+            Er betrachtet das Legen von Tarotkarten nicht als seinen
+            gewöhnlichen Beruf. Es ist vielmehr ein persönliches Talent
+            und eine Leidenschaft, die er gerne nutzt, um anderen
+            Menschen neue Denkanstöße zu geben.
+        </p>
+
+        <p>
+            Seine Beschäftigung mit intuitiven Eindrücken und
+            hellseherischen Deutungen gehört ebenfalls zu diesem
+            persönlichen Interesse. Elias fasziniert besonders,
+            wie Menschen Symbole, Situationen und Zusammenhänge
+            wahrnehmen und interpretieren.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Eine Deutung ist mehr als eine Karte</h3>
+
+        <p>
+            Für Elias beginnt eine Tarotlegung nicht erst mit einer
+            Antwort. Sie beginnt mit einer Frage. Was beschäftigt
+            einen Menschen? Welche Situation möchte er besser
+            verstehen? Welche Entscheidung fällt ihm schwer?
+        </p>
+
+        <p>
+            Die Karten können dabei als symbolische Orientierung
+            dienen. Sie können helfen, Gefühle zu sortieren,
+            Situationen aus einem anderen Blickwinkel zu betrachten
+            und über bisher übersehene Möglichkeiten nachzudenken.
+        </p>
+
+        <p>
+            Elias möchte dabei nicht bestimmen, was ein anderer Mensch
+            tun muss. Die eigene Entscheidung und die persönliche
+            Freiheit bleiben immer beim Menschen selbst.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Wenn Aussagen erstaunlich wirken</h3>
+
+        <p>
+            Manche Menschen erleben eine spirituelle Deutung als
+            besonders passend. Sie erkennen Gedanken oder Situationen
+            wieder, die sie selbst beschäftigen. Andere sind überrascht,
+            weil eine Aussage eine Frage berührt, über die sie bisher
+            kaum gesprochen haben.
+        </p>
+
+        <p>
+            Solche Erfahrungen können für die Beteiligten eindrucksvoll
+            sein. Sie können zum Nachdenken anregen und die Faszination
+            für Intuition und Symbolik verstärken.
+        </p>
+
+        <p>
+            Elias sieht darin einen Anlass, sich weiter mit diesen
+            Themen zu beschäftigen. Gleichzeitig bleibt eine Deutung
+            eine persönliche Interpretation. Eine erstaunliche
+            Übereinstimmung beweist nicht, dass jemand die Zukunft
+            sicher vorhersehen kann.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- VORHERSAGEN -->
+
+<section class="content-section" id="deutungen">
+<div class="container">
+
+    <h2 class="section-title">Blicke auf das, was kommen könnte</h2>
+
+    <p class="section-intro">
+        Persönliche Prognosen, spirituelle Interpretationen
+        und Gedanken über mögliche Entwicklungen.
+    </p>
+
+    <div class="card">
+        <h3>Die Zukunft ist voller Möglichkeiten</h3>
+
+        <p>
+            Elias interessiert sich nicht nur für die Vergangenheit
+            und die Gegenwart. Besonders spannend findet er die Frage,
+            welche Möglichkeiten die Zukunft bereithalten könnte.
+        </p>
+
+        <p>
+            Dabei beschäftigt er sich mit persönlichen Lebenswegen,
+            Beziehungen, beruflichen Veränderungen und gesellschaftlichen
+            Entwicklungen. Seine Gedanken entstehen aus seiner
+            Beschäftigung mit spirituellen Symbolen, Intuition und
+            persönlichen Beobachtungen.
+        </p>
+
+        <p>
+            Seine Prognosen sollen zum Nachdenken anregen.
+            Sie sind keine feststehenden Ereignisse und keine
+            Versprechen darüber, was tatsächlich eintreten wird.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Warum Menschen nach der Zukunft fragen</h3>
+
+        <p>
+            Viele Menschen möchten wissen, ob eine schwierige Zeit
+            bald endet, ob sich eine Beziehung verändert oder ob
+            eine neue Chance auf sie wartet.
+        </p>
+
+        <p>
+            Hinter solchen Fragen stehen oft Hoffnungen und Ängste.
+            Elias möchte diesen Fragen mit Respekt begegnen.
+            Eine Deutung soll niemandem die Freiheit nehmen,
+            sondern neue Gedanken und Perspektiven eröffnen.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- 2027 -->
+
+<section class="content-section" id="2027">
+<div class="container">
+
+    <h2 class="section-title">Elias und das Jahr 2027</h2>
+
+    <p class="section-intro">
+        Welche Fragen, Entwicklungen und Möglichkeiten könnten
+        die Welt im Jahr 2027 beschäftigen?
+    </p>
+
+    <div class="card">
+        <h3>Ein Jahr voller Fragen</h3>
+
+        <p>
+            2027 ist ein Jahr, das Elias aus unterschiedlichen
+            Blickwinkeln betrachten möchte. Ihn interessiert,
+            wie sich die Welt verändert, welche Herausforderungen
+            entstehen und welche neuen Möglichkeiten sich
+            für Menschen und Gesellschaften eröffnen könnten.
+        </p>
+
+        <p>
+            Er möchte dabei nicht einfach behaupten, bestimmte
+            Ereignisse würden mit Sicherheit eintreten. Vielmehr
+            möchte er verschiedene Entwicklungen beobachten,
+            ihre Bedeutung hinterfragen und persönliche
+            spirituelle Gedanken dazu formulieren.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Die internationale Lage</h3>
+
+        <p>
+            Internationale Beziehungen, diplomatische Gespräche,
+            Konflikte und wirtschaftliche Interessen beeinflussen
+            die Zukunft vieler Länder.
+        </p>
+
+        <p>
+            Elias interessiert besonders, ob sich neue Formen
+            der Zusammenarbeit entwickeln, welche politischen
+            Entscheidungen die internationale Ordnung beeinflussen
+            könnten und wie Menschen in verschiedenen Regionen
+            mit Veränderungen umgehen.
+        </p>
+
+        <p>
+            Seine persönlichen Zukunftsgedanken sollen neben
+            überprüfbaren Informationen stehen und nicht mit
+            tatsächlichen Nachrichten verwechselt werden.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Gesellschaft und Lebensgefühl</h3>
+
+        <p>
+            Auch die Frage, wie Menschen in Zukunft leben werden,
+            beschäftigt Elias. Der Alltag verändert sich durch
+            technische Entwicklungen, wirtschaftliche Bedingungen
+            und neue gesellschaftliche Erwartungen.
+        </p>
+
+        <p>
+            Wie werden Familien leben? Welche Bedeutung wird
+            persönliche Freiheit haben? Wie verändern sich
+            Freundschaften, Beziehungen und die Arbeitswelt?
+        </p>
+
+        <p>
+            Diese Fragen sind für ihn ebenso interessant wie
+            die großen Schlagzeilen der internationalen Politik.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Die persönliche Zukunft</h3>
+
+        <p>
+            Neben weltweiten Entwicklungen möchte Elias auch
+            die persönliche Seite des Jahres 2027 betrachten.
+            Neue Begegnungen, berufliche Entscheidungen,
+            Veränderungen in Beziehungen und persönliche
+            Neuanfänge gehören zu den Themen, die viele Menschen
+            bewegen.
+        </p>
+
+        <p>
+            Seine spirituellen Betrachtungen sollen dazu ermutigen,
+            Chancen wahrzunehmen, Grenzen zu respektieren und
+            Entscheidungen nicht aus Angst zu treffen.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Ein Gedanke von Elias zu 2027</h3>
+
+        <p class="quote">
+            „Wir können nicht jede Seite der Zukunft kennen.
+            Aber wir können aufmerksam bleiben, aus der Gegenwart
+            lernen und unseren eigenen Weg mit Mut weitergehen.“
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- LIBANON -->
+
+<section class="content-section" id="libanon">
+<div class="container">
+
+    <h2 class="section-title">Der Libanon – Ein Land im Herzen von Elias</h2>
+
+    <p class="section-intro">
+        Herkunft, Geschichte, Kultur und die Hoffnung auf neue Möglichkeiten.
+    </p>
+
+    <div class="card">
+        <h3>Eine besondere Verbindung</h3>
+
+        <p>
+            Der Libanon ist für Elias mehr als ein geografischer Ort.
+            Er steht für Herkunft, kulturelle Vielfalt und eine
+            bewegte Geschichte. Das Land verbindet unterschiedliche
+            Gemeinschaften, Traditionen und Lebensgeschichten.
+        </p>
+
+        <p>
+            Gleichzeitig hat der Libanon in den vergangenen Jahren
+            schwere politische und wirtschaftliche Herausforderungen
+            erlebt. Viele Menschen beschäftigen sich mit Fragen
+            nach Sicherheit, Stabilität, Zukunft und Perspektiven.
+        </p>
+
+        <p>
+            Elias möchte diese Themen nicht oberflächlich behandeln.
+            Ihn interessiert, wie sich das Land entwickeln könnte,
+            welche Chancen entstehen und welche Schwierigkeiten
+            weiterhin Aufmerksamkeit erfordern.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Was könnte die Zukunft bringen?</h3>
+
+        <p>
+            Für die kommenden Jahre sind politische Stabilität,
+            wirtschaftliche Erholung, öffentliche Dienstleistungen
+            und das Vertrauen der Bevölkerung wichtige Themen.
+        </p>
+
+        <p>
+            Elias hofft auf eine Zukunft, in der Menschen mehr
+            Sicherheit, Lebensqualität und Möglichkeiten erhalten.
+            Seine persönlichen spirituellen Gedanken können dabei
+            Fragen aufwerfen, aber keine politische Entwicklung
+            garantieren.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- WELT UND POLITIK -->
+
+<section class="content-section" id="welt">
+<div class="container">
+
+    <h2 class="section-title">Die Welt, Politik und Veränderungen</h2>
+
+    <p class="section-intro">
+        Große Ereignisse werfen große Fragen auf.
+    </p>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            <h3>🌍 Weltgeschehen</h3>
+            <p>
+                Internationale Entwicklungen, gesellschaftliche
+                Veränderungen und die Frage, wie die Welt von
+                morgen aussehen könnte.
+            </p>
+        </div>
+
+        <div class="topic">
+            <h3>🏛️ Politik</h3>
+            <p>
+                Politische Entscheidungen, diplomatische Beziehungen
+                und ihre Auswirkungen auf das Leben der Bevölkerung.
+            </p>
+        </div>
+
+        <div class="topic">
+            <h3>🕊️ Frieden</h3>
+            <p>
+                Die Bedeutung von Verständigung, Dialog und
+                friedlichen Lösungen in einer unruhigen Welt.
+            </p>
+        </div>
+
+        <div class="topic">
+            <h3>💶 Wirtschaft</h3>
+            <p>
+                Arbeitsplätze, Lebenshaltungskosten, neue Märkte
+                und wirtschaftliche Herausforderungen.
+            </p>
+        </div>
+
+        <div class="topic">
+            <h3>🤖 Technologie</h3>
+            <p>
+                Künstliche Intelligenz, digitale Entwicklungen
+                und die Veränderungen unseres Alltags.
+            </p>
+        </div>
+
+        <div class="topic">
+            <h3>❤️ Menschlichkeit</h3>
+            <p>
+                Familie, Zusammenhalt, Vertrauen und die Frage,
+                was Menschen in schwierigen Zeiten verbindet.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h3>Eine wichtige Haltung</h3>
+
+        <p>
+            Bei politischen und weltweiten Themen ist es Elias
+            wichtig, zwischen überprüfbaren Fakten, persönlichen
+            Meinungen und spirituellen Interpretationen zu unterscheiden.
+        </p>
+
+        <p>
+            Eine Tarotkarte kann keine Nachrichtenquelle ersetzen.
+            Eine intuitive Vermutung ist kein Beweis für ein
+            bevorstehendes Ereignis. Gerade bei ernsten Themen
+            verdienen Menschen ehrliche Informationen und
+            verantwortungsvolle Aussagen.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- BOTSCHAFT -->
+
+<section class="content-section" id="botschaft">
+<div class="container">
+
+    <h2 class="section-title">Eine persönliche Botschaft von Elias</h2>
+
+    <div class="card">
+
+        <p class="quote">
+            „Ich glaube, dass jeder Mensch Fragen in sich trägt,
+            auf die er manchmal lange keine Antwort findet.“
+        </p>
+
+        <p>
+            „Meine Leidenschaft für Tarot, Intuition und Spiritualität
+            ist etwas, das ich gerne mit anderen Menschen teile.
+            Nicht, weil ich behaupten möchte, alle Antworten zu kennen,
+            sondern weil ich Menschen neue Gedanken und Perspektiven
+            mitgeben möchte.“
+        </p>
+
+        <p>
+            „Manchmal kann eine einzige Frage dazu führen, dass wir
+            eine Situation anders betrachten. Manchmal hilft uns
+            ein Symbol, unsere eigenen Gefühle besser zu verstehen.
+            Und manchmal brauchen wir einfach einen Moment der Ruhe.“
+        </p>
+
+        <p>
+            „Ich möchte, dass ELIAS SPIRIT ein Ort ist, an dem
+            Menschen neugierig sein dürfen, Fragen stellen können
+            und sich mit ihren Gedanken ernst genommen fühlen.“
+        </p>
+
+        <p class="quote">
+            „Die Zukunft ist voller Möglichkeiten.
+            Verliere niemals deinen eigenen Weg aus den Augen.“
+        </p>
+
+        <p style="text-align:right;color:var(--gold);">
+            – Elias | ELIAS SPIRIT
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- HINWEIS -->
+
+<section class="content-section">
+<div class="container">
+
+    <div class="card">
+        <h3>Ein transparenter Hinweis</h3>
+
+        <p class="small-note">
+            ELIAS SPIRIT ist eine persönliche spirituelle Plattform.
+            Tarotdeutungen, intuitive Eindrücke und Zukunftsbetrachtungen
+            dienen der Unterhaltung, Inspiration und persönlichen
+            Reflexion. Sie stellen keine wissenschaftlich gesicherten
+            Vorhersagen dar und garantieren nicht, dass bestimmte
+            Ereignisse eintreten.
+        </p>
+
+        <p class="small-note">
+            Politische und gesellschaftliche Aussagen sind von
+            überprüfbaren Nachrichten und Fakten zu unterscheiden.
+            Die Inhalte ersetzen keine medizinische, psychologische,
+            rechtliche oder finanzielle Fachberatung.
+        </p>
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+    <div style="font-size:35px;margin-bottom:12px;">🪽 ✧ 🪽</div>
+    <strong>ELIAS SPIRIT</strong>
+
+    <p style="margin-top:12px;">
+        Die Welt hinter dem Sichtbaren.
+    </p>
+
+    <p class="small-note" style="margin-top:15px;">
+        Intuition · Spiritualität · Tarot · Zukunftsfragen
+    </p>
+
+    <p class="small-note" style="margin-top:20px;">
+        © <span id="year"></span> ELIAS SPIRIT
+    </p>
+</footer>
+
+<script>
+function enterWorld() {
+    const intro = document.getElementById("intro");
+    intro.classList.add("hide");
+
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 1600);
+}
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
