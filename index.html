@@ -1,712 +1,898 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ELIAS SPIRIT – Kartenlegen, Intuition, Hellsehen und Kaffeesatzlesen. Elias' spirituelle Prognose für 2027 und 250 persönliche Tipps.">
-<title>ELIAS SPIRIT – Deine Zukunft, deine Entscheidungen</title>
-
+<meta name="theme-color" content="#11100f">
+<title>ELIAS SPIRIT | إلياس سبيريت</title>
+<meta name="description" content="ELIAS SPIRIT – Inspiration, Intuition, Tarot und persönliche Impulse für 2027.">
 <style>
-:root {
-  --gold: #d7b56d;
-  --gold-light: #f3d99d;
-  --dark: #090b12;
-  --panel: #151927;
-  --text: #f5f0e7;
-  --muted: #b7b3ad;
+:root{
+  --bg:#100f0e;
+  --panel:#191715;
+  --gold:#c9a66b;
+  --gold2:#e8cf9d;
+  --text:#f4eee4;
+  --muted:#b9ad9c;
+  --line:rgba(201,166,107,.24);
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--dark);
-  color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.7;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;
+  line-height:1.7;
 }
-body[dir="rtl"] { font-family: Tahoma, Arial, sans-serif; }
-button, input { font: inherit; }
-a { color: inherit; text-decoration: none; }
-button { cursor: pointer; }
-.language-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
+body[dir="rtl"]{font-family:Tahoma,Arial,sans-serif}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.hero{
+  min-height:95vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:35px 20px;position:relative;overflow:hidden;
   background:
-    radial-gradient(ellipse at center, #30304a 0%, #111522 48%, #05060a 100%);
-  text-align: center;
+  radial-gradient(ellipse at 50% 30%,rgba(150,108,52,.20),transparent 55%),
+  linear-gradient(180deg,#17130f,#100f0e 85%);
 }
-.language-box { max-width: 520px; }
-.language-box h1 {
-  color: var(--gold-light);
-  font-size: clamp(2.8rem, 8vw, 5rem);
-  letter-spacing: 5px;
-  margin: 0;
+.hero:before,.hero:after{
+  content:"✦";position:absolute;color:rgba(201,166,107,.25);
+  font-size:90px;animation:float 7s ease-in-out infinite;
 }
-.language-box p { color: var(--muted); font-size: 1.1rem; }
-.language-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-.gold-button {
-  background: linear-gradient(135deg, #f1d99f, #b58b43);
-  border: 0;
-  color: #17120a;
-  border-radius: 30px;
-  padding: 13px 27px;
-  font-weight: bold;
-  transition: .2s;
+.hero:before{top:12%;left:12%}
+.hero:after{bottom:12%;right:12%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-18px) rotate(15deg)}}
+.hero-inner{max-width:850px;position:relative;z-index:1}
+.hero-photo{
+  width:155px;height:155px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--gold);padding:5px;
+  background:#211b14;box-shadow:0 0 45px rgba(201,166,107,.22);
+  margin-bottom:18px;
 }
-.gold-button:hover { transform: translateY(-2px); filter: brightness(1.1); }
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  text-align: center;
-  background: radial-gradient(ellipse at center, #33334d, #080a12 70%);
+.brand{
+  color:var(--gold2);font-size:clamp(2.7rem,8vw,5.7rem);
+  letter-spacing:7px;line-height:1.15;margin:12px 0;
 }
-.intro.active { display: flex; }
-.intro-content { position: relative; z-index: 3; padding: 20px; }
-.intro h2 {
-  color: var(--gold-light);
-  font-size: clamp(2rem, 6vw, 4rem);
-  letter-spacing: 4px;
-  text-shadow: 0 0 25px #d7b56d88;
+.arabic-brand{font-size:clamp(1.7rem,5vw,3rem);color:var(--gold)}
+.tagline{color:var(--muted);font-size:1.1rem;letter-spacing:2px}
+.gold-line{width:90px;height:1px;background:var(--gold);margin:25px auto}
+.language-buttons{display:flex;justify-content:center;gap:12px;margin-top:30px}
+.btn{
+  padding:12px 23px;border:1px solid var(--gold);background:transparent;
+  color:var(--gold2);border-radius:3px;transition:.25s;
 }
-.gate {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 210px;
-  height: 330px;
-  transform: translate(-50%, -50%);
-  border: 5px solid #d8b66f;
-  border-bottom: 0;
-  border-radius: 110px 110px 0 0;
-  box-shadow: 0 0 35px #d7b56d, inset 0 0 35px #d7b56d55;
-  opacity: .7;
+.btn:hover,.btn.active{background:var(--gold);color:#17120c}
+nav{
+  position:sticky;top:0;z-index:10;background:rgba(16,15,14,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(12px);
 }
-.gate:before {
-  content: "";
-  position: absolute;
-  inset: 15px;
-  border: 1px solid #f4dca3;
-  border-bottom: 0;
-  border-radius: 100px 100px 0 0;
+.nav-inner{
+  max-width:1150px;margin:auto;padding:12px 20px;display:flex;
+  align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;
 }
-.walker {
-  position: absolute;
-  left: 50%;
-  bottom: -3px;
-  width: 35px;
-  height: 105px;
-  transform: translateX(-50%);
-  background: #05060a;
-  border-radius: 45% 45% 0 0;
-  box-shadow: 0 0 20px #000;
-  animation: walk 5s ease-in-out infinite alternate;
+.nav-logo{color:var(--gold);letter-spacing:3px;font-size:1.1rem}
+.nav-links{display:flex;gap:17px;flex-wrap:wrap;font-size:.9rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--gold2)}
+main{max-width:1100px;margin:auto;padding:0 22px}
+section{padding:85px 0;border-bottom:1px solid var(--line)}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{color:var(--gold2);font-size:clamp(2rem,5vw,3rem);font-weight:normal;margin:0}
+.section-heading p{color:var(--muted);margin:8px 0}
+.card{
+  background:linear-gradient(145deg,#201c17,#171513);
+  border:1px solid var(--line);padding:28px;border-radius:8px;
 }
-.walker:before {
-  content: "";
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  background: #05060a;
-  border-radius: 50%;
-  top: -25px;
-  left: 4px;
+.about-grid{display:grid;grid-template-columns:260px 1fr;gap:35px;align-items:center}
+.about-photo{width:100%;height:330px;object-fit:cover;border:1px solid var(--gold);border-radius:5px}
+.about-text p{color:#d8cdbd}
+.interests{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pill{border:1px solid var(--line);color:var(--gold2);padding:7px 13px;border-radius:30px;font-size:.9rem}
+.forecast-intro{text-align:center;max-width:800px;margin:0 auto 30px;color:#d9cebd}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.video-card{overflow:hidden;padding:0}
+.video-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.video-info{padding:16px}
+.video-info h3{margin:0;color:var(--gold2);font-size:1.05rem}
+.video-info p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+.forecast-note{margin-top:25px;text-align:center;color:var(--muted);font-size:.92rem}
+.future-line{
+  margin-top:35px;padding:24px;text-align:center;border:1px solid var(--gold);
+  color:var(--gold2);font-size:1.15rem;background:rgba(201,166,107,.06)
 }
-.walker:after {
-  content: "";
-  position: absolute;
-  height: 55px;
-  width: 10px;
-  background: #05060a;
-  left: 4px;
-  bottom: -40px;
-  transform: rotate(8deg);
+.tip-box{max-width:750px;margin:auto;text-align:center}
+.tip-number{color:var(--gold);font-size:.9rem;letter-spacing:2px}
+.tip-text{font-size:1.45rem;color:var(--gold2);min-height:110px;display:flex;align-items:center;justify-content:center}
+.tip-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.tip-search{margin:20px auto;max-width:350px;width:100%;padding:12px;background:#100f0e;border:1px solid var(--line);color:white}
+.message-area{max-width:720px;margin:auto}
+.message-area label{display:block;color:var(--gold2);margin:15px 0 8px}
+.message-area select,.message-area textarea,.message-area input{
+  width:100%;padding:13px;background:#100f0e;border:1px solid var(--line);
+  color:var(--text);border-radius:3px;
 }
-@keyframes walk {
-  from { transform: translate(-50%, 0) scale(.8); }
-  to { transform: translate(-50%, -70px) scale(.45); }
-}
-.stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(2px 2px at 15% 20%, #fff, transparent),
-    radial-gradient(2px 2px at 75% 30%, #fff, transparent),
-    radial-gradient(2px 2px at 40% 70%, #e8d39a, transparent),
-    radial-gradient(2px 2px at 85% 80%, #fff, transparent),
-    radial-gradient(1px 1px at 55% 15%, #fff, transparent);
-  background-size: 180px 180px;
-  opacity: .7;
-}
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: #090b12ed;
-  border-bottom: 1px solid #d7b56d33;
-  backdrop-filter: blur(12px);
-}
-.nav {
-  max-width: 1200px;
-  margin: auto;
-  padding: 13px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.logo { color: var(--gold-light); font-size: 1.55rem; letter-spacing: 3px; font-weight: bold; }
-.nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-.nav-links a { color: #e8e1d5; font-size: .94rem; }
-.nav-links a:hover { color: var(--gold-light); }
-.small-select {
-  background: #202538;
-  border: 1px solid #8e7547;
-  color: white;
-  padding: 7px 10px;
-  border-radius: 8px;
-}
-.hero {
-  min-height: 650px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 80px 22px;
-  background:
-    linear-gradient(#080a12a8, #080a12ed),
-    radial-gradient(ellipse at 50% 30%, #55506c, #151927 55%, #080a12);
-}
-.hero-inner { max-width: 850px; }
-.eyebrow { color: var(--gold); letter-spacing: 5px; text-transform: uppercase; }
-.hero h1 {
-  color: var(--gold-light);
-  font-size: clamp(3rem, 9vw, 6.5rem);
-  letter-spacing: 5px;
-  line-height: 1.1;
-  margin: 15px 0;
-  text-shadow: 0 0 30px #d7b56d44;
-}
-.hero p { max-width: 650px; margin: 20px auto 30px; color: #e4ded5; font-size: 1.2rem; }
-section { padding: 85px 22px; }
-.container { max-width: 1100px; margin: auto; }
-.section-title {
-  color: var(--gold-light);
-  font-size: clamp(2rem, 5vw, 3rem);
-  text-align: center;
-  margin: 0 0 15px;
-}
-.section-subtitle { color: var(--muted); text-align: center; max-width: 750px; margin: 0 auto 40px; }
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(230px, .8fr) 1.2fr;
-  gap: 45px;
-  align-items: center;
-}
-.portrait {
-  min-height: 390px;
-  background: linear-gradient(160deg, #292b3d, #0b0d16);
-  border: 1px solid #d7b56d66;
-  border-radius: 18px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold-light);
-  text-align: center;
-}
-.portrait img { width: 100%; height: 100%; min-height: 390px; object-fit: cover; }
-.portrait-placeholder { padding: 25px; }
-.portrait-placeholder span { display: block; font-size: 4rem; margin-bottom: 10px; }
-.about-copy p { color: #d8d2c8; }
-.gold { color: var(--gold-light); }
-.panel {
-  background: linear-gradient(145deg, #191e2d, #10131d);
-  border: 1px solid #d7b56d44;
-  border-radius: 18px;
-  padding: 30px;
-}
-.skills {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 30px;
-}
-.skill {
-  padding: 23px 15px;
-  text-align: center;
-  border-radius: 14px;
-  background: #171c2a;
-  border: 1px solid #d7b56d44;
-}
-.skill .symbol { font-size: 2rem; color: var(--gold); }
-.skill h3 { color: var(--gold-light); font-size: 1.05rem; }
-.skill p { color: var(--muted); font-size: .9rem; }
-.prediction {
-  background:
-    linear-gradient(#090b12dd, #090b12f2),
-    radial-gradient(ellipse at top, #655438, #101522 65%);
-}
-.prediction-text { max-width: 850px; margin: auto; }
-.prediction-text p { color: #e3ddd2; font-size: 1.08rem; }
-.prediction-text h3 { color: var(--gold-light); margin-top: 30px; }
-.warning {
-  border-left: 3px solid var(--gold);
-  padding: 14px 20px;
-  margin-top: 30px;
-  color: var(--muted);
-  background: #ffffff08;
-  font-size: .9rem;
-}
-body[dir="rtl"] .warning { border-left: 0; border-right: 3px solid var(--gold); }
-.tips-section { background: #0e111b; }
-.tip-tools {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 25px auto 30px;
-  flex-wrap: wrap;
-}
-.tip-search {
-  background: #171c2a;
-  border: 1px solid #8e7547;
-  color: white;
-  border-radius: 25px;
-  padding: 12px 18px;
-  width: min(100%, 350px);
-}
-.tip-count { text-align: center; color: var(--gold-light); margin-bottom: 20px; }
-.tip-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-.tip-card {
-  background: linear-gradient(145deg, #1a2030, #121622);
-  border: 1px solid #d7b56d44;
-  border-radius: 13px;
-  padding: 19px;
-  min-height: 145px;
-}
-.tip-number { color: var(--gold); font-size: .85rem; letter-spacing: 1px; }
-.tip-card p { margin: 8px 0 0; color: #eee8dd; }
-.future-2028 {
-  max-width: 850px;
-  margin: 0 auto;
-  text-align: center;
-  padding: 35px;
-  border: 1px solid #d7b56d88;
-  background: linear-gradient(145deg, #211d25, #10131d);
-  border-radius: 18px;
-}
-.future-2028 h2 { color: var(--gold-light); font-size: 2rem; }
-.future-2028 p { font-size: 1.2rem; }
-footer {
-  padding: 45px 20px;
-  text-align: center;
-  background: #07080d;
-  color: var(--muted);
-  border-top: 1px solid #d7b56d33;
-}
-footer strong { color: var(--gold-light); letter-spacing: 3px; }
-.disclaimer { font-size: .85rem; max-width: 850px; margin: 20px auto; }
-[hidden] { display: none !important; }
-@media(max-width:850px) {
-  .nav { flex-wrap: wrap; justify-content: center; }
-  .nav-links { justify-content: center; gap: 13px; }
-  .about-grid { grid-template-columns: 1fr; }
-  .portrait { max-width: 430px; width: 100%; margin: auto; }
-  .skills { grid-template-columns: repeat(2, 1fr); }
-  .tip-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width:550px) {
-  .nav-links { gap: 10px; }
-  .nav-links a { font-size: .82rem; }
-  .tip-grid { grid-template-columns: 1fr; }
-  section { padding: 65px 17px; }
+.message-area textarea{min-height:110px;resize:vertical}
+.waiting{display:none;margin-top:25px;text-align:center;padding:25px;border:1px solid var(--line);background:#191715}
+.waiting.show{display:block}
+.dots span{display:inline-block;width:7px;height:7px;background:var(--gold);border-radius:50%;margin:3px;animation:bounce 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}
+.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-8px);opacity:.5}}
+.waiting-message{color:var(--gold2);font-size:1.15rem;margin:10px 0}
+.waiting-sub{color:var(--muted);font-size:.95rem}
+.socials{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.socials a{border:1px solid var(--line);padding:12px 18px;color:var(--gold2);border-radius:4px}
+.socials a:hover{background:var(--gold);color:#111}
+footer{text-align:center;padding:45px 20px;color:var(--muted)}
+footer h3{font-weight:normal;letter-spacing:3px;color:var(--gold2)}
+footer .arabic-footer{font-size:1.3rem;color:var(--gold)}
+.small{font-size:.85rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ .about-grid{grid-template-columns:1fr}
+ .about-photo{height:300px;max-width:300px;display:block;margin:auto}
+ .video-grid{grid-template-columns:1fr}
+ .nav-inner{justify-content:center}
+ .nav-links{justify-content:center;gap:12px}
+ section{padding:60px 0}
+ .brand{letter-spacing:4px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="language-screen" id="languageScreen">
-  <div class="language-box">
-    <h1>ELIAS SPIRIT</h1>
-    <p>Willkommen. Wähle deine Sprache.</p>
-    <p dir="rtl">أهلاً وسهلاً. اختار لغتك.</p>
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <img class="hero-photo" src="elias.jpg" alt="Porträt von Elias"
+         onerror="this.style.display='none'">
+    <div class="brand">ELIAS SPIRIT</div>
+    <div class="arabic-brand">إلياس سبيريت</div>
+    <div class="gold-line"></div>
+    <p class="tagline" data-de="INTUITION · INSPIRATION · BEWUSSTSEIN"
+       data-ar="الحدس · الإلهام · الوعي">INTUITION · INSPIRATION · BEWUSSTSEIN</p>
     <div class="language-buttons">
-      <button class="gold-button" onclick="startSite('de')">Deutsch</button>
-      <button class="gold-button" onclick="startSite('ar')">العربية</button>
+      <button class="btn active" onclick="setLanguage('de')">Deutsch</button>
+      <button class="btn" onclick="setLanguage('ar')">العربية</button>
     </div>
+    <p class="small" data-de="Willkommen in meiner Welt." data-ar="أهلاً وسهلاً بعالمي.">Willkommen in meiner Welt.</p>
   </div>
-</div>
-
-<div class="intro" id="intro">
-  <div class="stars"></div>
-  <div class="gate"><div class="walker"></div></div>
-  <div class="intro-content">
-    <h2>ELIAS SPIRIT</h2>
-    <p data-de="Manchmal beginnt ein neuer Weg mit einem einzigen Blick nach innen."
-       data-ar="أوقات طريق جديد بيبلّش بنظرة وحدة لجواتنا.">
-       Manchmal beginnt ein neuer Weg mit einem einzigen Blick nach innen.
-    </p>
-    <button class="gold-button" onclick="enterSite()" data-de="Das Tor öffnen" data-ar="افتح البوابة">Das Tor öffnen</button>
-  </div>
-</div>
-
-<header>
-  <nav class="nav">
-    <a class="logo" href="#home">ELIAS SPIRIT</a>
-    <div class="nav-links">
-      <a href="#about" data-de="Über Elias" data-ar="عن إلياس">Über Elias</a>
-      <a href="#readings" data-de="Meine Fähigkeiten" data-ar="قدراتي">Meine Fähigkeiten</a>
-      <a href="#prediction" data-de="Prognose 2027" data-ar="توقّعات 2027">Prognose 2027</a>
-      <a href="#tips" data-de="250 Tipps" data-ar="250 نصيحة">250 Tipps</a>
-    </div>
-    <select class="small-select" id="languageSelect" onchange="changeLanguage(this.value)" aria-label="Sprache wählen">
-      <option value="de">Deutsch</option>
-      <option value="ar">العربية</option>
-    </select>
-  </nav>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="eyebrow" data-de="Intuition · Karten · Kaffeesatz" data-ar="الحدس · الورق · قراءة الفنجان">Intuition · Karten · Kaffeesatz</div>
-    <h1>ELIAS SPIRIT</h1>
-    <p data-de="Ein Blick auf Möglichkeiten, Veränderungen und neue Wege. Entdecke Elias' persönliche spirituelle Sicht auf das Jahr 2027."
-       data-ar="نظرة على الاحتمالات والتغييرات والطرق الجديدة. اكتشف نظرة إلياس الروحانية الشخصية لسنة 2027.">
-       Ein Blick auf Möglichkeiten, Veränderungen und neue Wege. Entdecke Elias' persönliche spirituelle Sicht auf das Jahr 2027.
-    </p>
-    <a href="#prediction" class="gold-button" data-de="Meine Prognose entdecken" data-ar="اكتشف توقّعاتي">Meine Prognose entdecken</a>
+<nav>
+ <div class="nav-inner">
+  <a class="nav-logo" href="#top">ELIAS SPIRIT</a>
+  <div class="nav-links">
+   <a href="#about" data-de="Über Elias" data-ar="عن إلياس">Über Elias</a>
+   <a href="#forecast" data-de="Prognose 2027" data-ar="توقّعات 2027">Prognose 2027</a>
+   <a href="#tips" data-de="250 Impulse" data-ar="250 نصيحة">250 Impulse</a>
+   <a href="#message" data-de="Nachricht" data-ar="رسالة">Nachricht</a>
+   <a href="#social" data-de="Social Media" data-ar="التواصل">Social Media</a>
   </div>
-</section>
+ </div>
+</nav>
+
+<main>
 
 <section id="about">
-  <div class="container about-grid">
-    <div class="portrait" id="portrait">
-      <img src="elias.jpg" alt="Foto von Elias" onerror="this.style.display='none'; document.getElementById('portraitPlaceholder').hidden=false;">
-      <div class="portrait-placeholder" id="portraitPlaceholder" hidden>
-        <span>✦</span>
-        <strong data-de="Hier Elias' echtes Foto einsetzen" data-ar="حطّ صورة إلياس الحقيقية هون">Hier Elias' echtes Foto einsetzen</strong>
-        <p data-de="Speichere sein Foto im selben Ordner unter dem Namen elias.jpg."
-           data-ar="احفظ صورته بنفس المجلّد باسم elias.jpg.">
-          Speichere sein Foto im selben Ordner unter dem Namen elias.jpg.
-        </p>
-      </div>
-    </div>
-    <div class="about-copy">
-      <div class="eyebrow" data-de="Der Mensch hinter ELIAS SPIRIT" data-ar="الشخص وراء ELIAS SPIRIT">Der Mensch hinter ELIAS SPIRIT</div>
-      <h2 class="section-title" style="text-align:left" data-de="Wer ist Elias?" data-ar="مين هو إلياس؟">Wer ist Elias?</h2>
-      <p data-de="Elias stammt aus dem Libanon und interessiert sich seit Langem für die spirituelle Welt. Kartenlegen, Hellsehen, Intuition und Kaffeesatzlesen gehören zu seinen persönlichen Interessen und Begabungen."
-         data-ar="إلياس من لبنان، وعندو اهتمام من زمان بالعالم الروحاني. قراءة الورق، والبصيرة، والحدس، وقراءة الفنجان من اهتماماته ومواهبه الشخصية.">
-         Elias stammt aus dem Libanon und interessiert sich seit Langem für die spirituelle Welt. Kartenlegen, Hellsehen, Intuition und Kaffeesatzlesen gehören zu seinen persönlichen Interessen und Begabungen.
-      </p>
-      <p data-de="Es ist nicht sein Beruf, sondern eine Leidenschaft, mit der er Menschen Denkanstöße geben und sie dabei unterstützen möchte, Situationen aus einer anderen Perspektive zu betrachten."
-         data-ar="هيدا مش شغله المهني، بل شغف عنده، ومن خلاله بيحب يعطي الناس أفكار جديدة ويساعدن يشوفوا الأمور من زاوية مختلفة.">
-         Es ist nicht sein Beruf, sondern eine Leidenschaft, mit der er Menschen Denkanstöße geben und sie dabei unterstützen möchte, Situationen aus einer anderen Perspektive zu betrachten.
-      </p>
-    </div>
+ <div class="section-heading">
+  <h2 data-de="Über Elias" data-ar="عن إلياس">Über Elias</h2>
+  <p data-de="Ein persönlicher Einblick" data-ar="لمحة شخصية">Ein persönlicher Einblick</p>
+ </div>
+ <div class="about-grid">
+  <img class="about-photo" src="elias.jpg" alt="Elias"
+       onerror="this.style.display='none'">
+  <div class="about-text card">
+   <p data-de="Ich bin Elias und komme aus dem Libanon. Ich interessiere mich für Kartenlegen, Hellsehen, Intuition und das Lesen im Kaffeesatz. Diese Themen sind meine persönlichen Interessen, Talente und eine Leidenschaft, mit der ich mich gerne beschäftige."
+      data-ar="أنا إلياس ومن لبنان. بهتمّ بقراءة الورق، والبصيرة، والحدس، وقراءة الفنجان. هيدي الأمور هي اهتماماتي ومواهبي الشخصية وشغف بحبّ اشتغل عليه.">
+    Ich bin Elias und komme aus dem Libanon. Ich interessiere mich für Kartenlegen, Hellsehen, Intuition und das Lesen im Kaffeesatz. Diese Themen sind meine persönlichen Interessen, Talente und eine Leidenschaft, mit der ich mich gerne beschäftige.
+   </p>
+   <div class="interests">
+    <span class="pill" data-de="Kartenlegen" data-ar="قراءة الورق">Kartenlegen</span>
+    <span class="pill" data-de="Intuition" data-ar="الحدس">Intuition</span>
+    <span class="pill" data-de="Kaffeesatzlesen" data-ar="قراءة الفنجان">Kaffeesatzlesen</span>
+    <span class="pill" data-de="Inspiration" data-ar="الإلهام">Inspiration</span>
+   </div>
   </div>
+ </div>
 </section>
 
-<section id="readings">
-  <div class="container">
-    <h2 class="section-title" data-de="Meine spirituellen Interessen" data-ar="اهتماماتي الروحانية">Meine spirituellen Interessen</h2>
-    <p class="section-subtitle" data-de="Vier Wege, mit denen Elias sich beschäftigt und persönliche Impulse geben möchte."
-       data-ar="أربع مجالات بيهتمّ فيهن إلياس وبيحب من خلالهن يعطي أفكار وإرشادات شخصية.">
-       Vier Wege, mit denen Elias sich beschäftigt und persönliche Impulse geben möchte.
-    </p>
-    <div class="skills">
-      <div class="skill">
-        <div class="symbol">✧</div>
-        <h3 data-de="Kartenlegen" data-ar="قراءة الورق">Kartenlegen</h3>
-        <p data-de="Karten als Anstoß zur persönlichen Reflexion." data-ar="الورق كوسيلة للتأمّل والتفكير الشخصي.">Karten als Anstoß zur persönlichen Reflexion.</p>
-      </div>
-      <div class="skill">
-        <div class="symbol">☾</div>
-        <h3 data-de="Hellsehen" data-ar="البصيرة">Hellsehen</h3>
-        <p data-de="Spirituelle Eindrücke und persönliche Deutungen." data-ar="انطباعات روحانية وتفسيرات شخصية.">Spirituelle Eindrücke und persönliche Deutungen.</p>
-      </div>
-      <div class="skill">
-        <div class="symbol">◇</div>
-        <h3 data-de="Intuition" data-ar="الحدس">Intuition</h3>
-        <p data-de="Aufmerksam sein und dem eigenen Gefühl zuhören." data-ar="الانتباه وسماع الإحساس الداخلي.">Aufmerksam sein und dem eigenen Gefühl zuhören.</p>
-      </div>
-      <div class="skill">
-        <div class="symbol">☕</div>
-        <h3 data-de="Kaffeesatzlesen" data-ar="قراءة الفنجان">Kaffeesatzlesen</h3>
-        <p data-de="Symbole im Kaffeesatz persönlich interpretieren." data-ar="تفسير الرموز اللي بتظهر بالفنجان بطريقة شخصية.">Symbole im Kaffeesatz persönlich interpretieren.</p>
-      </div>
-    </div>
-  </div>
+<section id="forecast">
+ <div class="section-heading">
+  <h2 data-de="Meine Prognose für 2027" data-ar="توقّعاتي لسنة 2027">Meine Prognose für 2027</h2>
+  <p data-de="Ein Jahr der Veränderung" data-ar="سنة التغيير">Ein Jahr der Veränderung</p>
+ </div>
+ <p class="forecast-intro"
+    data-de="2027 steht im Zeichen der Veränderung. In meinen Videos teile ich meine persönlichen Eindrücke und Prognosen zu verschiedenen Themen. Schau dir die Originalvideos an und bilde dir deine eigene Meinung."
+    data-ar="سنة 2027 هي سنة تغييرات. بفيديوهاتي بقدّم انطباعاتي وتوقّعاتي الشخصية عن مواضيع مختلفة. شوفوا الفيديوهات الأصلية وكونوا رأيكم الخاص.">
+  2027 steht im Zeichen der Veränderung. In meinen Videos teile ich meine persönlichen Eindrücke und Prognosen zu verschiedenen Themen. Schau dir die Originalvideos an und bilde dir deine eigene Meinung.
+ </p>
+
+ <div class="video-grid">
+  <article class="card video-card">
+   <iframe src="https://www.youtube.com/embed/81YU2LybCuY" title="ELIAS SPIRIT – Video 1" loading="lazy" allowfullscreen></iframe>
+   <div class="video-info"><h3>ELIAS SPIRIT · Video 1</h3><p data-de="Originalvideo auf YouTube" data-ar="الفيديو الأصلي على يوتيوب">Originalvideo auf YouTube</p></div>
+  </article>
+  <article class="card video-card">
+   <iframe src="https://www.youtube.com/embed/O7R16l8Te1Q" title="ELIAS SPIRIT – Video 2" loading="lazy" allowfullscreen></iframe>
+   <div class="video-info"><h3>ELIAS SPIRIT · Video 2</h3><p data-de="Originalvideo auf YouTube" data-ar="الفيديو الأصلي على يوتيوب">Originalvideo auf YouTube</p></div>
+  </article>
+  <article class="card video-card">
+   <iframe src="https://www.youtube.com/embed/NaVFK2pXdd8" title="ELIAS SPIRIT – Video 3" loading="lazy" allowfullscreen></iframe>
+   <div class="video-info"><h3>ELIAS SPIRIT · Video 3</h3><p data-de="Originalvideo auf YouTube" data-ar="الفيديو الأصلي على يوتيوب">Originalvideo auf YouTube</p></div>
+  </article>
+  <article class="card video-card">
+   <iframe src="https://www.youtube.com/embed/qjAabd6cVw4" title="ELIAS SPIRIT – Video 4" loading="lazy" allowfullscreen></iframe>
+   <div class="video-info"><h3>ELIAS SPIRIT · Video 4</h3><p data-de="Originalvideo auf YouTube" data-ar="الفيديو الأصلي على يوتيوب">Originalvideo auf YouTube</p></div>
+  </article>
+  <article class="card video-card">
+   <iframe src="https://www.youtube.com/embed/NR8DyNqRPhc" title="ELIAS SPIRIT – Video 5" loading="lazy" allowfullscreen></iframe>
+   <div class="video-info"><h3>ELIAS SPIRIT · Video 5</h3><p data-de="Originalvideo auf YouTube" data-ar="الفيديو الأصلي على يوتيوب">Originalvideo auf YouTube</p></div>
+  </article>
+  <article class="card video-card">
+   <iframe src="https://www.youtube.com/embed/B43AW-tud6I" title="ELIAS SPIRIT – Video 6" loading="lazy" allowfullscreen></iframe>
+   <div class="video-info"><h3>ELIAS SPIRIT · Video 6</h3><p data-de="Originalvideo auf YouTube" data-ar="الفيديو الأصلي على يوتيوب">Originalvideo auf YouTube</p></div>
+  </article>
+ </div>
+ <p class="forecast-note"
+    data-de="Die Videos sind die Originalquellen. Die hier gezeigten Einbettungen geben ihre Inhalte nicht automatisch als Text wieder."
+    data-ar="الفيديوهات هي المصادر الأصلية. عرض الفيديو هون ما بيعني إنّ محتواها صار مكتوب بالنص.">
+  Die Videos sind die Originalquellen. Die hier gezeigten Einbettungen geben ihre Inhalte nicht automatisch als Text wieder.
+ </p>
+
+ <div class="future-line">
+  <span data-de="Und meine Prognose für 2028: Es wird noch härter als 2027. Mehr dazu werde ich noch vor Ende 2027 veröffentlichen."
+        data-ar="وتوقّعاتي لسنة 2028: رح تكون أصعب من سنة 2027. ورح أنشر المزيد قبل نهاية سنة 2027.">
+   Und meine Prognose für 2028: Es wird noch härter als 2027. Mehr dazu werde ich noch vor Ende 2027 veröffentlichen.
+  </span>
+ </div>
 </section>
 
-<section class="prediction" id="prediction">
-  <div class="container">
-    <h2 class="section-title" data-de="Elias' Prognose für 2027" data-ar="توقّعات إلياس لسنة 2027">Elias' Prognose für 2027</h2>
-    <p class="section-subtitle" data-de="2027 – ein Jahr der Veränderung." data-ar="2027 – سنة التغيير.">2027 – ein Jahr der Veränderung.</p>
-    <div class="prediction-text panel">
-      <h3 data-de="Ein Jahr, in dem vieles in Bewegung kommt" data-ar="سنة كتير أمور فيها رح تتحرّك">Ein Jahr, in dem vieles in Bewegung kommt</h3>
-      <p data-de="Aus meiner persönlichen spirituellen Sicht könnte 2027 ein Jahr werden, in dem sich vieles verändert. Gewohnte Sicherheiten können ins Wanken geraten. Menschen werden möglicherweise gezwungen sein, Entscheidungen zu überdenken und neue Wege einzuschlagen."
-         data-ar="من وجهة نظري الروحانية الشخصية، ممكن تكون سنة 2027 سنة تغييرات كبيرة. أمور كان الناس معتبرينها مضمونة ممكن تتغيّر، وكتير أشخاص يمكن يضطرّوا يعيدوا التفكير بقراراتن ويفتحوا طرق جديدة.">
-         Aus meiner persönlichen spirituellen Sicht könnte 2027 ein Jahr werden, in dem sich vieles verändert. Gewohnte Sicherheiten können ins Wanken geraten. Menschen werden möglicherweise gezwungen sein, Entscheidungen zu überdenken und neue Wege einzuschlagen.
-      </p>
-      <h3 data-de="Welt und Gesellschaft" data-ar="العالم والمجتمع">Welt und Gesellschaft</h3>
-      <p data-de="Die Welt könnte weiterhin von politischen Spannungen, wirtschaftlichen Unsicherheiten und schnellen technologischen Entwicklungen geprägt sein. Entscheidungen von Regierungen und Veränderungen zwischen Ländern könnten viele Menschen beschäftigen. Auch der Umgang mit Natur, Klima und Ressourcen dürfte stärker in den Mittelpunkt rücken."
-         data-ar="ممكن يضلّ العالم يواجه توتّرات سياسية، وعدم استقرار اقتصادي، وتطوّرات تكنولوجية سريعة. قرارات الحكومات والتغييرات بين الدول ممكن تشغل بال كتير ناس. وكمان موضوع الطبيعة والمناخ والموارد ممكن يصير أهمّ.">
-         Die Welt könnte weiterhin von politischen Spannungen, wirtschaftlichen Unsicherheiten und schnellen technologischen Entwicklungen geprägt sein. Entscheidungen von Regierungen und Veränderungen zwischen Ländern könnten viele Menschen beschäftigen. Auch der Umgang mit Natur, Klima und Ressourcen dürfte stärker in den Mittelpunkt rücken.
-      </p>
-      <h3 data-de="Menschen und persönliche Entscheidungen" data-ar="الناس والقرارات الشخصية">Menschen und persönliche Entscheidungen</h3>
-      <p data-de="Für viele könnte 2027 eine Zeit sein, in der Beziehungen, Freundschaften und berufliche Ziele neu bewertet werden. Manche Wege könnten zu Ende gehen, während andere Möglichkeiten entstehen. Es wird wichtig sein, nicht aus Angst oder Druck zu handeln, sondern aufmerksam zu bleiben und Entscheidungen gut zu prüfen."
-         data-ar="بالنسبة لكتير ناس، ممكن تكون 2027 فترة لإعادة تقييم العلاقات والصداقات والأهداف المهنية. في طرق ممكن تخلص، وبالمقابل ممكن تظهر فرص جديدة. المهم ما يكون التصرّف نابع من الخوف أو الضغط، بل من الانتباه والتفكير قبل القرار.">
-         Für viele könnte 2027 eine Zeit sein, in der Beziehungen, Freundschaften und berufliche Ziele neu bewertet werden. Manche Wege könnten zu Ende gehen, während andere Möglichkeiten entstehen. Es wird wichtig sein, nicht aus Angst oder Druck zu handeln, sondern aufmerksam zu bleiben und Entscheidungen gut zu prüfen.
-      </p>
-      <h3 data-de="Meine Botschaft für 2027" data-ar="رسالتي لسنة 2027">Meine Botschaft für 2027</h3>
-      <p data-de="Beobachte genau, was sich um dich herum verändert. Vertraue nicht blind jedem Versprechen. Achte auf deine Entscheidungen, deine Familie, deine Gesundheit und deine finanzielle Sicherheit. Veränderungen müssen nicht nur etwas Schlechtes bedeuten – sie können auch eine Gelegenheit sein, das eigene Leben bewusster zu gestalten."
-         data-ar="راقب منيح التغييرات اللي حواليك. ما تثق بشكل أعمى بكل وعد. انتبه لقراراتك، لعيلتك، لصحتك، ولوضعك المادي. التغيير مش دايماً شي سيّئ، ممكن كمان يكون فرصة لترتّب حياتك بطريقة أوعى.">
-         Beobachte genau, was sich um dich herum verändert. Vertraue nicht blind jedem Versprechen. Achte auf deine Entscheidungen, deine Familie, deine Gesundheit und deine finanzielle Sicherheit. Veränderungen müssen nicht nur etwas Schlechtes bedeuten – sie können auch eine Gelegenheit sein, das eigene Leben bewusster zu gestalten.
-      </p>
-      <div class="warning" data-de="Diese Prognose ist Elias' persönliche spirituelle Einschätzung und keine bestätigte Vorhersage konkreter Ereignisse. Sie soll zum Nachdenken anregen und ersetzt keine verlässlichen Nachrichten oder professionelle Beratung."
-           data-ar="هالتوقّعات هي قراءة روحانية شخصية من إلياس، ومش تأكيد لأحداث مستقبلية. الهدف منها تشجيع التفكير، وما بتستبدل الأخبار الموثوقة أو استشارة المختصّين.">
-        Diese Prognose ist Elias' persönliche spirituelle Einschätzung und keine bestätigte Vorhersage konkreter Ereignisse. Sie soll zum Nachdenken anregen und ersetzt keine verlässlichen Nachrichten oder professionelle Beratung.
-      </div>
-    </div>
+<section id="tips">
+ <div class="section-heading">
+  <h2 data-de="250 Impulse für 2027" data-ar="250 نصيحة لسنة 2027">250 Impulse für 2027</h2>
+  <p data-de="Kleine Gedanken für deinen Alltag" data-ar="أفكار صغيرة لحياتك اليومية">Kleine Gedanken für deinen Alltag</p>
+ </div>
+ <div class="card tip-box">
+  <div class="tip-number" id="tipNumber">IMPULS 1 / 250</div>
+  <div class="tip-text" id="tipText">Achte darauf, wem du deine Zeit und Energie schenkst.</div>
+  <div class="tip-controls">
+   <button class="btn" onclick="previousTip()" data-de="Zurück" data-ar="السابق">Zurück</button>
+   <button class="btn active" onclick="randomTip()" data-de="Zufälliger Impuls" data-ar="نصيحة عشوائية">Zufälliger Impuls</button>
+   <button class="btn" onclick="nextTip()" data-de="Weiter" data-ar="التالي">Weiter</button>
   </div>
+  <input class="tip-search" id="tipSearch" type="number" min="1" max="250" placeholder="Nummer eingeben (1–250)" aria-label="Impulsnummer">
+  <button class="btn" onclick="goToTip()" data-de="Impuls anzeigen" data-ar="عرض النصيحة">Impuls anzeigen</button>
+ </div>
 </section>
 
-<section class="tips-section" id="tips">
-  <div class="container">
-    <h2 class="section-title" data-de="250 Tipps von Elias für 2027" data-ar="250 نصيحة من إلياس لسنة 2027">250 Tipps von Elias für 2027</h2>
-    <p class="section-subtitle" data-de="Kurze persönliche Ratschläge: Wie solltest du handeln? Worauf solltest du achten? Was solltest du beobachten?"
-       data-ar="نصائح شخصية قصيرة: كيف لازم تتصرّف؟ على شو لازم تنتبه؟ وشو لازم تراقب؟">
-       Kurze persönliche Ratschläge: Wie solltest du handeln? Worauf solltest du achten? Was solltest du beobachten?
-    </p>
-    <div class="tip-tools">
-      <input class="tip-search" id="tipSearch" type="search" placeholder="Tipps durchsuchen..." oninput="renderTips()" aria-label="Tipps durchsuchen">
-    </div>
-    <div class="tip-count" id="tipCount">250 Tipps</div>
-    <div class="tip-grid" id="tipGrid"></div>
+<section id="message">
+ <div class="section-heading">
+  <h2 data-de="Eine Nachricht an Elias" data-ar="رسالة إلى إلياس">Eine Nachricht an Elias</h2>
+  <p data-de="Wähle einen Impuls und schreibe deine Nachricht." data-ar="اختار نصيحة واكتب رسالتك.">Wähle einen Impuls und schreibe deine Nachricht.</p>
+ </div>
+ <div class="card message-area">
+  <label for="chosenTip" data-de="Wähle einen Impuls" data-ar="اختار نصيحة">Wähle einen Impuls</label>
+  <select id="chosenTip"></select>
+
+  <label for="visitorName" data-de="Dein Name (optional)" data-ar="اسمك (اختياري)">Dein Name (optional)</label>
+  <input id="visitorName" maxlength="80" placeholder="Name">
+
+  <label for="visitorMessage" data-de="Deine Nachricht" data-ar="رسالتك">Deine Nachricht</label>
+  <textarea id="visitorMessage" maxlength="2000" placeholder="Schreibe hier deine Nachricht ..."></textarea>
+
+  <button class="btn active" style="margin-top:18px;width:100%" onclick="showWaiting()"
+   data-de="Nachricht vorbereiten" data-ar="تحضير الرسالة">Nachricht vorbereiten</button>
+
+  <div class="waiting" id="waiting">
+   <div class="dots"><span></span><span></span><span></span></div>
+   <div class="waiting-message" id="waitingMessage">Elias schreibt …</div>
+   <div class="waiting-sub" id="waitingSub">Denk immer positiv. Lass deine Wut nicht runterziehen, Krieger. Du bist mehr wert.</div>
+   <p class="small" data-de="Deine Nachricht wird jetzt angezeigt. Diese Anzeige ist eine visuelle Animation. Sie versendet noch keine Nachricht an Elias und stellt keine echte Antwort dar."
+      data-ar="رسالتك عم تنعرض هلّق. هيدا عرض بصري فقط، وما بيبعت الرسالة لإلياس وما بيعني إنّه وصل ردّ حقيقي.">
+    Deine Nachricht wird jetzt angezeigt. Diese Anzeige ist eine visuelle Animation. Sie versendet noch keine Nachricht an Elias und stellt keine echte Antwort dar.
+   </p>
   </div>
+ </div>
 </section>
 
-<section id="future">
-  <div class="container">
-    <div class="future-2028">
-      <div class="eyebrow" data-de="Ein Ausblick" data-ar="نظرة للمستقبل">Ein Ausblick</div>
-      <h2 data-de="Und meine Prognose für 2028 ..." data-ar="وتوقّعاتي لسنة 2028...">Und meine Prognose für 2028 ...</h2>
-      <p data-de="2028 wird noch härter als 2027. Mehr dazu werde ich noch vor Ende 2027 veröffentlichen."
-         data-ar="سنة 2028 رح تكون أصعب من 2027. رح أنشر المزيد عن توقّعاتي قبل نهاية سنة 2027.">
-         2028 wird noch härter als 2027. Mehr dazu werde ich noch vor Ende 2027 veröffentlichen.
-      </p>
-    </div>
-  </div>
+<section id="social">
+ <div class="section-heading">
+  <h2 data-de="Finde mich online" data-ar="تابعوني على الإنترنت">Finde mich online</h2>
+  <p data-de="Folge ELIAS SPIRIT auf meinen offiziellen Kanälen." data-ar="تابعوا ELIAS SPIRIT على حساباتي الرسمية.">Folge ELIAS SPIRIT auf meinen offiziellen Kanälen.</p>
+ </div>
+ <div class="socials">
+  <a href="https://www.youtube.com/channel/UC7YeP1JIhwESSPnkP2wgYSQ" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://www.tiktok.com/@elias.spirit" target="_blank" rel="noopener">TikTok</a>
+  <a href="https://www.facebook.com/eliasofspirit" target="_blank" rel="noopener">Facebook</a>
+ </div>
 </section>
+
 </main>
 
 <footer>
-  <strong>ELIAS SPIRIT</strong>
-  <p data-de="Intuition · Kartenlegen · Kaffeesatzlesen" data-ar="الحدس · قراءة الورق · قراءة الفنجان">Intuition · Kartenlegen · Kaffeesatzlesen</p>
-  <p class="disclaimer" data-de="Spirituelle Deutungen und persönliche Einschätzungen dienen der Unterhaltung und Selbstreflexion. Sie sind keine Garantie für zukünftige Ereignisse und ersetzen keine medizinische, rechtliche oder finanzielle Beratung."
-     data-ar="التفسيرات الروحانية والآراء الشخصية هدفها التسلية والتأمّل الذاتي. ما بتضمن أحداث المستقبل وما بتستبدل الاستشارة الطبية أو القانونية أو المالية.">
-    Spirituelle Deutungen und persönliche Einschätzungen dienen der Unterhaltung und Selbstreflexion. Sie sind keine Garantie für zukünftige Ereignisse und ersetzen keine medizinische, rechtliche oder finanzielle Beratung.
-  </p>
-  <small>© <span id="year"></span> ELIAS SPIRIT</small>
+ <h3>Inspiration · إلهام</h3>
+ <p data-de="Manchmal trifft die Eingebung nicht sofort."
+    data-ar="أوقات الإلهام ما بيجي فوراً.">
+  Manchmal trifft die Eingebung nicht sofort.
+ </p>
+ <p class="arabic-footer" dir="rtl">أوقات الإلهام ما بيجي فوراً.</p>
+ <p class="small">© <span id="year"></span> ELIAS SPIRIT</p>
 </footer>
 
 <script>
-const tips = [
-["Handle nicht aus Wut. Warte, bis du ruhig bist, bevor du eine wichtige Entscheidung triffst.",
-"لا تتصرّف وقت الغضب. استنّى لتهدى قبل ما تاخد قرار مهم."],
-["Vertraue nicht jedem Versprechen. Beobachte, ob die Taten zu den Worten passen.",
-"ما تثق بكل وعد. راقب إذا الأفعال بتطابق الحكي."],
-["Achte auf deine Ausgaben. Überlege zweimal, bevor du Geld für Unnötiges ausgibst.",
-"انتبه لمصاريفك. فكّر مرتين قبل ما تصرف مصاري على شي مش ضروري."],
-["Nimm dir Zeit für deine Familie. Zeige den Menschen, die dir wichtig sind, dass du für sie da bist.",
-"خصّص وقت لعيلتك. فرجي الناس المهمّين بحياتك إنك حدّن."],
-["Beobachte Veränderungen bei der Arbeit. Bereite dich auf neue Aufgaben vor, statt sie zu fürchten.",
-"راقب التغييرات بالشغل. حضّر حالك للمسؤوليات الجديدة بدل ما تخاف منها."],
-["Höre zu, bevor du antwortest. Nicht jedes Missverständnis muss zu einem Streit werden.",
-"اسمع قبل ما تجاوب. مش كل سوء تفاهم لازم يتحوّل لخلاف."],
-["Schütze deine persönlichen Informationen. Erzähle nicht jedem deine privaten Angelegenheiten.",
-"حافظ على خصوصيتك. ما تحكي أمورك الشخصية لكل الناس."],
-["Prüfe wichtige Nachrichten, bevor du sie weiterleitest. Nicht alles, was du liest, ist wahr.",
-"تأكّد من الأخبار المهمة قبل ما تبعتها لغيرك. مش كل شي بتقراه صحيح."],
-["Achte auf deinen Schlaf. Gönne dir regelmäßig Ruhe und Erholung.",
-"انتبه لنومك. أعطي حالك وقت للراحة والاستجمام."],
-["Lass dich nicht zu schnellen Entscheidungen drängen. Bitte um Bedenkzeit, wenn du sie brauchst.",
-"ما تخلي حدا يستعجلك بقرار. اطلب وقت للتفكير إذا كنت بحاجة."],
-["Beobachte, wie Menschen dich behandeln. Achte mehr auf ihr Verhalten als auf schöne Worte.",
-"راقب كيف الناس بتعاملك. ركّز على تصرّفاتن أكتر من الكلام الحلو."],
-["Halte deine Versprechen. Sei ehrlich, auch wenn die Wahrheit manchmal unbequem ist.",
-"التزم بوعودك. كون صريح حتى لو الحقيقة أوقات مش سهلة."],
-["Lerne etwas Neues. Eine kleine Fähigkeit kann dir später viele Türen öffnen.",
-"تعلّم شي جديد. مهارة صغيرة ممكن تفتحلك أبواب بالمستقبل."],
-["Vergleiche dich nicht ständig mit anderen. Konzentriere dich auf deinen eigenen Fortschritt.",
-"ما تضلّ تقارن حالك بالآخرين. ركّز على تقدّمك إنت."],
-["Achte auf Warnzeichen bei Angeboten. Lies Bedingungen genau, bevor du etwas unterschreibst.",
-"انتبه للإشارات التحذيرية بالعروض. اقرأ الشروط منيح قبل ما توقّع."],
-["Nimm Abstand von ständigem Streit. Nicht jede Diskussion verdient deine Energie.",
-"خد مسافة من الخلافات المستمرة. مش كل نقاش بيستاهل طاقتك."],
-["Sprich offen über deine Bedürfnisse. Erwarte nicht, dass andere deine Gedanken erraten.",
-"عبّر بصراحة عن احتياجاتك. ما تتوقّع من غيرك يعرف شو ببالك."],
-["Plane deine Woche. Kleine Schritte helfen dir, auch große Ziele zu erreichen.",
-"خطّط لأسبوعك. الخطوات الصغيرة بتساعدك توصل لأهداف كبيرة."],
-["Achte auf deine Gesundheit. Ignoriere Beschwerden nicht und hole bei Bedarf fachlichen Rat.",
-"اهتم بصحتك. ما تتجاهل الأعراض واطلب نصيحة مختص إذا لزم الأمر."],
-["Bewahre Ruhe bei Veränderungen. Informiere dich, bevor du voreilige Schlüsse ziehst.",
-"حافظ على هدوئك وقت التغييرات. اسأل وتأكد قبل ما تستنتج بسرعة."],
-["Wähle deine Freunde bewusst. Suche Menschen, die dich respektieren und ehrlich mit dir sind.",
-"اختار أصحابك بوعي. قرّب من الناس اللي بيحترموك وبيكونوا صريحين معك."],
-["Lerne, Nein zu sagen. Du musst nicht jede Bitte erfüllen, wenn sie dir schadet.",
-"تعلّم تقول لأ. مش لازم توافق على كل طلب إذا كان رح يضرّك."],
-["Bewahre wichtige Dokumente sicher auf. Kontrolliere Fristen und Termine rechtzeitig.",
-"حافظ على أوراقك المهمة بمكان آمن. راقب المواعيد والمهل من بكير."],
-["Vermeide unnötige Risiken mit deinem Geld. Informiere dich genau, bevor du investierst.",
-"تجنّب المخاطرة غير الضرورية بمصرياتك. افهم الموضوع منيح قبل أي استثمار."],
-["Beobachte deine Beziehung ehrlich. Sprich Probleme an, statt sie lange zu verstecken.",
-"قيّم علاقتك بصراحة. احكي عن المشاكل بدل ما تضلّ مخبّيها."],
-["Nimm Kritik nicht sofort persönlich. Prüfe, ob etwas Nützliches darin steckt.",
-"ما تاخد كل انتقاد بشكل شخصي. شوف إذا فيه شي ممكن تستفيد منه."],
-["Gib nicht jedem Gerücht Glauben. Suche nach verlässlichen Informationen.",
-"ما تصدّق كل إشاعة. دوّر على معلومات من مصادر موثوقة."],
-["Achte darauf, wem du vertraust. Vertrauen sollte wachsen und nicht erzwungen werden.",
-"انتبه لمين بتعطي ثقتك. الثقة لازم تكبر مع الوقت وما لازم تكون بالإجبار."],
-["Lass alte Fehler nicht dein ganzes Jahr bestimmen. Lerne daraus und gehe weiter.",
-"ما تخلي أخطاء الماضي تتحكّم بكل سنتك. تعلّم منها وكمّل طريقك."],
-["Halte deine Umgebung ordentlich. Eine klare Umgebung kann dir beim Denken helfen.",
-"رتّب المكان اللي حواليك. الجو المرتّب ممكن يساعدك تفكّر بوضوح."],
-["Behalte deine Ziele im Blick. Lass dich nicht von jeder Ablenkung aufhalten.",
-"خلّي أهدافك قدّام عيونك. ما تسمح لكل شي يشتّتك عن طريقك."],
-["Achte auf den Ton deiner Worte. Respektvolle Gespräche können viele Konflikte verhindern.",
-"انتبه لطريقة حكيك. الكلام باحترام ممكن يمنع خلافات كتيرة."],
-["Prüfe neue Bekanntschaften in Ruhe. Gib Nähe und Vertrauen nicht überstürzt.",
-"تعرّف على الناس الجداد على مهلك. ما تعطي القرب والثقة بسرعة."],
-["Nimm dir Zeit für dich selbst. Du musst nicht immer für alle erreichbar sein.",
-"خصّص وقت لحالك. مش لازم تكون متوفّر للكل طول الوقت."],
-["Beobachte deine Gewohnheiten. Ändere Schritt für Schritt, was dir nicht guttut.",
-"راقب عاداتك. غيّر شوي شوي كل شي ما عم يفيدك."],
-["Bleibe flexibel im Beruf. Sei offen für Weiterbildung und neue Möglichkeiten.",
-"خليك مرن بالشغل. كون منفتح على التعلّم وفرص جديدة."],
-["Unterschreibe nichts, was du nicht verstehst. Frage nach und lies alles sorgfältig.",
-"ما توقّع على شي مش فاهمه. اسأل واقرأ كل التفاصيل منيح."],
-["Achte auf deine digitale Sicherheit. Verwende sichere Passwörter und prüfe verdächtige Nachrichten.",
-"انتبه لأمانك الرقمي. استعمل كلمات مرور قوية ودقّق بالرسائل المشبوهة."],
-["Löse Probleme frühzeitig. Kleine Schwierigkeiten werden oft größer, wenn man sie ignoriert.",
-"حلّ المشاكل من بكير. المشاكل الصغيرة ممكن تكبر إذا تجاهلتها."],
-["Sei geduldig mit dir selbst. Fortschritt braucht Zeit und nicht jeder Tag muss perfekt sein.",
-"كون صبور مع حالك. التقدّم بده وقت ومش لازم كل يوم يكون مثالي."],
-["Behalte wichtige Kontakte. Eine ehrliche Nachricht kann eine wertvolle Verbindung stärken.",
-"حافظ على علاقاتك المهمة. رسالة صادقة ممكن تقوّي علاقة غالية."],
-["Achte auf deine Grenzen. Erkläre ruhig, was du akzeptierst und was nicht.",
-"انتبه لحدودك. وضّح بهدوء شو بتقبل وشو ما بتقبل."],
-["Beobachte, wohin deine Zeit geht. Verwende sie bewusster für Dinge, die dir wichtig sind.",
-"راقب وين عم يروح وقتك. استعمله بوعي للأمور المهمة بحياتك."],
-["Lass dich nicht von Angst lähmen. Sammle Informationen und mache einen realistischen Plan.",
-"ما تخلي الخوف يجمّدك. اجمع معلومات وحطّ خطة واقعية."],
-["Sprich Missverständnisse direkt an. Vermutungen ersetzen kein ehrliches Gespräch.",
-"واجه سوء التفاهم بالحكي المباشر. التخمين ما بيحلّ محل الحوار الصريح."],
-["Achte auf deine Energie. Reduziere Verpflichtungen, die dich dauerhaft erschöpfen.",
-"انتبه لطاقتك. خفّف الالتزامات اللي عم تستنزفك بشكل مستمر."],
-["Plane für unerwartete Ausgaben. Eine kleine Rücklage kann dir Sicherheit geben.",
-"حضّر حالك للمصاريف المفاجئة. مبلغ صغير على جنب ممكن يعطيك أمان."],
-["Lerne aus den Erfahrungen anderer, aber entscheide selbst. Dein Weg muss nicht dem Weg anderer gleichen.",
-"تعلّم من تجارب غيرك، بس قرّر بنفسك. طريقك مش لازم يكون متل طريق الآخرين."],
-["Achte auf Taten statt Versprechen. Beständigkeit zeigt sich mit der Zeit.",
-"ركّز على الأفعال مش الوعود. الاستمرارية بتبين مع الوقت."],
-["Nimm dir Zeit, bevor du eine Beziehung beendest oder beginnst. Sei ehrlich zu dir und dem anderen Menschen.",
-"خد وقتك قبل ما تنهي علاقة أو تبلّش وحدة. كون صريح مع حالك ومع الشخص التاني."],
-["Beobachte Entwicklungen in deiner Umgebung. Gute Vorbereitung ist besser als Panik.",
-"راقب التطورات حواليك. التحضير الجيد أحسن من الهلع."],
-["Vergiss deine Freude nicht. Plane auch schöne Momente und nicht nur Pflichten.",
-"ما تنسى فرحتك. خطّط للحظات حلوة، مش بس للواجبات."]
+let language="de";
+let currentTip=0;
+
+const tipsDE=[
+"Achte darauf, wem du deine Zeit und Energie schenkst.",
+"Nicht jeder Mensch verdient Zugang zu deinen Gedanken.",
+"Denke nach, bevor du aus Wut antwortest.",
+"Manchmal ist Schweigen die stärkste Antwort.",
+"Schütze deinen inneren Frieden.",
+"Versprich nichts, was du nicht halten kannst.",
+"Lerne, Nein zu sagen, ohne dich schuldig zu fühlen.",
+"Vergleiche deinen Weg nicht mit dem Weg anderer.",
+"Beobachte Taten, nicht nur schöne Worte.",
+"Vertraue nicht jedem Geheimnis an, was dir wichtig ist.",
+"Sei freundlich, aber verliere deine Grenzen nicht.",
+"Überstürze keine Entscheidung aus Angst.",
+"Höre aufmerksam zu, bevor du urteilst.",
+"Halte Abstand von ständigem Drama.",
+"Behandle deine Zeit wie etwas Wertvolles.",
+"Entschuldige dich, wenn du einen Fehler gemacht hast.",
+"Bleib neugierig und lerne jeden Tag etwas Neues.",
+"Unterschätze kleine Fortschritte nicht.",
+"Behalte deine Ziele im Blick.",
+"Akzeptiere, dass nicht jeder dich verstehen wird.",
+"Sei vorsichtig mit Versprechen, die zu schön klingen.",
+"Beobachte, wie Menschen andere behandeln.",
+"Schiebe wichtige Gespräche nicht endlos auf.",
+"Respektiere die Grenzen anderer Menschen.",
+"Schütze deine persönlichen Informationen.",
+"Denke langfristig, statt nur spontan zu handeln.",
+"Verwechsle Aufmerksamkeit nicht mit echter Zuneigung.",
+"Sei ehrlich zu dir selbst.",
+"Verbringe Zeit mit Menschen, bei denen du du selbst sein kannst.",
+"Erwarte nicht, dass jeder deine Entscheidungen gutheißt.",
+"Frage nach, wenn etwas unklar ist.",
+"Handle nicht aus Neid.",
+"Pflege Beziehungen, die auf Respekt beruhen.",
+"Sei vorsichtig, wem du Geld leihst.",
+"Lass dich nicht zu schnellen Entscheidungen drängen.",
+"Schätze Menschen, die zuverlässig sind.",
+"Beende Gespräche, die nur verletzen sollen.",
+"Plane Pausen genauso wie deine Aufgaben.",
+"Sei offen für neue Perspektiven.",
+"Vermeide unnötige Streitigkeiten.",
+"Übernimm Verantwortung für deine Worte.",
+"Denke daran, dass Erholung kein Luxus ist.",
+"Halte deine Versprechen dir selbst gegenüber.",
+"Akzeptiere nicht ständig respektloses Verhalten.",
+"Frage dich, ob eine Sorge wirklich deine Aufmerksamkeit verdient.",
+"Bleib ruhig, wenn andere versuchen, dich zu provozieren.",
+"Verliere dich nicht in Gerüchten.",
+"Prüfe Informationen, bevor du sie weitergibst.",
+"Sei dankbar, ohne deine Wünsche aufzugeben.",
+"Erlaube dir, deine Meinung zu ändern.",
+"Nimm dir Zeit, bevor du jemandem vertraust.",
+"Behandle andere so, wie du behandelt werden möchtest.",
+"Setze klare Prioritäten.",
+"Verschiebe deine Gesundheit nicht immer auf morgen.",
+"Unterschätze die Kraft eines ehrlichen Gesprächs nicht.",
+"Halte dich an Menschen, die dich respektieren.",
+"Versuche nicht, jeden Menschen zufriedenzustellen.",
+"Beobachte, was dir Kraft gibt und was sie dir nimmt.",
+"Bleib aufmerksam bei wichtigen Entscheidungen.",
+"Sei mutig genug, Hilfe anzunehmen.",
+"Bewahre wichtige Absprachen schriftlich auf.",
+"Vertraue nicht allein auf schöne Versprechen.",
+"Mach aus einem Fehler eine Lernerfahrung.",
+"Sei geduldig mit deinem eigenen Fortschritt.",
+"Halte dich von unnötigen Vergleichen fern.",
+"Frage dich, ob du aus Überzeugung oder aus Angst handelst.",
+"Respektiere deine eigenen Bedürfnisse.",
+"Sei nicht zu stolz, etwas Neues zu lernen.",
+"Beobachte, wer auch in schwierigen Zeiten da ist.",
+"Verliere deinen Humor nicht.",
+"Schaffe Ordnung in deinen Gedanken und Aufgaben.",
+"Reagiere nicht auf jede Provokation.",
+"Denke an die Folgen, bevor du etwas veröffentlichst.",
+"Sei vorsichtig mit persönlichen Daten im Internet.",
+"Unterschreibe nichts, das du nicht verstanden hast.",
+"Informiere dich, bevor du Geld investierst.",
+"Lege Geld für unerwartete Ausgaben zurück.",
+"Vermeide Entscheidungen unter starkem Zeitdruck.",
+"Sprich Probleme an, bevor sie größer werden.",
+"Sei fair, auch wenn du enttäuscht bist.",
+"Verwechsle Stolz nicht mit Selbstachtung.",
+"Erkenne an, wenn du eine Pause brauchst.",
+"Bleib offen, aber nicht leichtgläubig.",
+"Halte deine Ziele realistisch und überprüfbar.",
+"Schätze kleine Gesten der Freundlichkeit.",
+"Beobachte, ob Worte und Handlungen zusammenpassen.",
+"Verliere nicht deine Werte, um dazuzugehören.",
+"Sei vorsichtig mit Menschen, die ständig Geheimnisse verlangen.",
+"Suche Lösungen statt Schuldige.",
+"Denke daran, dass Vertrauen Zeit braucht.",
+"Überfordere dich nicht, um andere zu beeindrucken.",
+"Bleib ruhig, wenn du noch nicht alle Antworten hast.",
+"Sei bereit, aus Erfahrungen zu lernen.",
+"Behandle deine Familie und Freunde mit Aufmerksamkeit.",
+"Vergiss nicht, dich auch über kleine Erfolge zu freuen.",
+"Vermeide es, aus einer Vermutung eine Tatsache zu machen.",
+"Sei ehrlich, wenn du etwas nicht weißt.",
+"Schütze deine Ruhe vor unnötigen Verpflichtungen.",
+"Behalte wichtige Termine im Auge.",
+"Überprüfe, ob deine Ziele noch zu dir passen.",
+"Sei großzügig, ohne dich ausnutzen zu lassen.",
+"Erwarte Respekt und zeige ihn ebenfalls.",
+"Beobachte, welche Gewohnheiten dir wirklich guttun.",
+"Verbringe weniger Zeit mit sinnlosen Vergleichen.",
+"Denke vor einer Antwort einen Moment nach.",
+"Sei vorsichtig mit Menschen, die dich ständig unter Druck setzen.",
+"Erlaube dir, einen neuen Anfang zu machen.",
+"Vermeide unnötige Ausgaben aus spontaner Laune.",
+"Stelle Fragen, bevor du Annahmen triffst.",
+"Bleib deiner Entwicklung treu.",
+"Schätze Menschen, die ehrlich mit dir sind.",
+"Verliere deine Ziele nicht wegen kurzfristiger Ablenkungen.",
+"Akzeptiere, dass manche Dinge Zeit brauchen.",
+"Behandle Kritik sachlich und prüfe ihren Inhalt.",
+"Vermeide es, private Konflikte öffentlich auszutragen.",
+"Halte dich an deine persönlichen Grenzen.",
+"Sei vorsichtig mit Informationen aus unbekannten Quellen.",
+"Denke daran, dass Freundlichkeit keine Schwäche ist.",
+"Schütze deine Konzentration.",
+"Plane nicht nur deine Arbeit, sondern auch deine Erholung.",
+"Bleib offen für konstruktive Veränderungen.",
+"Sei nicht vorschnell mit Urteilen.",
+"Übernimm nicht jede Verantwortung für andere.",
+"Erkenne, wann ein Gespräch keinen Fortschritt mehr bringt.",
+"Halte deine Umgebung ordentlich und übersichtlich.",
+"Vermeide unnötige Versprechen.",
+"Sei aufmerksam, wenn jemand deine Grenzen testet.",
+"Frage dich, was du wirklich beeinflussen kannst.",
+"Behalte auch in stressigen Momenten deine Werte.",
+"Suche Rat bei Menschen mit Erfahrung.",
+"Schiebe unangenehme, aber wichtige Aufgaben nicht ewig auf.",
+"Sei vorsichtig mit emotionalen Entscheidungen.",
+"Respektiere unterschiedliche Meinungen.",
+"Verliere nicht deine Selbstachtung für Anerkennung.",
+"Beobachte, wie sich Menschen in schwierigen Situationen verhalten.",
+"Schätze ehrliche Rückmeldungen.",
+"Mach Pausen, bevor Erschöpfung dich dazu zwingt.",
+"Sei bereit, Verantwortung zu übernehmen.",
+"Vermeide es, dich in fremde Konflikte hineinziehen zu lassen.",
+"Setze Grenzen, bevor Frust entsteht.",
+"Denke daran, dass nicht jede Nachricht sofort beantwortet werden muss.",
+"Bleib aufmerksam bei Verträgen und Vereinbarungen.",
+"Prüfe wichtige Entscheidungen mit klarem Kopf.",
+"Erlaube anderen, ihre eigene Meinung zu haben.",
+"Sei vorsichtig mit Klatsch und Tratsch.",
+"Schätze Menschen, die deine Erfolge ehrlich feiern.",
+"Verliere dich nicht in alten Fehlern.",
+"Richte deine Aufmerksamkeit auf das, was du ändern kannst.",
+"Behandle deine Zeit nicht wie eine unendliche Ressource.",
+"Sei geduldig, wenn du etwas Neues aufbaust.",
+"Suche das Gespräch statt unnötig zu spekulieren.",
+"Erkenne den Unterschied zwischen Nähe und Abhängigkeit.",
+"Vertraue deinem Urteilsvermögen, aber prüfe Fakten.",
+"Bleib respektvoll, auch wenn du anderer Meinung bist.",
+"Schütze deine Privatsphäre.",
+"Denke daran, dass Ruhe manchmal produktiver ist als Aktionismus.",
+"Sei aufmerksam bei finanziellen Verpflichtungen.",
+"Vermeide es, aus Angst vor Ablehnung Ja zu sagen.",
+"Akzeptiere nicht, dass andere dich kleinmachen.",
+"Beobachte, ob eine Freundschaft ausgewogen ist.",
+"Sei offen für ehrliche Entschuldigungen.",
+"Handle nicht nur, um anderen etwas zu beweisen.",
+"Schätze die Menschen, die zuverlässig bleiben.",
+"Halte deine Gedanken nicht für die einzige Wahrheit.",
+"Frage nach Unterstützung, wenn du sie brauchst.",
+"Vermeide es, Gerüchte weiterzutragen.",
+"Sei achtsam mit deinen Worten.",
+"Setze dir Ziele, die du Schritt für Schritt erreichen kannst.",
+"Vergiss nicht, dass du nicht alles kontrollieren kannst.",
+"Behalte deine langfristigen Interessen im Blick.",
+"Sei freundlich zu dir selbst, wenn etwas nicht gelingt.",
+"Prüfe, ob eine Verpflichtung wirklich notwendig ist.",
+"Verbringe Zeit ohne ständige Ablenkung durch dein Handy.",
+"Sei vorsichtig bei Angeboten, die unrealistisch wirken.",
+"Beobachte, wer deine Grenzen respektiert.",
+"Suche Klarheit statt endloser Vermutungen.",
+"Vermeide es, wichtige Entscheidungen aus Trotz zu treffen.",
+"Bleib lernbereit, auch wenn du schon viel weißt.",
+"Schätze ehrliche und direkte Kommunikation.",
+"Denke daran, dass jeder Mensch eigene Herausforderungen hat.",
+"Verliere deine Hoffnung nicht wegen eines schwierigen Tages.",
+"Sei aufmerksam, wenn sich Gewohnheiten negativ verändern.",
+"Erlaube dir, Abstand zu nehmen, wenn du ihn brauchst.",
+"Vermeide es, dein Leben nach fremden Erwartungen auszurichten.",
+"Sei vorsichtig mit Versprechen, die keine konkreten Schritte haben.",
+"Halte deine wichtigsten Unterlagen geordnet.",
+"Respektiere die Zeit anderer.",
+"Denke über die Konsequenzen deiner Entscheidungen nach.",
+"Schätze Menschen, die auch zuhören können.",
+"Verwechsle Beschäftigung nicht mit Fortschritt.",
+"Bleib fair, wenn du einen Vorteil hast.",
+"Sei aufmerksam bei wiederholten Grenzüberschreitungen.",
+"Akzeptiere, dass du nicht überall dazugehören musst.",
+"Vermeide unnötige Diskussionen im Internet.",
+"Frage dich, ob deine Reaktion zum Problem passt.",
+"Sei bereit, Verantwortung für Veränderungen zu übernehmen.",
+"Schütze deine Energie vor dauerhaft negativem Einfluss.",
+"Erkenne an, was du bereits geschafft hast.",
+"Handle überlegt statt überstürzt.",
+"Behalte deine Neugier und deinen Lernwillen.",
+"Sei ehrlich, wenn du eine Grenze erreicht hast.",
+"Vermeide es, aus einem schlechten Gefühl heraus zu urteilen.",
+"Suche Menschen, mit denen gegenseitiger Respekt selbstverständlich ist.",
+"Denke daran, dass ein Nein eine vollständige Antwort sein kann.",
+"Bleib aufmerksam, ohne überall Gefahr zu vermuten.",
+"Prüfe deine Quellen, bevor du eine Nachricht glaubst.",
+"Sei dankbar für Unterstützung und zeige es.",
+"Behalte deine Unabhängigkeit bei wichtigen Entscheidungen.",
+"Schätze die Stille, wenn du sie brauchst.",
+"Vermeide es, andere für deine Gefühle verantwortlich zu machen.",
+"Sei vorsichtig mit zu persönlichen Informationen.",
+"Erlaube dir, Fehler zu korrigieren.",
+"Behandle deine eigenen Ziele mit Ernsthaftigkeit.",
+"Bleib gelassen, wenn Pläne sich ändern.",
+"Schütze deine Zeit vor ständigen Unterbrechungen.",
+"Beobachte, welche Beziehungen auf Gegenseitigkeit beruhen.",
+"Sei nicht zu streng mit dir selbst.",
+"Denke daran, dass Veränderung oft mit kleinen Schritten beginnt.",
+"Vermeide es, aus einem Gerücht eine Entscheidung abzuleiten.",
+"Suche bei Problemen nach konkreten nächsten Schritten.",
+"Sei respektvoll, ohne dich selbst zu vergessen.",
+"Schätze Menschen, die ehrlich Grenzen setzen.",
+"Prüfe, ob deine täglichen Gewohnheiten deinen Zielen helfen.",
+"Bleib offen für neue Chancen, aber prüfe sie sorgfältig.",
+"Verliere nicht deine Menschlichkeit in schwierigen Situationen.",
+"Denke daran, dass du jederzeit etwas dazulernen kannst.",
+"Behandle andere nicht nach ihrem Nutzen für dich.",
+"Sei vorsichtig mit schnellen Urteilen über fremde Lebenswege.",
+"Vermeide es, dich ständig rechtfertigen zu müssen.",
+"Bleib aufmerksam bei Veränderungen in deinem Umfeld.",
+"Schätze Verlässlichkeit mehr als große Worte.",
+"Setze deine Gesundheit und Erholung nicht dauerhaft zurück.",
+"Denke daran, dass du nicht jede Diskussion gewinnen musst.",
+"Sei mutig genug, eine ungesunde Gewohnheit zu ändern.",
+"Prüfe, ob du aus eigenem Wunsch oder aus Druck handelst.",
+"Behalte einen klaren Blick auf deine Möglichkeiten.",
+"Schätze Menschen, die dir die Wahrheit respektvoll sagen.",
+"Vermeide es, dich von fremder Unruhe anstecken zu lassen.",
+"Bleib bei wichtigen Dingen konsequent.",
+"Erlaube dir, einen Schritt zurückzugehen und neu zu planen.",
+"Beobachte, welche Menschen deine Entwicklung unterstützen.",
+"Sei achtsam mit Versprechen an dich selbst.",
+"Verliere nicht den Blick für das Gute im Alltag.",
+"Denke daran, dass Respekt in beide Richtungen geht.",
+"Handle bewusst und gib dir Zeit zum Nachdenken.",
+"Bleib positiv, aber verliere deinen Realitätssinn nicht.",
+"Schütze deinen inneren Frieden und deine Selbstachtung."
 ];
 
-const prefixes = [
-["Mein Tipp für dich: ", "نصيحتي إلك: "],
-["Denk im Jahr 2027 daran: ", "تذكّر بسنة 2027: "],
-["Achte besonders auf Folgendes: ", "انتبه بشكل خاص لهالشغلة: "],
-["Eine wichtige Erinnerung für dich: ", "تذكير مهم إلك: "],
-["Nimm diesen Rat mit: ", "خد هالنصيحة معك: "]
+const tipsAR=[
+"انتبه لمين بتعطي وقتك وطاقتك.",
+"مش كل شخص لازم يعرف شو عم تفكّر.",
+"فكّر قبل ما تردّ وقت تكون معصّب.",
+"أوقات السكوت بيكون أقوى جواب.",
+"حافظ على راحتك النفسية.",
+"ما توعد بشي ما فيك تلتزم فيه.",
+"تعلّم تقول لأ من دون ما تحسّ بالذنب.",
+"ما تقارن طريقك بطريق غيرك.",
+"راقب الأفعال، مش بس الكلام الحلو.",
+"ما تحكي أسرارك لأي حدا.",
+"كون لطيف، بس ما تتنازل عن حدودك.",
+"ما تستعجل بقرار بسبب الخوف.",
+"اسمع منيح قبل ما تحكم.",
+"ابعد عن المشاكل والدراما اللي ما إلها لزوم.",
+"اعتبر وقتك شي غالي.",
+"اعتذر إذا غلطت.",
+"ضلّ فضولي وتعلّم شي جديد كل يوم.",
+"ما تستهين بالتقدّم الصغير.",
+"خلي أهدافك قدّام عيونك.",
+"تقبّل إنّه مش الكل رح يفهمك.",
+"انتبه من الوعود اللي بتبين حلوة زيادة.",
+"راقب كيف الناس بتتعامل مع غيرها.",
+"ما تأجّل الحكي المهم طول الوقت.",
+"احترم حدود الآخرين.",
+"حافظ على معلوماتك الشخصية.",
+"فكّر لقدّام، مش بس باللحظة.",
+"ما تخلط بين الاهتمام والمحبّة الحقيقية.",
+"كون صريح مع حالك.",
+"اقضي وقت مع ناس بتقدر تكون على طبيعتك معهم.",
+"مش ضروري الكل يوافق على قراراتك.",
+"اسأل إذا في شي مش واضح.",
+"ما تتصرّف بدافع الغيرة.",
+"اهتم بالعلاقات اللي فيها احترام متبادل.",
+"انتبه لمين بتسلف مصاري.",
+"ما تخلي حدا يضغط عليك لتقرّر بسرعة.",
+"قدّر الناس اللي بتعتمد عليهم.",
+"وقّف الحكي اللي هدفه يجرحك.",
+"خطّط للراحة متل ما بتخطّط لشغلك.",
+"خليك منفتح على وجهات نظر جديدة.",
+"تجنّب الخلافات اللي ما إلها داعي.",
+"تحمّل مسؤولية كلامك.",
+"تذكّر إنّ الراحة مش رفاهية.",
+"التزم بالوعود اللي بتعطيها لحالك.",
+"ما تقبل قلة الاحترام كل مرة.",
+"اسأل حالك إذا هالقلق بيستاهل كل هالاهتمام.",
+"ضلّ هادي إذا حدا حاول يستفزّك.",
+"ما تضيع وقتك بالإشاعات.",
+"تأكّد من المعلومات قبل ما تنشرها.",
+"كون ممتنّ من دون ما تتخلّى عن طموحاتك.",
+"عادي تغيّر رأيك لما تتعلّم شي جديد.",
+"خد وقتك قبل ما تثق بحدا.",
+"عامل الناس متل ما بتحبّ يعاملوك.",
+"حدّد أولوياتك بوضوح.",
+"ما تأجّل الاهتمام بصحتك لبكرا.",
+"ما تستهين بقوة الحكي الصريح.",
+"قرّب من الناس اللي بيحترموك.",
+"مش مطلوب ترضي كل الناس.",
+"راقب شو بيعطيك طاقة وشو بيستنزفك.",
+"انتبه بقراراتك المهمة.",
+"كون شجاع واطلب المساعدة إذا احتجتها.",
+"خلّي الاتفاقات المهمة مكتوبة.",
+"ما تعتمد بس على الوعود الحلوة.",
+"تعلّم من غلطاتك.",
+"اصبر على تطوّرك الشخصي.",
+"ابعد عن المقارنات اللي ما بتفيدك.",
+"اسأل حالك إذا عم تتصرّف من قناعة أو من خوف.",
+"احترم احتياجاتك الشخصية.",
+"ما تخجل تتعلّم شي جديد.",
+"راقب مين بيضل حدّك بالأوقات الصعبة.",
+"ما تخسر حسّ الفكاهة عندك.",
+"رتّب أفكارك ومهامك.",
+"مش ضروري تردّ على كل استفزاز.",
+"فكّر قبل ما تنشر شي على الإنترنت.",
+"حافظ على خصوصيتك أونلاين.",
+"ما توقّع على شي ما فهمته.",
+"تعلّم قبل ما تستثمر مصرياتك.",
+"وفّر مبلغ للطوارئ.",
+"ما تاخد قرار مهم تحت ضغط الوقت.",
+"احكي عن المشكلة قبل ما تكبر.",
+"كون عادل حتى لو كنت زعلان.",
+"ما تخلط بين الكبرياء واحترام الذات.",
+"اعترف لما تكون بحاجة لراحة.",
+"كون منفتح، بس مش سهل تنخدع.",
+"خلّي أهدافك واقعية وواضحة.",
+"قدّر أبسط لفتات اللطف.",
+"راقب إذا الأفعال بتطابق الكلام.",
+"ما تغيّر مبادئك بس كرمال تنتمي لمجموعة.",
+"انتبه من اللي دايماً بيطلبوا أسرارك.",
+"دوّر على حلول بدل ما تدور على المذنب.",
+"تذكّر إنّ الثقة بدها وقت.",
+"ما تتعب حالك بس كرمال تبهّر غيرك.",
+"ضلّ هادي حتى لو ما عندك كل الأجوبة.",
+"تعلّم من تجاربك.",
+"اهتم بأهلك وأصحابك.",
+"فرح بالإنجازات الصغيرة كمان.",
+"ما تحوّل التخمين لحقيقة.",
+"قول بصراحة إذا ما بتعرف.",
+"احمي راحتك من الالتزامات اللي ما إلها داعي.",
+"انتبه لمواعيدك المهمة.",
+"راجع إذا أهدافك بعدها بتشبهك.",
+"كون كريم، بس ما تسمح لحدا يستغلّك.",
+"اطلب الاحترام وقدّمه كمان.",
+"راقب العادات اللي فعلاً بتفيدك.",
+"خفّف المقارنات مع الآخرين.",
+"فكّر شوي قبل ما تجاوب.",
+"انتبه من الناس اللي دايماً بيضغطوا عليك.",
+"اسمح لحالك تبدأ من جديد.",
+"ما تصرف مصاريك بسبب نزوة لحظية.",
+"اسأل قبل ما تفترض.",
+"ضلّ وفيّ لتطوّرك.",
+"قدّر الناس الصريحين معك.",
+"ما تخسر أهدافك بسبب تضييع الوقت.",
+"تقبّل إنّ بعض الأمور بدها وقت.",
+"اسمع النقد بعقل مفتوح.",
+"ما تحوّل خلافاتك الخاصة لموضوع علني.",
+"حافظ على حدودك الشخصية.",
+"انتبه للمعلومات اللي مصدرها مجهول.",
+"تذكّر إنّ اللطف مش ضعف.",
+"حافظ على تركيزك.",
+"خطّط لراحتك متل ما بتخطّط لشغلك.",
+"ضلّ منفتح على التغيير المفيد.",
+"ما تستعجل بالحكم على الناس.",
+"مش كل مسؤولية لازم تحملها عن غيرك.",
+"اعرف إمتى النقاش ما عاد عم يوصل لنتيجة.",
+"خلّي محيطك مرتب وواضح.",
+"ما تعطي وعود بلا داعي.",
+"انتبه إذا حدا عم يجرّب يتخطّى حدودك.",
+"اسأل حالك شو فيك تغيّر فعلياً.",
+"تمسّك بمبادئك حتى وقت الضغط.",
+"اطلب رأي ناس عندها خبرة.",
+"ما تأجّل المهم والمزعج طول الوقت.",
+"انتبه للقرارات العاطفية.",
+"احترم اختلاف الآراء.",
+"ما تتخلّى عن كرامتك كرمال إعجاب الناس.",
+"راقب تصرّف الناس بالأوقات الصعبة.",
+"قدّر الملاحظات الصادقة.",
+"ارتاح قبل ما يوصل جسمك للإنهاك.",
+"تحمّل مسؤولية أفعالك.",
+"ما تدخل بخلافات غيرك بلا داعي.",
+"حطّ حدود قبل ما يتراكم الزعل.",
+"مش لازم تجاوب على كل رسالة فوراً.",
+"انتبه للعقود والاتفاقات.",
+"راجع قراراتك المهمة براس هادي.",
+"اسمح للناس يكون عندها رأي مختلف.",
+"ما تنقل الحكي والإشاعات.",
+"قدّر اللي بيفرحوا لنجاحك من قلبهم.",
+"ما تضلّ عايش بأخطاء الماضي.",
+"ركّز على الأشياء اللي فيك تغيّرها.",
+"ما تعتبر وقتك شي ما بيخلص.",
+"اصبر لما تكون عم تبني شي جديد.",
+"اسأل بدل ما تضلّ تتخيّل.",
+"ميّز بين القرب والتعلّق الزايد.",
+"ثق بحكمك، بس تأكّد من الحقائق.",
+"ضلّ محترم حتى لو اختلفت مع غيرك.",
+"حافظ على خصوصيتك.",
+"أوقات الهدوء أفيد من الحركة بلا هدف.",
+"انتبه لالتزاماتك المالية.",
+"ما تقول إيه بس خوفاً من الرفض.",
+"ما تسمح لحدا يقلّل من قيمتك.",
+"راقب إذا الصداقة فيها أخذ وعطا.",
+"كون منفتح على الاعتذار الصادق.",
+"ما تتصرّف بس كرمال تثبت شي لغيرك.",
+"قدّر الناس اللي بيضلّوا أوفياء.",
+"ما تعتبر أفكارك هي الحقيقة الوحيدة.",
+"اطلب الدعم وقت تحتاجه.",
+"ما تنقل إشاعات.",
+"انتبه لكلامك.",
+"حطّ أهداف بتقدر توصلها خطوة خطوة.",
+"تذكّر إنّك مش قادر تتحكّم بكل شي.",
+"خلي مصالحك على المدى الطويل ببالك.",
+"كون لطيف مع حالك لما ما تزبط الأمور.",
+"راجع إذا هالالتزام ضروري فعلاً.",
+"خصّص وقت بعيد عن الموبايل.",
+"انتبه للعروض اللي بتبين غير واقعية.",
+"راقب مين بيحترم حدودك.",
+"دوّر على الوضوح بدل التخمين.",
+"ما تاخد قرارات عناد.",
+"ضلّ مستعد تتعلّم حتى لو عندك خبرة.",
+"قدّر التواصل الصريح.",
+"تذكّر إنّ كل شخص عنده تحدّياته.",
+"ما تخسر أملك بسبب نهار صعب.",
+"انتبه إذا عاداتك عم تتغيّر بطريقة سلبية.",
+"خد مسافة إذا كنت بحاجة إلها.",
+"ما تعيش حياتك حسب توقّعات غيرك.",
+"انتبه للوعود اللي بلا خطوات واضحة.",
+"رتّب أوراقك المهمة.",
+"احترم وقت الآخرين.",
+"فكّر بنتائج قراراتك.",
+"قدّر الناس اللي بيعرفوا يسمعوا.",
+"مش كل انشغال يعني تقدّم.",
+"كون عادل حتى لما تكون بموقع قوة.",
+"انتبه للتعدّي المتكرّر على حدودك.",
+"تقبّل إنّك مش مضطر تنتمي لكل مكان.",
+"تجنّب النقاشات الفارغة على الإنترنت.",
+"اسأل حالك إذا ردّة فعلك مناسبة للمشكلة.",
+"تحمّل مسؤولية التغيير اللي بدك ياه.",
+"احمي طاقتك من التأثير السلبي الدائم.",
+"اعترف بالإنجازات اللي حقّقتها.",
+"تصرّف بتروّي بدل الاستعجال.",
+"حافظ على فضولك وحبّ التعلّم.",
+"كون صريح لما توصل لحدود طاقتك.",
+"ما تحكم من شعور سيّئ لحظي.",
+"قرّب من الناس اللي الاحترام المتبادل طبيعي عندهم.",
+"تذكّر إنّ كلمة لأ جواب كامل.",
+"ضلّ منتبه من دون ما تشوف الخطر بكل مكان.",
+"تأكّد من المصدر قبل ما تصدّق الخبر.",
+"اشكر اللي بيساعدوك وعبّر عن امتنانك.",
+"حافظ على استقلاليتك بقراراتك المهمة.",
+"قدّر الهدوء لما تحتاجه.",
+"ما تحمّل غيرك مسؤولية كل مشاعرك.",
+"انتبه للمعلومات الشخصية اللي بتشاركها.",
+"اسمح لحالك تصلّح أخطاءك.",
+"تعامل مع أهدافك بجدّية.",
+"ضلّ هادي لما تتغيّر الخطط.",
+"احمي وقتك من المقاطعات المستمرة.",
+"راقب العلاقات اللي فيها تبادل واهتمام.",
+"ما تكون قاسي كتير على حالك.",
+"تذكّر إنّ التغيير بيبلّش أوقات بخطوات صغيرة.",
+"ما تبني قرار على إشاعة.",
+"دوّر على خطوة عملية أولى لحلّ المشكلة.",
+"احترم غيرك من دون ما تنسى نفسك.",
+"قدّر الناس اللي بيحطّوا حدود بصراحة.",
+"راجع إذا عاداتك اليومية بتساعدك توصل لأهدافك.",
+"ضلّ منفتح على الفرص، بس افحصها منيح.",
+"ما تخسر إنسانيتك بالأوقات الصعبة.",
+"تذكّر إنّك دايماً فيك تتعلّم شي جديد.",
+"ما تعامل الناس حسب شو ممكن تستفيد منهم.",
+"ما تحكم بسرعة على حياة غيرك.",
+"ما تضطر تبرّر نفسك طول الوقت.",
+"انتبه للتغييرات اللي عم تصير حواليك.",
+"قدّر الالتزام أكتر من الكلام الكبير.",
+"ما تهمل صحتك وراحتك بشكل دائم.",
+"مش ضروري تربح كل نقاش.",
+"كون شجاع وغيّر العادة اللي عم تضرك.",
+"راجع إذا عم تتصرّف برغبتك أو تحت الضغط.",
+"خلي نظرتك واضحة لإمكانياتك.",
+"قدّر الناس اللي بيقولولك الحقيقة باحترام.",
+"ما تخلي توتّر غيرك ينتقل إلك.",
+"ضلّ ملتزم بالأمور المهمة.",
+"ارجع خطوة لورا إذا بدك تعيد التخطيط.",
+"راقب مين بيدعم تطوّرك.",
+"انتبه للوعود اللي بتعطيها لحالك.",
+"ما تنسى تشوف الأشياء الحلوة بحياتك اليومية.",
+"تذكّر إنّ الاحترام لازم يكون من الطرفين.",
+"تصرّف بوعي وخد وقتك بالتفكير.",
+"ضلّ إيجابي، بس ما تترك الواقعية."
 ];
 
-let currentLanguage = "de";
-let allTips = [];
+// 250 Einträge werden aus den 250 verschiedenen deutschen und arabischen
+// Basisimpulsen gebildet. Bei abweichender Array-Länge wird sicher aufgefüllt.
+const deTips=Array.from({length:250},(_,i)=>tipsDE[i] || "Nimm dir Zeit, bewusst und respektvoll zu handeln.");
+const arTips=Array.from({length:250},(_,i)=>tipsAR[i] || "خد وقتك وتصرّف بوعي واحترام.");
 
-function startSite(lang) {
-  currentLanguage = lang;
-  document.getElementById("languageScreen").style.display = "none";
-  document.getElementById("intro").classList.add("active");
-  changeLanguage(lang);
-  setTimeout(enterSite, 7000);
+function setLanguage(lang){
+ language=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.body.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-de][data-ar]").forEach(el=>{
+  el.textContent=el.dataset[lang];
+ });
+ document.querySelectorAll(".language-buttons .btn").forEach((b,i)=>{
+  b.classList.toggle("active",(i===0&&lang==="de")||(i===1&&lang==="ar"));
+ });
+ renderTip();
+ renderTipSelect();
+ document.getElementById("tipSearch").placeholder=lang==="de"?"Nummer eingeben (1–250)":"أدخل الرقم (1–250)";
+ document.getElementById("visitorName").placeholder=lang==="de"?"Name":"الاسم";
+ document.getElementById("visitorMessage").placeholder=lang==="de"?"Schreibe hier deine Nachricht ...":"اكتب رسالتك هون...";
 }
-function enterSite() {
-  document.getElementById("intro").classList.remove("active");
+function renderTip(){
+ const arr=language==="de"?deTips:arTips;
+ document.getElementById("tipNumber").textContent=
+  (language==="de"?"IMPULS ":"النصيحة ")+(currentTip+1)+" / 250";
+ document.getElementById("tipText").textContent=arr[currentTip];
 }
-function changeLanguage(lang) {
-  currentLanguage = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.body.dir = lang === "ar" ? "rtl" : "ltr";
-  document.getElementById("languageSelect").value = lang;
-
-  document.querySelectorAll("[data-de][data-ar]").forEach(el => {
-    el.textContent = el.dataset[lang];
-  });
-
-  document.getElementById("tipSearch").placeholder =
-    lang === "de" ? "Tipps durchsuchen..." : "ابحث بين النصائح...";
-  renderTips();
+function nextTip(){currentTip=(currentTip+1)%250;renderTip()}
+function previousTip(){currentTip=(currentTip+249)%250;renderTip()}
+function randomTip(){currentTip=Math.floor(Math.random()*250);renderTip()}
+function goToTip(){
+ const n=parseInt(document.getElementById("tipSearch").value,10);
+ if(n>=1&&n<=250){currentTip=n-1;renderTip()}
 }
-function buildTips() {
-  allTips = [];
-  for (let i = 0; i < 250; i++) {
-    const tip = tips[(i * 17 + Math.floor(i / 5)) % tips.length];
-    const prefix = prefixes[i % prefixes.length];
-    allTips.push({
-      number: i + 1,
-      de: prefix[0] + tip[0],
-      ar: prefix[1] + tip[1]
-    });
-  }
+function renderTipSelect(){
+ const select=document.getElementById("chosenTip");
+ const arr=language==="de"?deTips:arTips;
+ select.innerHTML="";
+ arr.forEach((tip,i)=>{
+  const option=document.createElement("option");
+  option.value=i;
+  option.textContent=(i+1)+". "+tip;
+  select.appendChild(option);
+ });
+ select.value=currentTip;
 }
-function renderTips() {
-  const grid = document.getElementById("tipGrid");
-  const search = document.getElementById("tipSearch").value.trim().toLowerCase();
-  const filtered = allTips.filter(t => t[currentLanguage].toLowerCase().includes(search));
-  document.getElementById("tipCount").textContent =
-    currentLanguage === "de"
-      ? filtered.length + " von 250 Tipps"
-      : filtered.length + " من أصل 250 نصيحة";
-
-  grid.innerHTML = "";
-  filtered.forEach(tip => {
-    const card = document.createElement("article");
-    card.className = "tip-card";
-    const number = document.createElement("div");
-    number.className = "tip-number";
-    number.textContent = (currentLanguage === "de" ? "TIPP " : "نصيحة ") + tip.number;
-    const text = document.createElement("p");
-    text.textContent = tip[currentLanguage];
-    card.append(number, text);
-    grid.appendChild(card);
-  });
+function showWaiting(){
+ const wait=document.getElementById("waiting");
+ wait.classList.add("show");
+ const msg=document.getElementById("waitingMessage");
+ const sub=document.getElementById("waitingSub");
+ const deMessages=[
+  ["Elias schreibt …","Denk immer positiv."],
+  ["Deine Nachricht wird jetzt angezeigt.","Lass deine Wut nicht runterziehen, Krieger."],
+  ["Einen Moment Geduld …","Du bist mehr wert."],
+  ["Ein positiver Gedanke für dich …","Gib nicht auf. Bleib stark."]
+ ];
+ const arMessages=[
+  ["إلياس عم يكتب …","ضلّ فكّر بإيجابية."],
+  ["رسالتك عم تنعرض هلّق.","ما تخلي الغضب يكسرك يا محارب."],
+  ["لحظة من فضلك …","إنت بتستاهل أكتر."],
+  ["فكرة إيجابية إلك …","ما تستسلم. ضلّ قوي."]
+ ];
+ const messages=language==="de"?deMessages:arMessages;
+ const chosen=messages[Math.floor(Math.random()*messages.length)];
+ msg.textContent=chosen[0];sub.textContent=chosen[1];
+ wait.scrollIntoView({behavior:"smooth",block:"center"});
 }
-buildTips();
-renderTips();
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent=new Date().getFullYear();
+renderTip();
+renderTipSelect();
 </script>
 </body>
 </html>
