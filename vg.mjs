@@ -1,0 +1,15 @@
+import puppeteer from '/home/user/workspace/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+const b=await puppeteer.launch({executablePath:'/home/user/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox'],defaultViewport:{width:430,height:920,deviceScaleFactor:2}});
+const p=await b.newPage();
+await p.goto('file:///tmp/es/index.html',{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,800));
+await p.screenshot({path:'v_gate2.png'});
+await p.evaluate(()=>enterSite('de'));
+await new Promise(r=>setTimeout(r,600));
+await p.evaluate(()=>document.querySelector('.bakhoor-photo').scrollIntoView({block:'center'}));
+await new Promise(r=>setTimeout(r,600));
+await p.screenshot({path:'v_bak2.png'});
+await p.evaluate(()=>document.querySelector('#tips').scrollIntoView());
+await new Promise(r=>setTimeout(r,700));
+await p.screenshot({path:'v_tips2.png'});
+await b.close();

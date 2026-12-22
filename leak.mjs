@@ -1,0 +1,20 @@
+import puppeteer from '/home/user/workspace/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+const b=await puppeteer.launch({executablePath:'/home/user/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox'],defaultViewport:{width:430,height:920}});
+const p=await b.newPage();
+await p.goto('file:///tmp/es/index.html',{waitUntil:'networkidle2'});
+await p.evaluate(()=>enterSite('en'));
+await new Promise(r=>setTimeout(r,400));
+const txt=await p.evaluate(()=>document.body.innerText);
+const de=/\b(und|nicht|deine|dein|für dich|wird|kann|über|Jahr|Brief|Seele)\b/gi;
+const found=[...new Set(txt.match(de)||[])];
+console.log('EN leak DE words:',JSON.stringify(found));
+const ar=/[\u0600-\u06FF]{3,}/g;
+console.log('EN leak AR count:',(txt.match(ar)||[]).length);
+// check arabic mode for german
+await p.evaluate(()=>setLanguage('lb'));
+await new Promise(r=>setTimeout(r,400));
+const t2=await p.evaluate(()=>document.body.innerText);
+console.log('LB leak DE words:',JSON.stringify([...new Set(t2.match(de)||[])]));
+const latin=[...new Set((t2.match(/\b[A-Za-zÄÖÜäöüß]{4,}\b/g)||[]))];
+console.log('LB latin words sample:',JSON.stringify(latin.slice(0,25)));
+await b.close();

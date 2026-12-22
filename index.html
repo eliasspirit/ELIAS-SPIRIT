@@ -1467,13 +1467,17 @@ function startWriting(body){
     const pr=Math.min(1,(t-t0)/dur);
     const target=Math.floor(pr*total);
     while(shown<target){writeWords[shown].classList.add("on");shown++;}
-    if(quill&&shown>0){
-      const w=writeWords[shown-1], off=offsetInBody(w,body);
+    if(quill&&shown>0&&paper){
+      const w=writeWords[shown-1];
+      const wr=w.getBoundingClientRect(), pr=paper.getBoundingClientRect();
+      const cs=getComputedStyle(paper);
+      const bx=parseFloat(cs.borderLeftWidth)||0, by=parseFloat(cs.borderTopWidth)||0;
+      const wx=wr.left-pr.left-bx, wy=wr.top-pr.top-by;
       const rtl=document.documentElement.dir==="rtl";
-      quill.style.left=(rtl?off.x-2:off.x+w.offsetWidth+2)+"px";
-      quill.style.top=(off.y+w.offsetHeight*0.55)+"px";
-      if(paper&&off.y>paper.scrollTop+paper.clientHeight-110){
-        paper.scrollTop=off.y-paper.clientHeight+150;
+      quill.style.left=(rtl?wx-2:wx+wr.width+2)+"px";
+      quill.style.top=(wy+wr.height*0.55)+"px";
+      if(wy>paper.scrollTop+paper.clientHeight-130){
+        paper.scrollTop=wy-paper.clientHeight+170;
       }
     }
     if(pr<1){writeRAF=requestAnimationFrame(frame);}else{finishWriting();}

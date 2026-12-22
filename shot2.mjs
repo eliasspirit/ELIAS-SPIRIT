@@ -1,0 +1,11 @@
+import puppeteer from '/home/user/workspace/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+const b=await puppeteer.launch({executablePath:'/home/user/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox'],defaultViewport:{width:430,height:920,deviceScaleFactor:2}});
+const p=await b.newPage();
+await p.goto('file:///tmp/es/index.html',{waitUntil:'networkidle2'});
+await p.evaluate(()=>enterSite('lb'));
+await new Promise(r=>setTimeout(r,500));
+await p.evaluate(()=>document.querySelector('.portrait-frame').scrollIntoView({block:'center'}));
+await new Promise(r=>setTimeout(r,700));
+await p.screenshot({path:'p2.png'});
+console.log(await p.$eval('.pm-sub',e=>e.textContent));
+await b.close();

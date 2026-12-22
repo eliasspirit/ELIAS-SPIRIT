@@ -1,0 +1,34 @@
+<section id="tips">
+  <div class="container">
+    <h2 class="section-title" data-de="Briefe für 2027" data-lb="رسائل لسنة 2027" data-en="Letters for 2027">Briefe für 2027</h2>
+    <p class="section-intro"
+      data-de="Jeder Brief ist ein eigener Gedanke für das kommende Jahr. Tippe auf die Briefe, lass sie sich mischen, und lies den, der für dich übrig bleibt."
+      data-lb="كل رسالة هي فكرة لحالها للسنة الجايّة. اضغط على الرسائل، خلّيهن يتخلطوا، واقرا اللي بيضل معك."
+      data-en="Every letter is its own thought for the coming year. Tap the letters, let them shuffle, and read the one that stays with you.">
+      Jeder Brief ist ein eigener Gedanke für das kommende Jahr. Tippe auf die Briefe, lass sie sich mischen, und lies den, der für dich übrig bleibt.
+    </p>
+
+    <div class="letters-stage">
+      <div class="env-deck" id="envDeck" onclick="openDeck()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDeck();}" role="button" tabindex="0" aria-label="Brief öffnen">
+        <div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="env-seal">ES</div><div class="env-name">ELIAS SPIRIT</div></div>
+        <div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="env-seal">ES</div><div class="env-name">ELIAS SPIRIT</div></div>
+        <div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="env-seal">ES</div><div class="env-name">ELIAS SPIRIT</div></div>
+        <div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="env-seal">ES</div><div class="env-name">ELIAS SPIRIT</div></div>
+        <div class="env"><div class="env-back"></div><div class="env-flap"></div><div class="env-seal">ES</div><div class="env-name">ELIAS SPIRIT</div></div>
+      </div>
+      <p class="env-hint"
+        data-de="Tippe auf den Stapel, um einen Brief zu öffnen."
+        data-lb="اضغط على الظروف لحتى تفتح رسالة."
+        data-en="Tap the stack to open a letter.">Tippe auf den Stapel, um einen Brief zu öffnen.</p>
+    </div>
+
+    <div class="letter-view" id="letterView" hidden>
+      <div class="letter-paper" role="dialog" aria-modal="true">
+        <div class="letter-top">ELIAS SPIRIT</div>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-sign">ELIAS SPIRIT</div>
+      </div>
+      <button class="letter-close" onclick="closeLetter()" aria-label="Schließen">✕</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+import puppeteer from '/home/user/workspace/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+const b=await puppeteer.launch({executablePath:'/home/user/.cache/hyperframes/chrome/chrome-headless-shell/linux-152.0.7977.30/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox'],defaultViewport:{width:430,height:920,deviceScaleFactor:2}});
+const p=await b.newPage();
+await p.goto('file:///tmp/es/index.html',{waitUntil:'networkidle2'});
+await p.evaluate(()=>enterSite('en'));
+await new Promise(r=>setTimeout(r,500));
+const info=await p.evaluate(()=>{const f=document.querySelector('.portrait-frame');const cs=getComputedStyle(f);
+return {h:f.getBoundingClientRect().height,w:f.getBoundingClientRect().width,alignSelf:cs.alignSelf,minH:cs.minHeight,display:cs.display,cls:f.className,parentDisplay:getComputedStyle(f.parentElement).display};});
+console.log(JSON.stringify(info));
+await b.close();

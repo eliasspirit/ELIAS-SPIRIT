@@ -1,0 +1,56 @@
+<section id="ask">
+  <div class="container">
+    <h2 class="section-title" data-de="Frag ELIAS SPIRIT" data-lb="اسأل ELIAS SPIRIT" data-en="Ask ELIAS SPIRIT">Frag ELIAS SPIRIT</h2>
+    <p class="section-intro"
+      data-de="Wähle aus, was dich beschäftigt. Danach wählst du ein Thema und erhältst eine ausführliche Botschaft mit einem passenden Tipp."
+      data-lb="اختار شو شاغل بالك. بعدين اختار الموضوع، وبتوصلك رسالة مفصّلة معها نصيحة مناسبة."
+      data-en="Choose what is on your mind. Then choose the topic and you will receive a detailed message with a suitable piece of advice.">
+      Wähle aus, was dich beschäftigt. Danach wählst du ein Thema und erhältst eine ausführliche Botschaft mit einem passenden Tipp.
+    </p>
+
+    <div class="question-panel">
+      <div class="question-step">
+        <h3 data-de="1. Was möchtest du bekommen?" data-lb="1. شو بتحب يوصلك؟" data-en="1. What would you like to receive?">1. Was möchtest du bekommen?</h3>
+        <div class="choice-grid">
+          <button class="choice-button" data-choice="type" data-value="tip"
+            onclick="chooseOption(this)" data-de="Einen Tipp" data-lb="نصيحة" data-en="A tip">Einen Tipp</button>
+          <button class="choice-button" data-choice="type" data-value="message"
+            onclick="chooseOption(this)" data-de="Eine Botschaft" data-lb="رسالة إلك" data-en="A message">Eine Botschaft</button>
+        </div>
+      </div>
+
+      <div class="question-step">
+        <h3 data-de="2. Welcher Bereich liegt dir am Herzen?" data-lb="2. أي مجال قريب من قلبك؟" data-en="2. Which area is closest to your heart?">2. Welcher Bereich liegt dir am Herzen?</h3>
+        <div class="choice-grid" id="areaChoices"></div>
+      </div>
+
+      <div class="question-step" id="subStep" hidden>
+        <h3 data-de="3. Was genau beschäftigt dich?" data-lb="3. شو بالضبط شاغل بالك؟" data-en="3. What exactly is on your mind?">3. Was genau beschäftigt dich?</h3>
+        <div class="choice-grid" id="subChoices"></div>
+      </div>
+
+      <button class="gold-button" id="getAnswer" onclick="getAnswer()" disabled
+        data-de="ELIAS schreibt – Antwort anzeigen"
+        data-lb="إلياس عم يكتب – فرجيني الجواب"
+        data-en="ELIAS is writing – show the answer">
+        ELIAS schreibt – Antwort anzeigen
+      </button>
+
+      <div class="waiting" id="waiting">
+        <div id="writingLabel">ELIAS schreibt …</div>
+        <div class="dots"><span>.</span><span>.</span><span>.</span></div>
+        <p id="waitingLine">Denk immer positiv.</p>
+      </div>
+
+      <div class="answer-box" id="answerBox" aria-live="polite">
+        <h3 id="answerTitle"></h3>
+        <div id="answerBody"></div>
+        <div class="answer-tip" id="answerTip"></div>
+        <div class="answer-actions">
+          <button class="outline-button" onclick="getAnswer()" data-de="Eine andere Antwort" data-lb="جواب تاني" data-en="Another answer">Eine andere Antwort</button>
+          <button class="outline-button" onclick="resetQuestion()" data-de="Neu auswählen" data-lb="اختيار من جديد" data-en="Choose again">Neu auswählen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
