@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eliasspirit.github.io/ELIAS-SPIRIT/sitemap.xml
