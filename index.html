@@ -80,7 +80,8 @@ a{color:inherit;text-decoration:none}
 .language-screen{
   position:fixed;inset:0;z-index:2000;
   display:flex;align-items:center;justify-content:center;
-  padding:22px;background:#080808;text-align:center
+  padding:22px;text-align:center;
+  background:linear-gradient(rgba(8,7,6,.80),rgba(8,7,6,.95)),url('smoke.jpg') center/cover no-repeat,#080808
 }
 .language-box{
   width:min(480px,100%);padding:45px 25px;
@@ -124,7 +125,8 @@ nav a:hover{color:var(--gold)}
 .hero{
   min-height:570px;display:grid;place-items:center;text-align:center;
   padding:90px 20px;
-  background:linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.88)),
+  background:linear-gradient(rgba(8,6,5,.72),rgba(8,6,5,.94)),
+  url('smoke.jpg') center/cover no-repeat,
   radial-gradient(circle at center,#59472a,#090909 68%)
 }
 .hero-content{max-width:820px}
@@ -348,6 +350,27 @@ img.portrait{display:block;width:100%;height:auto;border-radius:14px;object-fit:
   background:linear-gradient(90deg,transparent,rgba(216,182,110,.75),transparent)}
 .portrait-frame.no-photo .pm-sub{font-size:11px;letter-spacing:.18em;color:var(--muted)}
 
+.bakhoor-photo{position:relative;margin:0;border-radius:14px;overflow:hidden;
+  box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.bakhoor-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;
+  filter:contrast(1.04) saturate(1.02)}
+.bakhoor-photo:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,0) 46%,rgba(6,5,4,.82) 100%)}
+.bakhoor-photo figcaption{position:absolute;left:20px;right:auto;bottom:16px;z-index:2;text-align:left;
+  color:var(--gold2);letter-spacing:.34em;font-size:11px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.fact-photo{display:block;width:100%;height:110px;object-fit:cover;border-radius:10px;
+  margin-bottom:13px;filter:contrast(1.03)}
+#tips{position:relative}
+#tips:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(8,6,5,.80),rgba(8,6,5,.93)),url('oud.jpg') center/cover no-repeat;
+  opacity:.85}
+#tips>.container{position:relative}
+#ask{position:relative}
+#ask:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(8,6,5,.86),rgba(8,6,5,.96)),url('smoke.jpg') center/cover no-repeat;
+  opacity:.8;transform:scaleX(-1)}
+#ask>.container{position:relative}
+
 /* ===== Briefe: 3D-Umschläge ===== */
 .letters-stage{position:relative;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:24px;padding:26px 0 8px}
 .env-deck{position:relative;width:min(360px,86vw);height:236px;margin-bottom:38px;perspective:1200px;transform-style:preserve-3d;
@@ -384,8 +407,18 @@ img.portrait{display:block;width:100%;height:auto;border-radius:14px;object-fit:
 .env-hint{position:relative;z-index:6;color:var(--muted);font-size:14px;letter-spacing:.03em;text-align:center;
   margin:0;padding:0 16px}
 #answerBox,#letterView,#ask,#tips,#about{scroll-margin-top:96px}
+.letter-body .w{opacity:0;transition:opacity .16s linear}
+.letter-body .w.on{opacity:1}
+.quill{position:absolute;left:0;top:0;width:132px;height:auto;pointer-events:none;z-index:5;
+  transform:translate(-4px,-98%) rotate(-8deg);transform-origin:bottom left;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));opacity:0;transition:opacity .3s ease}
+.letter-paper.writing .quill{opacity:1}
+.quill.done{opacity:0}
+.letter-paper .letter-sign{opacity:1;transition:opacity .5s ease}
+.letter-paper.writing .letter-sign{opacity:0}
+@media(max-width:560px){.quill{width:104px}}
 .letter-view{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;
-  padding:18px;background:rgba(6,5,4,.84);backdrop-filter:blur(7px);opacity:0;transition:opacity .42s ease}
+  padding:18px;background:rgba(6,5,4,.96);backdrop-filter:blur(9px);opacity:0;transition:opacity .42s ease}
 .letter-view.visible{opacity:1}
 .letter-paper{position:relative;width:min(640px,100%);max-height:80vh;overflow:auto;
   background:linear-gradient(168deg,#faf3e3,#ece0c6 62%,#e6d7b8);
@@ -461,30 +494,12 @@ img.portrait{display:block;width:100%;height:auto;border-radius:14px;object-fit:
     <p class="section-intro" data-de="Ein persönlicher Einblick in seine Interessen und seine spirituelle Welt." data-lb="لمحة عن اهتماماته وعالمه الروحاني." data-en="A personal insight into his interests and his spiritual world.">Ein persönlicher Einblick in seine Interessen und seine spirituelle Welt.</p>
 
     <div class="about-stage">
-      <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-
-      <div class="bakhoor" aria-hidden="true">
-        <svg viewBox="0 0 120 150" role="presentation">
-          <g class="smoke">
-            <path d="M60 44 C54 34 66 30 60 20 C54 10 66 6 60 -2"/>
-            <path d="M46 46 C38 36 50 30 44 20 C38 10 50 4 44 -4"/>
-            <path d="M74 46 C82 36 70 30 76 20 C82 10 70 4 76 -4"/>
-          </g>
-          <ellipse cx="60" cy="47" rx="20" ry="5" fill="none" stroke="#d8b66e" stroke-width="1.6" opacity=".7"/>
-          <path d="M40 48 h40 l-6 12 H46 Z" fill="none" stroke="#d8b66e" stroke-width="1.8"/>
-          <path d="M44 60 h32 l7 26 c1 5-3 9-8 9 H45 c-5 0-9-4-8-9 Z" fill="none" stroke="#d8b66e" stroke-width="1.8"/>
-          <path d="M32 100 h56 c3 0 5 3 4 6 l-3 10 c-1 4-5 6-9 6 H40 c-4 0-8-2-9-6 l-3-10 c-1-3 1-6 4-6 Z" fill="none" stroke="#d8b66e" stroke-width="1.8"/>
-          <path d="M60 62 v30" stroke="#d8b66e" stroke-width="1" opacity=".35"/>
-          <circle cx="60" cy="88" r="4" fill="#f0d99c" opacity=".85"/>
-          <path d="M36 116 v8 M84 116 v8 M60 116 v8" stroke="#d8b66e" stroke-width="1.6" opacity=".8"/>
-        </svg>
-      </div>
-
       <div class="about-grid">
         <div class="portrait-frame">
-          <img class="portrait" src="elias.jpg" alt="Porträt von ELIAS SPIRIT" loading="lazy"
-            onerror="this.parentElement.classList.add('no-photo');this.remove()">
-          <div class="portrait-mono"><span class="pm-mark">ES</span><span class="pm-name">ELIAS SPIRIT</span><span class="pm-rule"></span><span class="pm-sub" data-de="Karten · Kaffeesatz · Intuition" data-lb="أوراق · فنجان · حدس" data-en="Cards · Coffee cup · Intuition">Karten · Kaffeesatz · Intuition</span></div>
+          <figure class="bakhoor-photo">
+            <img src="bakhoor.jpg" alt="Bakhoor mit glühendem Oud-Holz und aufsteigendem Rauch" loading="lazy">
+            <figcaption>ELIAS SPIRIT</figcaption>
+          </figure>
         </div>
 
         <div class="about-text">
@@ -506,14 +521,17 @@ img.portrait{display:block;width:100%;height:auto;border-radius:14px;object-fit:
 
           <div class="about-facts">
             <div class="fact">
+              <img class="fact-photo" src="oud.jpg" alt="Oud-Holz mit glimmenden Stücken" loading="lazy">
               <b data-de="Intuition" data-lb="الحدس" data-en="Intuition">Intuition</b>
               <span data-de="Der ruhige Blick auf das, was zwischen den Zeilen liegt." data-lb="النظرة الهادية على اللي مخبّى بين السطور." data-en="The calm look at what lies between the lines.">Der ruhige Blick auf das, was zwischen den Zeilen liegt.</span>
             </div>
             <div class="fact">
+              <img class="fact-photo" src="tarot.jpg" alt="Tarotkarten auf dunklem Holz" loading="lazy">
               <b data-de="Kartenlegen" data-lb="قراءة الورق" data-en="Card reading">Kartenlegen</b>
               <span data-de="Bilder, die Fragen sichtbar machen und Wege ordnen." data-lb="صور بتوضّح الأسئلة وبتشرح الطرق." data-en="Images that make questions visible and put paths in order.">Bilder, die Fragen sichtbar machen und Wege ordnen.</span>
             </div>
             <div class="fact">
+              <img class="fact-photo" src="fincan.jpg" alt="Türkische Kaffeetasse mit Kaffeesatz" loading="lazy">
               <b data-de="Kaffeesatzlesen" data-lb="قراءة الفنجان" data-en="Coffee cup reading">Kaffeesatzlesen</b>
               <span data-de="Eine alte Tradition, die aus Zeichen kleine Geschichten liest." data-lb="تقليد قديم بيقرا من الإشارات حكايات صغيرة." data-en="An old tradition that reads small stories from signs.">Eine alte Tradition, die aus Zeichen kleine Geschichten liest.</span>
             </div>
@@ -807,9 +825,10 @@ It will be even harder than 2027. More on that I will publish before the end of 
     </div>
 
     <div class="letter-view" id="letterView" hidden>
-      <div class="letter-paper" role="dialog" aria-modal="true">
+      <div class="letter-paper" role="dialog" aria-modal="true" onclick="finishWriting()">
         <div class="letter-top">ELIAS SPIRIT</div>
         <div class="letter-body" id="letterBody"></div>
+        <img class="quill" id="quill" src="quill.png" alt="" aria-hidden="true">
         <div class="letter-sign">ELIAS SPIRIT</div>
       </div>
       <button class="letter-close" onclick="closeLetter()" aria-label="Schließen">✕</button>
@@ -1211,23 +1230,168 @@ close:[
 }
 };
 
+/* ===== Briefe 2027: Erzählte Bögen (Vergangenheit · Gegenwart · Zukunft) ===== */
+const L2={
+de:{
+past:[
+"Ich fange dort an, wo die meisten Briefe schweigen: bei deiner Kindheit. Du hast früh gelernt, mitzudenken, mitzutragen und nicht aufzufallen. Niemand hat dir das beigebracht, es ist einfach passiert, weil es nötig war.",
+"In deinem Zuhause war Wärme, aber auch Anspannung. Du hast gelernt, Stimmungen zu lesen, bevor jemand ein Wort gesagt hat, und bis heute merkst du eine Veränderung im Raum schneller als andere.",
+"Du warst das Kind, das wenig gesagt und viel gesehen hat. Während andere laut waren, hast du beobachtet, und du hast schon damals gewusst, wer wirklich zuhört und wer nur wartet, bis er reden darf.",
+"Es gab in deiner frühen Zeit eine Abwesenheit: ein Mensch, der fehlte, oder ein Gefühl, das niemand benannt hat. Du hast gelernt, diese Lücke nicht zu zeigen, und das hat dich stiller gemacht, als du sein müsstest.",
+"Du hast als Kind einen Ort verlassen oder einen Wechsel erlebt, der nicht deine Entscheidung war. Seitdem trägst du zwei Heimaten in dir, und keine davon kann dich allein ganz beruhigen."
+],
+carry:[
+"Von dieser Zeit ist etwas bei dir geblieben: die Überzeugung, dass du dich kümmern musst. Du merkst es daran, dass du dich schuldig fühlst, wenn du einmal nichts für jemanden tust.",
+"Du hast früh gelernt, niemandem zur Last zu fallen. Heute nennst du das Selbstständigkeit, aber manchmal ist es einfach die Angst, dass jemand seufzt, wenn du um etwas bittest.",
+"Ein Teil von dir arbeitet noch immer für Beifall. Du willst nicht bewundert werden, du willst nur nicht übersehen werden, und dieser Unterschied erklärt viele deiner Entscheidungen.",
+"Du hast gelernt, Ärger zu schlucken, bis er nicht mehr zu hören war. Was du dabei verloren hast, ist nicht die Wut, sondern die Fähigkeit, rechtzeitig zu sagen, dass eine Grenze erreicht ist.",
+"Treue ist bei dir keine Tugend, sondern ein Reflex. Du bleibst länger, als gut tut, und du nennst es Charakter, obwohl es manchmal nur die Angst ist, jemanden zu enttäuschen."
+],
+now:[
+"Heute trägst du mehr, als du zugibst. Du funktionierst, du erledigst, du antwortest allen, und abends bleibt eine Müdigkeit, die kein Schlaf wegnimmt.",
+"Es gibt eine Entscheidung, die du seit Monaten verschiebst. Du kennst sie genau, du hast sie schon dreimal vertagt, und der einzige Grund ist, dass jede Möglichkeit etwas kostet.",
+"Eine Beziehung in deinem Leben steht an einer Schwelle. Es ist nicht laut, es ist nicht gestorben, aber es ist nicht mehr so, wie du es dir einmal vorgestellt hast.",
+"Geld und Arbeit nehmen in deinem Kopf mehr Platz ein, als du anderen erzählst. Du rechnest im Stillen, während du nach außen ruhig wirkst.",
+"Du bist von Menschen umgeben und fühlst dich trotzdem allein mit dem, was dich beschäftigt. Das ist keine Undankbarkeit, es ist der Unterschied zwischen Anwesenheit und Nähe."
+],
+truth:[
+"Wenn du sagst, es geht schon, meinst du meistens, dass du nicht darüber reden willst. Ich höre beides, und ich verurteile keins von beiden.",
+"Du hast Angst, jemanden zu enttäuschen, der sich auf dich verlässt. Diese Angst ist älter als die Person, um die es gerade geht.",
+"Du bist höflich, wenn du verletzt bist, und du nennst es Vernunft. In Wahrheit hat dir niemand beigebracht, Zorn zu zeigen, ohne etwas zu zerstören.",
+"Du vergleichst dich mit Menschen, die einen anderen Start hatten, und du nennst es Ehrgeiz. Manchmal ist es einfach Härte gegen dich selbst, die du nicht verdient hast.",
+"Du willst gesehen werden, ohne es sagen zu müssen. Das ist kein Widerspruch, es ist die vorsichtigste Form von Hoffnung, die ein Mensch haben kann."
+],
+future:[
+"Für das kommende Jahr sehe ich keine große Explosion, sondern eine Tür, die durch ein Gespräch aufgeht. Ein Satz, den du lange vermieden hast, wird mehr bewegen als jeder Plan.",
+"Was kommt, kommt langsam: eine Verbesserung, die du zuerst nicht ernst nimmst, weil sie zu ruhig ist. Genau darin liegt ihre Verlässlichkeit.",
+"Ein Mensch wird in deinem Jahr eine Rolle spielen, den du entweder neu kennenlernst oder wieder ernster nimmst. Es geht nicht um Dramatik, es geht um Verlässlichkeit.",
+"Ort und Arbeit bewegen sich in diesem Jahr, vielleicht nicht so, wie du es geplant hast. Der Wechsel wird kleiner aussehen als er ist, und später wirst du merken, wie viel er verschoben hat.",
+"Klarheit kommt nicht durch mehr Nachdenken, sondern durch ein Loslassen. Sobald du etwas nicht mehr retten willst, wird sichtbar, was wirklich bleibt."
+],
+path:[
+"Nimm dir eine Sache und bring sie zu Ende, bevor du die nächste anfängst. Dein Kopf ist nicht müde vom Arbeiten, sondern vom Anfangen.",
+"Sag früher, was du denkst, nicht lauter. Die Menschen in deinem Leben ertragen ein ehrliches Wort besser, als du glaubst.",
+"Behandle Ruhe wie einen Termin, den du nicht verschiebst. Erholung, die du dir verbietest, rächt sich später als Unruhe, die niemand erklären kann.",
+"Setze Grenzen, ohne dich zu rechtfertigen. Ein Nein, das du ruhig sagst, respektieren Menschen mehr als ein Ja, das du bereust.",
+"Ordne jeden Tag eine kleine Sache. Nicht dein Leben auf einmal, nur einen Tisch, eine Rechnung, einen Anruf. Ordnung außen beruhigt mehr, als du denkst."
+]},
+lb:{
+past:[
+"بلّش من المكان اللي بتسكت عنو أغلب الرسائل: طفولتك. تعلّمت بكير تشارك بالتفكير وتشيل مع الناس وما تلفت النظر. ما حدا علّمك هالشي، صار لحالو لأنو كان لازم يصير.",
+"بيتك كان فيه حنان، بس كان فيه كمان شدّ. تعلّمت تقرا المزاج قبل ما يحكي حدا، ولهلق بتلاحظ التغيير بالغرفة أسرع من غيرك.",
+"كنت الولد اللي بيحكي قليل وبيشوف كتير. غيرك كانو يعيطو، وإنت كنت تراقب، ومن وقتها بتعرف مين فعلاً عم يسمع ومين عم يستنى دورو ليحكي.",
+"كان في بشطك الأول غياب: إنسان ناقص، أو إحساس ما حدا سمّاه. تعلّمت ما تبيّن هالفراغ، وهالشي خلّاك أهدى من ما لازم تكون.",
+"وأنت صغير تركت مكان أو عشت تبديل ما كان قرارك. من وقتها وإنت شايل وطنين جوّاتك، وما في واحد فيهن بيقدر يهدّيك لحالو."
+],
+carry:[
+"من هديك الفترة ضل معك شي: إنك لازم تهتم. بتعرف هالشي لأنك بتحسّ ذنب لما ما تعمل شي لحدا مرة.",
+"تعلّمت بكير ما تكون تقيل على حدا. اليوم بتسمّي هالشي استقلالية، بس مرات هو بس خوف إنو حدا يتنفّس ويقول آه لما تطلب شي.",
+"في جزء منك بعدو عم يشتغل ليرضى الناس. إنت ما بدك حدا يعجب فيك، بدك بس ما حدا يتجاهلك، وهالفرق بيفسّر كتير من قراراتك.",
+"تعلّمت تبلع الغضب لحتى ما بقى ينسمع. اللي خسرتو بهالشي مش العصبية، هي القدرة إنك تقول بوقتها إنك وصلت حدّك.",
+"الوفا عندك مش فضيلة، هو رد فعل. بتضل أكتر من ما بينفع، وبتسمّيه طبع، وهو مرات بس خوف إنك تخيّب حدا."
+],
+now:[
+"اليوم شايل أكتر من ما بتعترف. عم تشتغل، عم خلّص، عم جاوب عالكل، وبالليل بيضل في تعب ما بينشال بالنوم.",
+"في قرار عم تأجّلو من شهور. بتعرفو منيح، وأجّلتو تلات مرات، والسبب الوحيد إنو كل احتمال إلو ثمن.",
+"في علاقة بحياتك واقفة عتبة. مش عالية، وما ماتت، بس ما بقت متل ما كنت متخيّلها.",
+"المصاري والشغل واخدين براسك مكان أكبر من اللي بتحكيه للناس. عم تحسب بالسكات وإنت من برّا هادي.",
+"حواليك ناس وبرضك حاسس حالك لحالك باللي شاغلك. هيدا مش نكران، هيدا الفرق بين الحضور والقرب."
+],
+truth:[
+"لما تقول إنو ماشي الحال، أكتر مرات بتقصد إنك ما بدك تحكي بالموضوع. أنا سامع التنين، وما بحكم علا واحد فيهن.",
+"خايف تخيّب حدا معتمد عليك. هالخوف أقدم من الشخص اللي عم تحكي عنو هلق.",
+"بتكون مهذّب وقت تكون مجروح، وبتسمّي هالشي عقل. بالحقيقة ما حدا علّمك تبيّن عصبيتك بلا ما تكسّر شي.",
+"بتقارن حالك بناس بدّو غيرك، وبتسمّي هالشي طموح. مرات هو بس قسوة على نفسك ما بتستاهلها.",
+"بدك حدا يشوفك بلا ما تطلب. هالشي مش تناقض، هو أهدى شكل من أشكال الأمل."
+],
+future:[
+"للسنة الجايّة ما شايف انفجار كبير، شايف باب بيفتح بحديث. جملة كنت عم تتجنّبها رح تحرّك أكتر من أي خطة.",
+"اللي جاي بيجي بهدوء: تحسّن ما رح تاخدو عالجدي أول شي لأنو هادي كتير. وهون بالضبط قوّتو.",
+"في إنسان رح يكون إلو دور بسنتك، يا بتعرفو جديد يا بترجع تاخدو عالجدي. الحكي مش عن الدراما، الحكي عن الوفا.",
+"المكان والشغل رح يتحركو هالسنة، يمكن مش متل ما خطّطت. التبديل رح يبان أصغر من حجمو، وبعدين بتكتشف قدّيش حرّك.",
+"الصفا ما بيجي من كتر التفكير، بيجي من تركيبة: لما تبطّل تحاول تنقذ شي، بيبان شو فعلاً ضل."
+],
+path:[
+"خد شغلة وحدة وخلّصها قبل ما تبلّش بالتانية. راسك مش تعبان من الشغل، تعبان من البدايات.",
+"قول أبكر شو عم تفكّر، مش أعلى. الناس بحياتك بيتحمّلوا كلمة صادقة أكتر من ما بتتوقّع.",
+"عامِل الراحة متل موعد ما بتأجّلو. الراحة اللي بتمنعها عن حالك بترجع بعدين كقلق ما حدا بيعرف يفسّرو.",
+"حطّ حدود بلا ما تبرّر. لا بتقولها بهدوء بيحترمها الناس أكتر من إيه بتندم عليها.",
+"رتّب كل يوم شغلة صغيرة. مش حياتك كلها مرة وحدة، بس طاولة، فاتورة، اتصال. الترتيب من برّا بيهدّي أكتر من ما بتتوقّع."
+]},
+en:{
+past:[
+"I will start where most letters stay silent: your childhood. You learned early to think along, to carry with others and not to stand out. Nobody taught you that; it simply happened because it was needed.",
+"There was warmth in your home, but also tension. You learned to read a mood before anyone spoke, and to this day you notice a change in a room faster than others do.",
+"You were the child who said little and saw much. While others were loud, you watched, and even then you knew who truly listens and who is only waiting for their turn to speak.",
+"There was an absence in your early years: a person who was missing, or a feeling nobody named. You learned not to show that gap, and it made you quieter than you need to be.",
+"As a child you left a place or lived through a change that was not your decision. Since then you carry two homelands inside you, and neither one can calm you on its own."
+],
+carry:[
+"Something from that time stayed with you: the belief that you have to take care. You notice it whenever you feel guilty for once doing nothing for someone.",
+"You learned early not to be a burden. Today you call it independence, but sometimes it is only the fear that someone will sigh when you ask for something.",
+"A part of you still works for approval. You do not want to be admired, you only want not to be overlooked, and that difference explains many of your decisions.",
+"You learned to swallow anger until it could no longer be heard. What you lost in that was not the anger but the ability to say in time that a limit has been reached.",
+"Loyalty is not a virtue for you, it is a reflex. You stay longer than is good for you and call it character, though sometimes it is only the fear of disappointing someone."
+],
+now:[
+"Today you carry more than you admit. You function, you finish things, you answer everyone, and in the evening a tiredness remains that no sleep takes away.",
+"There is a decision you have been postponing for months. You know it exactly, you have delayed it three times, and the only reason is that every option costs something.",
+"A relationship in your life stands at a threshold. It is not loud, it has not died, but it is no longer what you once imagined it to be.",
+"Money and work take up more space in your head than you tell people. You calculate in silence while you look calm from the outside.",
+"You are surrounded by people and still feel alone with what occupies you. That is not ingratitude, it is the difference between presence and closeness."
+],
+truth:[
+"When you say you are fine, you usually mean that you do not want to talk about it. I hear both, and I judge neither.",
+"You are afraid of disappointing someone who relies on you. That fear is older than the person it is about right now.",
+"You are polite when you are hurt, and you call it reason. In truth nobody taught you to show anger without breaking something.",
+"You compare yourself to people who had a different start, and you call it ambition. Sometimes it is simply harshness toward yourself that you did not deserve.",
+"You want to be seen without having to ask. That is not a contradiction, it is the most careful form of hope a person can have."
+],
+future:[
+"For the coming year I do not see a great explosion, I see a door opening through a conversation. One sentence you have long avoided will move more than any plan.",
+"What comes will come slowly: an improvement you will not take seriously at first because it is too quiet. That is exactly where its reliability lies.",
+"A person will play a role in your year, either someone you meet anew or someone you start taking seriously again. It is not about drama, it is about reliability.",
+"Place and work will move this year, perhaps not as you planned. The change will look smaller than it is, and later you will notice how much it shifted.",
+"Clarity does not come from more thinking but from letting go. Once you stop trying to save something, what truly remains becomes visible."
+],
+path:[
+"Take one thing and finish it before you begin the next. Your head is not tired from working, it is tired from starting.",
+"Say what you think earlier, not louder. The people in your life can bear an honest word better than you believe.",
+"Treat rest like an appointment you do not postpone. Recovery you forbid yourself returns later as restlessness nobody can explain.",
+"Set boundaries without justifying them. A no said calmly is respected more than a yes you regret.",
+"Put one small thing in order every day. Not your whole life at once, just a table, a bill, a phone call. Order outside calms more than you think."
+]}};
+
 /* deterministischer Zufall aus einem Seed */
 function seedPick(arr,seed,salt){
   let x=(seed*2654435761+salt*40503)>>>0;
   x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;
   return arr[x%arr.length];
 }
+function distinctPick(arr,seed,salt,avoid){
+  let v=seedPick(arr,seed,salt);
+  let n=0;
+  while(avoid.indexOf(v)!==-1&&n<12){n++;v=seedPick(arr,seed,salt+n*13);}
+  return v;
+}
 function buildLetter(seed,lang){
   const p=L[lang]||L.de;
-  const o=seedPick(p.open,seed,11);
-  const r1=seedPick(p.reflect,seed,23);
-  const r2=seedPick(p.reflect,seed,37);
-  const g1=seedPick(p.guide,seed,53);
-  const g2=seedPick(p.guide,seed,71);
-  const c=seedPick(p.close,seed,97);
-  const r2s=r2===r1?seedPick(p.reflect,seed+7,37):r2;
-  const g2s=g2===g1?seedPick(p.guide,seed+3,71):g2;
-  return [o,r1,g1,r2s,g2s,c];
+  const q=L2[lang]||L2.de;
+  const parts=[seedPick(p.open,seed,11)];
+  const past1=distinctPick(q.past,seed,23,[]);
+  const past2=distinctPick(q.past,seed,41,[past1]);
+  parts.push(past1,past2);
+  parts.push(distinctPick(q.carry,seed,37,[past1,past2]));
+  const now1=distinctPick(q.now,seed,53,[]);
+  const now2=distinctPick(q.now,seed,67,[now1]);
+  parts.push(now1,now2);
+  parts.push(distinctPick(q.truth,seed,71,[now1,now2]));
+  const fut1=distinctPick(q.future,seed,89,[]);
+  const fut2=distinctPick(q.future,seed,103,[fut1]);
+  parts.push(fut1,fut2);
+  parts.push(distinctPick(q.path,seed,101,[fut1,fut2]));
+  parts.push(seedPick(p.close,seed,97));
+  return parts;
 }
 let letterSeed=null;
 function openDeck(){
@@ -1266,20 +1430,74 @@ function openDeck(){
     },560);
   },760);
 }
+let writeRAF=null, writeWords=[], writeDone=false;
 function showLetter(){
   const view=document.getElementById("letterView");
   const body=document.getElementById("letterBody");
   if(!view||!body||letterSeed===null)return;
   const lang=L[currentLanguage]?currentLanguage:"de";
   const parts=buildLetter(letterSeed,lang);
-  body.innerHTML=parts.map(t=>`<p>${t}</p>`).join("");
+  body.innerHTML=parts.map(function(t){
+    return "<p>"+t.split(/\s+/).map(function(w){return '<span class="w">'+w+"</span>";}).join(" ")+"</p>";
+  }).join("");
   view.hidden=false;
-  requestAnimationFrame(()=>view.classList.add("visible"));
-  view.scrollIntoView({behavior:"smooth",block:"center"});
+  const paper=view.querySelector(".letter-paper");
+  if(paper)paper.scrollTop=0;
+  requestAnimationFrame(function(){view.classList.add("visible");});
+  startWriting(body);
+}
+function offsetInBody(el,body){
+  let x=0,y=0,n=el;
+  while(n&&n!==body){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}
+  return {x:x,y:y};
+}
+function startWriting(body){
+  if(writeRAF){cancelAnimationFrame(writeRAF);writeRAF=null;}
+  writeWords=[].slice.call(body.querySelectorAll(".w"));
+  writeDone=false;
+  const paper=document.querySelector("#letterView .letter-paper");
+  const quill=document.getElementById("quill");
+  if(paper)paper.classList.add("writing");
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){finishWriting();return;}
+  const total=writeWords.length;
+  const dur=Math.min(22000,Math.max(10000,total*26));
+  const t0=performance.now();
+  let shown=0;
+  function frame(t){
+    const pr=Math.min(1,(t-t0)/dur);
+    const target=Math.floor(pr*total);
+    while(shown<target){writeWords[shown].classList.add("on");shown++;}
+    if(quill&&shown>0){
+      const w=writeWords[shown-1], off=offsetInBody(w,body);
+      const rtl=document.documentElement.dir==="rtl";
+      quill.style.left=(rtl?off.x-2:off.x+w.offsetWidth+2)+"px";
+      quill.style.top=(off.y+w.offsetHeight*0.55)+"px";
+      if(paper&&off.y>paper.scrollTop+paper.clientHeight-110){
+        paper.scrollTop=off.y-paper.clientHeight+150;
+      }
+    }
+    if(pr<1){writeRAF=requestAnimationFrame(frame);}else{finishWriting();}
+  }
+  writeRAF=requestAnimationFrame(frame);
+}
+function finishWriting(){
+  if(writeDone)return;
+  writeDone=true;
+  if(writeRAF){cancelAnimationFrame(writeRAF);writeRAF=null;}
+  writeWords.forEach(function(w){w.classList.add("on");});
+  const paper=document.querySelector("#letterView .letter-paper");
+  const quill=document.getElementById("quill");
+  if(paper)paper.classList.remove("writing");
+  if(quill)quill.classList.add("done");
 }
 function closeLetter(){
   const view=document.getElementById("letterView");
   if(!view)return;
+  if(writeRAF){cancelAnimationFrame(writeRAF);writeRAF=null;}
+  const q=document.getElementById("quill");
+  if(q)q.classList.remove("done");
+  const pp=view.querySelector(".letter-paper");
+  if(pp)pp.classList.remove("writing");
   view.classList.remove("visible");
   setTimeout(()=>{view.hidden=true;},420);
 }
