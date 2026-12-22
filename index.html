@@ -337,8 +337,16 @@ img.portrait{display:block;width:100%;height:auto;border-radius:14px;object-fit:
   background:
     radial-gradient(circle at 50% 40%, rgba(216,182,110,.18), transparent 62%),
     linear-gradient(160deg,#171411,#0c0b0a)}
-.portrait-frame.no-photo .portrait-mono{display:block;color:var(--gold2);letter-spacing:.28em;
-  font-size:15px;text-align:center;padding:26px;border:1px solid rgba(216,182,110,.32);border-radius:12px}
+.portrait-frame.no-photo .portrait-mono{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;color:var(--gold2);text-align:center;padding:30px 22px}
+.portrait-frame.no-photo .pm-mark{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:23px;letter-spacing:.12em;color:#2b2113;
+  background:radial-gradient(circle at 34% 28%,#f2dda8,#c8a45e 58%,#8a6a2c);
+  box-shadow:0 10px 26px rgba(0,0,0,.5), inset 0 1px 2px rgba(255,255,255,.5)}
+.portrait-frame.no-photo .pm-name{letter-spacing:.3em;font-size:14px}
+.portrait-frame.no-photo .pm-rule{display:block;width:64px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(216,182,110,.75),transparent)}
+.portrait-frame.no-photo .pm-sub{font-size:11px;letter-spacing:.18em;color:var(--muted)}
 
 /* ===== Briefe: 3D-Umschläge ===== */
 .letters-stage{position:relative;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:24px;padding:26px 0 8px}
@@ -476,7 +484,7 @@ img.portrait{display:block;width:100%;height:auto;border-radius:14px;object-fit:
         <div class="portrait-frame">
           <img class="portrait" src="elias.jpg" alt="Porträt von ELIAS SPIRIT" loading="lazy"
             onerror="this.parentElement.classList.add('no-photo');this.remove()">
-          <div class="portrait-mono">ELIAS SPIRIT</div>
+          <div class="portrait-mono"><span class="pm-mark">ES</span><span class="pm-name">ELIAS SPIRIT</span><span class="pm-rule"></span><span class="pm-sub" data-de="Karten · Kaffeesatz · Intuition" data-lb="أوراق · فنجان · حدس" data-en="Cards · Coffee cup · Intuition">Karten · Kaffeesatz · Intuition</span></div>
         </div>
 
         <div class="about-text">
