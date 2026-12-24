@@ -2118,6 +2118,7 @@ function refreshLanguage(){
   if(letterSeed!==null&&document.getElementById("letterView")&&!document.getElementById("letterView").hidden)showLetter();
 }
 renderAreas();
+try{var _q=(new URLSearchParams(location.search)).get("lang");var _m={ar:"lb",de:"de",en:"en"};if(_q&&_m[_q]){setLanguage(_m[_q]);if(typeof refreshLanguage==="function")refreshLanguage();}}catch(e){}
 </script>
 </body>
 </html>
